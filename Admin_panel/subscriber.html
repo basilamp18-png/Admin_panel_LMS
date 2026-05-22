@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Rebatur LMS – Subscribers</title>
+<link rel="stylesheet" href="assets/styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<button class="mobile-toggle" id="mobileToggle"><i class="fas fa-bars"></i></button>
+<div class="mobile-overlay" id="mobileOverlay"></div>
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-icon"><i class="fas fa-graduation-cap"></i></div>
+    <div>
+      <div class="brand-name">Rebatur</div>
+      <div class="brand-tag">LMS PLATFORM</div>
+    </div>
+  </div>
+  <div class="nav-section-label">Main</div>
+  <a href="dashboard.html" class="nav-link"><i class="fas fa-house"></i><span>Dashboard</span></a>
+  <a href="students.html" class="nav-link"><i class="fas fa-users"></i><span>Students</span></a>
+  <div class="reports-wrapper">
+    <input type="checkbox" id="categoryToggle">
+    <label for="categoryToggle" class="nav-parent-label"><i class="fas fa-layer-group nav-icon"></i><span>Manage Category</span><i class="fas fa-chevron-down nav-arrow"></i></label>
+    <div class="nav-submenu">
+      <a href="category.html" class="nav-link nav-sub"><i class="fas fa-folder"></i><span>Category</span></a>
+      <a href="sub_category.html" class="nav-link nav-sub"><i class="fas fa-folder-open"></i><span>Sub Category</span></a>
+    </div>
+  </div>  
+  <a href="courses.html" class="nav-link"><i class="fas fa-book-open"></i><span>Courses</span></a>
+  
+  <div class="nav-section-label">Management</div>
+  <a href="instructor.html" class="nav-link"><i class="fas fa-user-tie"></i><span>Instructors</span></a>
+  <a href="books.html" class="nav-link"><i class="fas fa-book"></i><span>Books</span></a>
+  <a href="orders.html" class="nav-link"><i class="fas fa-cart-shopping"></i><span>Orders</span></a>
+  <a href="certificates.html" class="nav-link"><i class="fas fa-certificate"></i><span>Certificates</span></a>
+  <a href="review.html" class="nav-link"><i class="fas fa-star"></i><span>Review</span></a>
+
+  <div class="nav-section-label">Event</div>
+  <a href="webinars.html" class="nav-link"><i class="fas fa-video"></i><span>Webinars</span></a>
+  
+  <div class="nav-section-label">Analytics</div>
+  <div class="reports-wrapper">
+    <input type="checkbox" id="reportsToggle">
+    <label for="reportsToggle" class="nav-parent-label"><i class="fas fa-chart-bar nav-icon"></i><span>Reports</span><i class="fas fa-chevron-down nav-arrow"></i></label>
+    <div class="nav-submenu">
+      <a href="reportstudent.html" class="nav-link nav-sub"><i class="fas fa-user-graduate"></i><span>Student Report</span></a>
+      <a href="reportrevenue.html" class="nav-link nav-sub"><i class="fas fa-dollar-sign"></i><span>Revenue Report</span></a>
+      <a href="reportcourse.html" class="nav-link nav-sub"><i class="fas fa-book-open"></i><span>Course Report</span></a>
+      <a href="reportprogress.html" class="nav-link nav-sub"><i class="fas fa-chart-line"></i><span>Progress Report</span></a>
+      <a href="reportwebinar.html" class="nav-link nav-sub"><i class="fas fa-video"></i><span>Webinar Report</span></a>
+    </div>
+  </div>
+
+  <div class="nav-section-label">Settings</div>
+  <div class="reports-wrapper">
+    <input type="checkbox" id="appSettingsToggle">
+    <label for="appSettingsToggle" class="nav-parent-label">
+      <i class="fas fa-sliders-h nav-icon"></i>
+      <span>Application Settings</span><i class="fas fa-chevron-down nav-arrow"></i>
+    </label>
+    <div class="nav-submenu">
+      <a href="sitesettings.html" class="nav-link nav-sub"><i class="fas fa-globe"></i><span>Site Settings</span></a>
+      <a href="sliders.html" class="nav-link nav-sub"><i class="fas fa-images"></i><span>Sliders</span></a>
+      <a href="partners.html" class="nav-link nav-sub"><i class="fas fa-handshake"></i><span>Partners</span></a>
+      <a href="blogs.html" class="nav-link nav-sub"><i class="fas fa-blog"></i><span>Blogs</span></a>
+      <a href="subscriber.html" class="nav-link nav-sub active"><i class="fas fa-envelope-open-text"></i><span>Subscribers</span></a>
+    </div>
+  </div>
+  <a href="settings.html" class="nav-link"><i class="fas fa-gear"></i><span>Settings</span></a>
+  <a href="login.html" class="nav-link" onclick="logout()"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a>
+  <div class="sidebar-footer">
+    <div class="admin-card">
+      <a href="profile.html" style="text-decoration: none;">
+        <div class="admin-avatar">AD</div>
+      </a>
+      <div>
+        <div class="admin-name">Admin User</div>
+        <div class="admin-role">Super Administrator</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="topbar-left">
+      <h1>Subscribers</h1>
+      <p>View all subscribers details</p>
+    </div>
+    <div class="topbar-right">
+      <div class="search-bar">
+        <i class="fas fa-search"></i>
+        <input type="text" id="searchInput" placeholder="Search subscribers…">
+      </div>
+      <button class="top-btn" title="Notifications">
+        <i class="fas fa-bell"></i><span class="notif-dot"></span>
+      </button>
+      <button class="top-btn" title="Messages"><i class="fas fa-envelope"></i></button>
+      <a href="profile.html" style="text-decoration: none;"><div class="user-avatar">AD</div></a>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+    <div class="page-header">
+      <div><h2>Subscribers Listing</h2><p>Manage and view all email subscribers</p></div>
+      <div class="header-actions">
+        <div class="bulk-actions">
+          <button class="btn-primary" onclick="sendBulkEmail()">
+            <i class="fas fa-paper-plane"></i> Send Mail
+          </button>
+          <button class="btn-primary" onclick="openTemplateModal()">
+            <i class="fas fa-edit"></i> Create Promotion Template
+          </button>
+        </div>
+        <button class="btn-primary" onclick="openAddModal()" style="margin-left: 10px;">
+          <i class="fas fa-plus"></i> Add Subscriber
+        </button>
+      </div>
+    </div>
+
+    <!-- SUBSCRIBERS TABLE -->
+    <div class="table-card">
+     
+      <table class="book-table">
+        <thead>
+          <tr>
+            <th style="width: 50px;"><input type="checkbox" id="selectAllHeader"><span>Select All</span></th>
+            <th>Email ID</th>
+            <th>Created Date</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="subscriberTable">
+
+          <!-- SUBSCRIBER 1 -->
+          <tr data-subscriber='{"email":"john.doe@example.com","created":"2024-01-15 10:30 AM"}'>
+            <td><input type="checkbox" class="row-checkbox" data-email="john.doe@example.com"></td>
+            <td>john.doe@example.com</td>
+            <td>2024-01-15 10:30 AM</td>
+            <td>
+              <div class="action-btns">
+                <button class="act-btn act-view" title="View"><i class="fas fa-eye"></i></button>
+                <button class="act-btn act-del" title="Delete"><i class="fas fa-trash"></i></button>
+              </div>
+            </td>
+          </tr>
+
+          <!-- SUBSCRIBER 2 -->
+          <tr data-subscriber='{"email":"sarah.wilson@gmail.com","created":"2024-01-16 02:45 PM"}'>
+            <td><input type="checkbox" class="row-checkbox" data-email="sarah.wilson@gmail.com"></td>
+            <td>sarah.wilson@gmail.com</td>
+            <td>2024-01-16 02:45 PM</td>
+            <td>
+              <div class="action-btns">
+                <button class="act-btn act-view" title="View"><i class="fas fa-eye"></i></button>
+                <button class="act-btn act-del" title="Delete"><i class="fas fa-trash"></i></button>
+              </div>
+            </td>
+          </tr>
+
+          <!-- SUBSCRIBER 3 -->
+          <tr data-subscriber='{"email":"mike.johnson@company.com","created":"2024-01-17 09:15 AM"}'>
+            <td><input type="checkbox" class="row-checkbox" data-email="mike.johnson@company.com"></td>
+            <td>mike.johnson@company.com</td>
+            <td>2024-01-17 09:15 AM</td>
+            <td>
+              <div class="action-btns">
+                <button class="act-btn act-view" title="View"><i class="fas fa-eye"></i></button>
+                <button class="act-btn act-del" title="Delete"><i class="fas fa-trash"></i></button>
+              </div>
+            </td>
+          </tr>
+
+          <!-- SUBSCRIBER 4 -->
+          <tr data-subscriber='{"email":"emily.davis@yahoo.com","created":"2024-01-18 04:20 PM"}'>
+            <td><input type="checkbox" class="row-checkbox" data-email="emily.davis@yahoo.com"></td>
+            <td>emily.davis@yahoo.com</td>
+            <td>2024-01-18 04:20 PM</td>
+            <td>
+              <div class="action-btns">
+                <button class="act-btn act-view" title="View"><i class="fas fa-eye"></i></button>
+                <button class="act-btn act-del" title="Delete"><i class="fas fa-trash"></i></button>
+              </div>
+            </td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- VIEW MODAL -->
+  <div class="modal-overlay" id="viewModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3><i class="fas fa-eye"></i> Subscriber Details</h3>
+        <button class="modal-close" id="closeViewModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="view-details">
+          <h4><i class="fas fa-envelope"></i> Email Information</h4>
+          <p><strong>Email:</strong> <span id="viewEmail"></span></p>
+          <p><strong>Created:</strong> <span id="viewCreated"></span></p>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn-primary" id="closeViewFromFoot">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD SUBSCRIBER MODAL -->
+  <div class="modal-overlay" id="addModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3><i class="fas fa-plus"></i> Add Subscriber</h3>
+        <button class="modal-close" id="closeAddModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="addForm">
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="addEmail" required>
+          </div>
+        </form>
+      </div>
+      <div class="modal-foot">
+        <button class="btn-secondary" id="cancelAdd">Cancel</button>
+        <button class="btn-primary" onclick="saveSubscriber()">Add Subscriber</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- EMAIL TEMPLATE MODAL -->
+  <div class="modal-overlay" id="templateModal">
+    <div class="modal-box" style="max-width: 800px;">
+      <div class="modal-head">
+        <h3><i class="fas fa-edit"></i> Create Promotion Template</h3>
+        <button class="modal-close" id="closeTemplateModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Subject</label>
+          <input type="text" id="templateSubject" placeholder="Enter email subject">
+        </div>
+        <div class="form-group">
+          <label>Email Content</label>
+          <textarea id="templateContent" rows="12" placeholder="Write your promotion content here..."></textarea>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn-secondary" id="cancelTemplate">Cancel</button>
+        <button class="btn-primary" onclick="saveTemplate()">Save Template</button>
+        <button class="btn-success" onclick="sendTemplateEmail()" style="margin-left: 10px;">
+          <i class="fas fa-paper-plane"></i> Send to Selected
+        </button>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /.main -->
+
+<script>
+  // ── Modal helpers ──────────────────────────────────────
+  function openModal(id) {
+    document.getElementById(id).classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(id) {
+    document.getElementById(id).classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  // ── Checkbox functionality ─────────────────────────────
+  document.getElementById('selectAllHeader').onclick = function() {
+    const checkboxes = document.querySelectorAll('.row-checkbox');
+    checkboxes.forEach(cb => cb.checked = this.checked);
+  };
+
+  document.getElementById('selectAllCheckbox').onclick = function() {
+    document.getElementById('selectAllHeader').checked = this.checked;
+    const checkboxes = document.querySelectorAll('.row-checkbox');
+    checkboxes.forEach(cb => cb.checked = this.checked);
+  };
+
+  // ── View modal ─────────────────────────────────────────
+  document.getElementById('closeViewModal').onclick = () => closeModal('viewModal');
+  document.getElementById('closeViewFromFoot').onclick = () => closeModal('viewModal');
+  document.getElementById('viewModal').onclick = (e) => {
+    if (e.target === this) closeModal('viewModal');
+  };
+
+  function openViewModal(row) {
+    const s = JSON.parse(row.dataset.subscriber);
+    document.getElementById('viewEmail').textContent = s.email;
+    document.getElementById('viewCreated').textContent = s.created;
+    openModal('viewModal');
+  }
+
+  // ── Add subscriber ─────────────────────────────────────
+  document.getElementById('closeAddModal').onclick = () => closeModal('addModal');
+  document.getElementById('cancelAdd').onclick = () => closeModal('addModal');
+  document.getElementById('addModal').onclick = (e) => {
+    if (e.target === this) closeModal('addModal');
+  };
+
+  function openAddModal() {
+    document.getElementById('addForm').reset();
+    openModal('addModal');
+  }
+
+  function saveSubscriber() {
+    const email = document.getElementById('addEmail').value;
+    if (!email) return alert('Email is required');
+    
+    const now = new Date().toLocaleString('en-US', {
+      year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
+    });
+    
+    const newRow = `
+      <tr data-subscriber='{"email":"${email}","created":"${now}"}'>
+        <td><input type="checkbox" class="row-checkbox" data-email="${email}"></td>
+        <td>${email}</td>
+        <td>${now}</td>
+        <td>
+          <div class="action-btns">
+            <button class="act-btn act-view" title="View"><i class="fas fa-eye"></i></button>
+            <button class="act-btn act-del" title="Delete"><i class="fas fa-trash"></i></button>
+          </div>
+        </td>
+      </tr>`;
+    
+    document.getElementById('subscriberTable').insertAdjacentHTML('afterbegin', newRow);
+    closeModal('addModal');
+  }
+
+  // ── Bulk actions ───────────────────────────────────────
+  function sendBulkEmail() {
+    const selected = Array.from(document.querySelectorAll('.row-checkbox:checked'));
+    if (selected.length === 0) {
+      return alert('Please select subscribers to send email');
+    }
+    const emails = selected.map(cb => cb.dataset.email).join(', ');
+    alert(`Sending email to: ${emails}\n(${selected.length} subscribers)`);
+  }
+
+  function openTemplateModal() {
+    document.getElementById('templateSubject').value = '';
+    document.getElementById('templateContent').value = '';
+    openModal('templateModal');
+  }
+
+  document.getElementById('closeTemplateModal').onclick = () => closeModal('templateModal');
+  document.getElementById('cancelTemplate').onclick = () => closeModal('templateModal');
+  document.getElementById('templateModal').onclick = (e) => {
+    if (e.target === this) closeModal('templateModal');
+  };
+
+  function saveTemplate() {
+    const subject = document.getElementById('templateSubject').value;
+    const content = document.getElementById('templateContent').value;
+    if (subject && content) {
+      alert('Template saved successfully!');
+      closeModal('templateModal');
+    } else {
+      alert('Please fill subject and content');
+    }
+  }
+
+  function sendTemplateEmail() {
+    const selected = Array.from(document.querySelectorAll('.row-checkbox:checked'));
+    if (selected.length === 0) {
+      return alert('Please select subscribers');
+    }
+    alert(`Template email sent to ${selected.length} subscribers!`);
+    closeModal('templateModal');
+  }
+
+  // ── Event delegation ───────────────────────────────────
+  document.addEventListener('click', function(e) {
+    const delBtn = e.target.closest('.act-del');
+    if (delBtn) {
+      const row = delBtn.closest('tr');
+      if (confirm('Are you sure you want to delete this subscriber?')) {
+        row.style.transition = '0.3s';
+        row.style.opacity = '0';
+        setTimeout(() => row.remove(), 300);
+      }
+      return;
+    }
+
+    const viewBtn = e.target.closest('.act-view');
+    if (viewBtn) {
+      openViewModal(viewBtn.closest('tr'));
+      return;
+    }
+  });
+
+  // ── Search ─────────────────────────────────────────────
+  document.getElementById('searchInput').addEventListener('input', function() {
+    const term = this.value.toLowerCase();
+    document.querySelectorAll('#subscriberTable tr').forEach(row => {
+      row.style.display = row.textContent.toLowerCase().includes(term) ? '' : 'none';
+    });
+  });
+
+  // ── Mobile & logout ────────────────────────────────────
+  document.getElementById('mobileToggle').onclick = () => {
+    document.getElementById('sidebar').classList.toggle('open');
+    document.getElementById('mobileOverlay').classList.toggle('open');
+  };
+  document.getElementById('mobileOverlay').onclick = () => {
+    document.getElementById('sidebar').classList.remove('open');
+    document.getElementById('mobileOverlay').classList.remove('open');
+  };
+
+  function logout() {
+    if (confirm('Are you sure you want to logout?')) window.location.href = 'login.html';
+  }
+</script>
+
+<style>
+.form-group { margin-bottom: 20px; }
+.form-group label { 
+  display: block; font-weight: 500; color: #4a5568; margin-bottom: 6px; 
+}
+.form-group input, .form-group textarea { 
+  width: 100%; padding: 12px 16px; border: 2px solid #e2e8f0; 
+  border-radius: 8px; font-size: 14px; transition: border-color 0.2s; 
+  box-sizing: border-box;
+}
+.form-group input:focus, .form-group textarea:focus { 
+  outline: none; border-color: #4299e1; 
+}
+.bulk-actions { display: flex; gap: 10px; align-items: center; }
+.table-header { padding: 20px; border-bottom: 1px solid #e2e8f0; display: flex; align-items: center; }
+.table-select-all label { 
+  display: flex; align-items: center; gap: 8px; cursor: pointer; 
+  font-weight: 500; color: #4a5568;
+}
+.table-select-all input[type="checkbox"] { 
+  width: 18px; height: 18px; accent-color: #4299e1;
+}
+.row-checkbox { width: 18px; height: 18px; accent-color: #4299e1; }
+.btn-success { 
+  background: #48bb78; color: white; border: none; padding: 12px 20px; 
+  border-radius: 8px; cursor: pointer; font-weight: 500;
+}
+.btn-success:hover { background: #38a169; }
+</style>
+
+</body>
+</html>

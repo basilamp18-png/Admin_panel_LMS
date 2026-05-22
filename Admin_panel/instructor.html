@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Rebatur LMS – Instructors</title>
+<link rel="stylesheet" href="assets/styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+
+</style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <i id="toastIcon" class="fas fa-check-circle"></i>
+  <span id="toastMsg"></span>
+</div>
+
+<button class="mobile-toggle" id="mobileToggle"><i class="fas fa-bars"></i></button>
+<div class="mobile-overlay" id="mobileOverlay"></div>
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-icon"><i class="fas fa-graduation-cap"></i></div>
+    <div><div class="brand-name">Rebatur</div><div class="brand-tag">LMS PLATFORM</div></div>
+  </div>
+  <div class="nav-section-label">Main</div>
+  <a href="dashboard.html" class="nav-link"><i class="fas fa-house"></i><span>Dashboard</span></a>
+  <a href="students.html" class="nav-link"><i class="fas fa-users"></i><span>Students</span></a>
+  <div class="reports-wrapper">
+    <input type="checkbox" id="categoryToggle">
+    <label for="categoryToggle" class="nav-parent-label"><i class="fas fa-layer-group nav-icon"></i><span>Manage Category</span><i class="fas fa-chevron-down nav-arrow"></i></label>
+    <div class="nav-submenu">
+      <a href="category.html" class="nav-link nav-sub"><i class="fas fa-folder"></i><span>Category</span></a>
+      <a href="sub_category.html" class="nav-link nav-sub"><i class="fas fa-folder-open"></i><span>Sub Category</span></a>
+    </div>
+  </div>
+  <a href="courses.html" class="nav-link"><i class="fas fa-book-open"></i><span>Courses</span></a>
+  <div class="nav-section-label">Management</div>
+  <a href="instructor.html" class="nav-link active"><i class="fas fa-user-tie"></i><span>Instructors</span></a>
+  <a href="books.html" class="nav-link"><i class="fas fa-book"></i><span>Books</span></a>
+  <a href="orders.html" class="nav-link"><i class="fas fa-cart-shopping"></i><span>Orders</span></a>
+  <a href="certificates.html" class="nav-link"><i class="fas fa-certificate"></i><span>Certificates</span></a>
+  <a href="review.html" class="nav-link"><i class="fas fa-star"></i><span>Review</span></a>
+
+  <div class="nav-section-label">Event</div>
+  <a href="webinars.html" class="nav-link"><i class="fas fa-video"></i><span>Webinars</span></a>
+
+  <div class="nav-section-label">Analytics</div>
+  <div class="reports-wrapper">
+    <input type="checkbox" id="reportsToggle">
+    <label for="reportsToggle" class="nav-parent-label"><i class="fas fa-chart-bar nav-icon"></i><span>Reports</span><i class="fas fa-chevron-down nav-arrow"></i></label>
+    <div class="nav-submenu">
+      <a href="reportstudent.html" class="nav-link nav-sub"><i class="fas fa-user-graduate"></i><span>Student Report</span></a>
+      <a href="reportrevenue.html" class="nav-link nav-sub"><i class="fas fa-dollar-sign"></i><span>Revenue Report</span></a>
+      <a href="reportcourse.html" class="nav-link nav-sub"><i class="fas fa-book-open"></i><span>Course Report</span></a>
+      <a href="reportprogress.html" class="nav-link nav-sub"><i class="fas fa-chart-line"></i><span>Progress Report</span></a>
+      <a href="reportwebinar.html" class="nav-link nav-sub"><i class="fas fa-video"></i><span>Webinar Report</span></a>
+    </div>
+  </div>
+  <div class="nav-section-label">Settings</div>
+  <div class="reports-wrapper">
+    <input type="checkbox" id="appSettingsToggle">
+    <label for="appSettingsToggle" class="nav-parent-label"><i class="fas fa-sliders-h nav-icon"></i><span>Application Settings</span><i class="fas fa-chevron-down nav-arrow"></i></label>
+    <div class="nav-submenu">
+      <a href="sitesettings.html" class="nav-link nav-sub"><i class="fas fa-globe"></i><span>Site Settings</span></a>
+      <a href="sliders.html" class="nav-link nav-sub"><i class="fas fa-images"></i><span>Sliders</span></a>
+      <a href="blogs.html" class="nav-link nav-sub"><i class="fas fa-blog"></i><span>Blogs</span></a>
+      <a href="subscriber.html" class="nav-link nav-sub"><i class="fas fa-envelope-open-text"></i><span>Subscribers</span></a>
+    </div>
+  </div>
+  <a href="settings.html" class="nav-link"><i class="fas fa-gear"></i><span>Settings</span></a>
+  <a href="login.html" class="nav-link"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a>
+  <div class="sidebar-footer">
+    <div class="admin-card">
+      <img src="https://i.pravatar.cc/150?img=68" id="sidebarAvatar" class="admin-avatar-img" alt="Admin">
+      <div><div class="admin-name" id="sidebarName">Admin User</div><div class="admin-role">Super Administrator</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="topbar">
+    <div class="topbar-left">
+      <h1>Instructor Management</h1>
+      <p>Manage instructors, categories and performance</p>
+    </div>
+    <div class="topbar-right">
+      <div class="search-bar">
+        <i class="fas fa-search"></i>
+        <input type="text" id="searchInput" placeholder="Search instructors…" oninput="applyFilters()">
+      </div>
+      <button class="top-btn"><i class="fas fa-bell"></i><span class="notif-dot"></span></button>
+      <button class="top-btn"><i class="fas fa-envelope"></i></button>
+      <div class="topbar-avatar-wrap"><img src="https://i.pravatar.cc/150?img=68" id="topbarAvatar" class="topbar-avatar-img" alt="Admin"></div>
+    </div>
+  </div>
+
+  <div class="content">
+    <div class="page-header">
+      <div><h2>All Instructors</h2><p>View and manage instructor profiles</p></div>
+      <button class="btn-primary" onclick="openCreateModal()"><i class="fas fa-plus"></i> Create Instructor</button>
+    </div>
+
+    <div class="filter-tabs">
+      <button class="tab-btn active" onclick="filterByTab(this,'all')">All</button>
+      <button class="tab-btn" onclick="filterByTab(this,'active')">Active</button>
+      <button class="tab-btn" onclick="filterByTab(this,'inactive')">Inactive</button>
+    </div>
+
+    <div class="instructor-grid" id="instructorGrid"></div>
+  </div>
+</div>
+
+<!-- VIEW MODAL -->
+<div class="modal-backdrop" id="viewModal" onclick="closeOnBackdrop(event,'viewModal')">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>Instructor Details</h3>
+      <button class="modal-close" onclick="closeModal('viewModal')"><i class="fas fa-xmark"></i></button>
+    </div>
+    <div class="view-cover">
+      <img id="vCoverImg" src="" alt="">
+      <div class="view-cover-overlay"></div>
+      <div class="view-cover-avatar"><img id="vAvatarImg" src="" alt=""></div>
+    </div>
+    <div class="view-info-wrap">
+      <div id="vBadge" style="display:inline-block;padding:3px 12px;border-radius:20px;font-size:10.5px;font-weight:700;margin-bottom:8px;"></div>
+      <div class="view-name" id="vName"></div>
+      <div class="view-spec" id="vSpec"></div>
+      <div class="view-stat-grid">
+        <div class="view-stat-box"><div class="lbl">Email</div><div class="val" id="vEmail"></div></div>
+        <div class="view-stat-box"><div class="lbl">Phone</div><div class="val" id="vPhone"></div></div>
+        <div class="view-stat-box"><div class="lbl">Rating</div><div class="val" id="vRating"></div></div>
+        <div class="view-stat-box"><div class="lbl">Students</div><div class="val" id="vStudents"></div></div>
+      </div>
+      <div class="view-bio" id="vBio"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-primary" onclick="openEditFromView()"><i class="fas fa-pen"></i> Edit</button>
+      <button class="btn-danger"  onclick="deleteFromView()"><i class="fas fa-trash"></i> Delete</button>
+      <button class="btn-ghost"   onclick="closeModal('viewModal')">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- CREATE / EDIT MODAL -->
+<div class="modal-backdrop" id="createModal" onclick="closeOnBackdrop(event,'createModal')">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="createModalTitle">Create New Instructor</h3>
+      <button class="modal-close" onclick="closeModal('createModal')"><i class="fas fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group full-width">
+          <label>Full Name</label>
+          <input type="text" id="cName" placeholder="e.g. Sarah Johnson">
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="cEmail" placeholder="sarah@example.com">
+        </div>
+        <div class="form-group">
+          <label>Phone</label>
+          <input type="tel" id="cPhone" placeholder="+91 98765 43210">
+        </div>
+        
+        <!-- CATEGORY -->
+        <div class="form-group full-width">
+          <label>Category</label>
+          <div class="dropdown-checkbox" id="catDropdown">
+            <div class="dc-trigger" id="catTrigger" onclick="toggleDropdown('catDropdown')">
+              <span id="catTriggerText">Select category…</span>
+              <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="dc-panel" id="catPanel">
+              <div class="dc-group-head"><i class="fas fa-tag"></i> Categories</div>
+              <div class="dc-item" onclick="onCatPick('it','IT & Technology',event)"><input type="checkbox" id="cat-it"><label for="cat-it">IT &amp; Technology</label></div>
+              <div class="dc-item" onclick="onCatPick('medical','Medical',event)"><input type="checkbox" id="cat-medical"><label for="cat-medical">Medical</label></div>
+              <div class="dc-item" onclick="onCatPick('business','Business',event)"><input type="checkbox" id="cat-business"><label for="cat-business">Business</label></div>
+              <div class="dc-item" onclick="onCatPick('design','Design',event)"><input type="checkbox" id="cat-design"><label for="cat-design">Design</label></div>
+            </div>
+          </div>
+          <div class="dc-selected-tags" id="catTags"></div>
+        </div>
+        <!-- SUBCATEGORY -->
+        <div class="form-group full-width">
+          <label>Sub-Category</label>
+          <div class="dropdown-checkbox" id="subDropdown">
+            <div class="dc-trigger" id="subTrigger" onclick="toggleDropdown('subDropdown')">
+              <span id="subTriggerText">Select sub-category…</span>
+              <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="dc-panel" id="subPanel">
+              <div id="subPanelInner"><div class="dc-group-head"><i class="fas fa-info-circle"></i> Select a category first</div></div>
+            </div>
+          </div>
+          <div class="dc-selected-tags" id="subTags"></div>
+        </div>
+        <!-- SPECIALIZATION -->
+<div class="form-group full-width">
+  <label>Specialization</label>
+
+  <div class="dropdown-checkbox" id="specDropdown">
+
+    <!-- TRIGGER -->
+    <div class="dc-trigger" id="specTrigger"
+         onclick="toggleDropdown('specDropdown')">
+
+      <span id="specTriggerText">
+        Select specialization…
+      </span>
+
+      <i class="fas fa-chevron-down"></i>
+    </div>
+
+    <!-- PANEL -->
+    <div class="dc-panel" id="specPanel">
+
+      <div class="dc-group-head">
+        <i class="fas fa-star"></i>
+        Specializations
+      </div>
+
+      <div class="dc-item"
+           onclick="toggleSpec('frontend','Frontend Developer',event)">
+        <input type="checkbox" id="spec-frontend">
+        <label for="spec-frontend">Frontend Developer</label>
+      </div>
+
+      <div class="dc-item"
+           onclick="toggleSpec('backend','Backend Developer',event)">
+        <input type="checkbox" id="spec-backend">
+        <label for="spec-backend">Backend Developer</label>
+      </div>
+
+      <div class="dc-item"
+           onclick="toggleSpec('fullstack','Full Stack Developer',event)">
+        <input type="checkbox" id="spec-fullstack">
+        <label for="spec-fullstack">Full Stack Developer</label>
+      </div>
+
+      <div class="dc-item"
+           onclick="toggleSpec('uiux','UI/UX Designer',event)">
+        <input type="checkbox" id="spec-uiux">
+        <label for="spec-uiux">UI/UX Designer</label>
+      </div>
+
+      <div class="dc-item"
+           onclick="toggleSpec('marketing','Digital Marketer',event)">
+        <input type="checkbox" id="spec-marketing">
+        <label for="spec-marketing">Digital Marketer</label>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- TAGS -->
+  <div class="dc-selected-tags" id="specTags"></div>
+
+</div>
+
+        <div class="form-group full-width">
+          <label>Bio</label>
+          <textarea id="cBio" placeholder="Brief bio about the instructor…"></textarea>
+        </div>
+        <div class="form-group full-width">
+          <label>Status</label>
+          <select id="cStatus">
+            <option value="active">Active</option>
+            <option value="inactive">Inactive</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-primary" id="createSaveBtn" onclick="saveInstructor()"><i class="fas fa-check"></i> Create Instructor</button>
+      <button class="btn-ghost" onclick="closeModal('createModal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  let selectedSpecs = {};
+
+function toggleSpec(key, label, e) {
+
+  e.stopPropagation();
+
+  const cb = document.getElementById("spec-" + key);
+
+  if (e.target !== cb) {
+    cb.checked = !cb.checked;
+  }
+
+  if (cb.checked) {
+    selectedSpecs[key] = label;
+  } else {
+    delete selectedSpecs[key];
+  }
+
+  updateSpecUI();
+}
+
+function removeSpec(key) {
+
+  delete selectedSpecs[key];
+
+  const cb = document.getElementById("spec-" + key);
+
+  if (cb) cb.checked = false;
+
+  updateSpecUI();
+}
+
+function updateSpecUI() {
+
+  const values = Object.values(selectedSpecs);
+
+  document.getElementById("specTriggerText").textContent =
+    values.length
+      ? values.slice(0, 2).join(", ") +
+        (values.length > 2 ? ` +${values.length - 2}` : "")
+      : "Select specialization…";
+
+  document.getElementById("specTags").innerHTML =
+    Object.entries(selectedSpecs)
+      .map(
+        ([k, v]) =>
+          `<div class="dc-tag">${v}<button onclick="removeSpec('${k}')">✕</button></div>`
+      )
+      .join("");
+}
+const SUBCATEGORIES={it:[{id:'webdev',label:'Web Development'},{id:'mobile',label:'Mobile Apps'},{id:'data',label:'Data Science'},{id:'devops',label:'DevOps'},{id:'cloud',label:'Cloud Computing'}],medical:[{id:'cardio',label:'Cardiology'},{id:'neuro',label:'Neurology'},{id:'pedia',label:'Pediatrics'},{id:'pharma',label:'Pharmacology'}],business:[{id:'digital',label:'Digital Marketing'},{id:'finance',label:'Finance'},{id:'mgmt',label:'Management'},{id:'hr',label:'Human Resources'}],design:[{id:'ui',label:'UI/UX Design'},{id:'graphic',label:'Graphic Design'},{id:'motion',label:'Motion Graphics'}]};
+let instructors=[{id:2,status:'active',name:'Dr. Michael Chen',email:'michael@rebatur.com',phone:'+91 234 567 8902',specialization:'Data Scientist',bio:'PhD in Machine Learning with 10+ years of industry experience.',rating:4.8,students:89,courses:8,categories:['IT & Technology'],subcategories:['Data Science','DevOps'],img:'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=600&q=80'},{id:3,status:'inactive',name:'Emily Rodriguez',email:'emily@rebatur.com',phone:'+91 234 567 8903',specialization:'Digital Marketer',bio:'Growth hacking specialist with 50M+ campaign reach across social platforms.',rating:4.9,students:156,courses:15,categories:['Business'],subcategories:['Digital Marketing','Finance'],img:'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=600&q=80'},{id:4,status:'active',name:'Dr. Priya Menon',email:'priya@rebatur.com',phone:'+91 234 567 8904',specialization:'Cardiologist',bio:'15 years of clinical experience in cardiac care and medical education.',rating:5.0,students:67,courses:6,categories:['Medical'],subcategories:['Cardiology'],img:'https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=600&q=80'},{id:5,status:'active',name:'James Okafor',email:'james@rebatur.com',phone:'+91 234 567 8905',specialization:'UI/UX Designer',bio:'Award-winning designer with expertise in product design and user research.',rating:4.7,students:93,courses:9,categories:['Design'],subcategories:['UI/UX Design','Graphic Design'],img:'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80'},{id:6,status:'inactive',name:'Aisha Khalid',email:'aisha@rebatur.com',phone:'+91 234 567 8906',specialization:'Cloud Architect',bio:'AWS certified architect specializing in scalable infrastructure.',rating:4.6,students:44,courses:5,categories:['IT & Technology'],subcategories:['Cloud Computing','DevOps'],img:'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=600&q=80'},{id:7,status:'active',name:'Tom Navarro',email:'tom@rebatur.com',phone:'+91 234 567 8907',specialization:'Finance & Investment',bio:'CFA charterholder with 12 years in equity research and corporate finance.',rating:4.8,students:112,courses:11,categories:['Business'],subcategories:['Finance','Management'],img:'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=600&q=80'},{id:8,status:'active',name:'Lena Fischer',email:'lena@rebatur.com',phone:'+91 234 567 8908',specialization:'Motion Graphics',bio:'Creative director bringing stories to life through animation.',rating:4.9,students:78,courses:7,categories:['Design'],subcategories:['Motion Graphics'],img:'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600&q=80'}];
+let currentId=null,editMode=false,activeTab='all',selectedCats={},selectedSubs={};
+
+function renderInstructors(list){
+  const grid=document.getElementById('instructorGrid');
+  if(!list.length){grid.innerHTML=`<div class="empty-state" style="grid-column:1/-1"><i class="fas fa-chalkboard-teacher"></i><p>No instructors found.</p></div>`;return;}
+  grid.innerHTML=list.map(i=>{
+    const isActive=i.status==='active';
+    const tags=(i.subcategories||[]).slice(0,2).map(t=>`<span class="card-tag">${t}</span>`).join('')+(i.subcategories&&i.subcategories.length>2?`<span class="card-tag">+${i.subcategories.length-2}</span>`:'');
+    return `<div class="instructor-card"><div class="card-cover"><img src="${i.img}" alt="${i.name}" loading="lazy"><div class="card-cover-overlay"></div><div class="card-status-badge ${isActive?'badge-active':'badge-inactive'}">${isActive?'Active':'Inactive'}</div><div class="card-avatar-wrap"><img src="${i.img}" alt="${i.name}" loading="lazy"></div></div><div class="card-body"><div class="card-name">${i.name}</div><div class="card-spec">${i.specialization}</div><div class="card-stats"><div class="stat-pill-sm star"><i class="fas fa-star"></i>${i.rating}</div><div class="stat-pill-sm"><i class="fas fa-users"></i>${i.students}</div><div class="stat-pill-sm"><i class="fas fa-book-open"></i>${i.courses}</div></div>${tags?`<div class="card-tags">${tags}</div>`:''}</div><div class="card-actions">
+      <button class="action-btn btn-view" onclick="openViewModal(${i.id})"><i class="fas fa-eye"></i> View</button>
+      <button class="card-btn cb-edit" onclick="openEditModal(${i.id})"><i class="fas fa-pen"></i> Edit</button>
+      <button class="card-btn cb-delete" onclick="confirmDelete(${i.id})"><i class="fas fa-trash"></i> Delete</button></div></div>`;
+  }).join('');
+}
+function filterByTab(btn,tab){document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');activeTab=tab;applyFilters();}
+function applyFilters(){const q=document.getElementById('searchInput').value.toLowerCase();renderInstructors(instructors.filter(i=>(activeTab==='all'||i.status===activeTab)&&(i.name.toLowerCase().includes(q)||i.specialization.toLowerCase().includes(q))));}
+function openViewModal(id){const i=instructors.find(x=>x.id===id);if(!i)return;currentId=id;document.getElementById('vCoverImg').src=i.img;document.getElementById('vAvatarImg').src=i.img;document.getElementById('vName').textContent=i.name;document.getElementById('vSpec').textContent=i.specialization;document.getElementById('vEmail').textContent=i.email;document.getElementById('vPhone').textContent=i.phone||'—';document.getElementById('vRating').textContent=i.rating+' ★';document.getElementById('vStudents').textContent=i.students;document.getElementById('vBio').textContent=i.bio||'No bio provided.';const b=document.getElementById('vBadge');b.textContent=i.status.toUpperCase();b.style.cssText=i.status==='active'?'background:#dcfce7;color:#16a34a;':'background:#fee2e2;color:#dc2626;';openModal('viewModal');}
+function openEditFromView(){closeModal('viewModal');openEditModal(currentId);}
+function deleteFromView(){closeModal('viewModal');confirmDelete(currentId);}
+function openCreateModal(){editMode=false;currentId=null;document.getElementById('createModalTitle').textContent='Create New Instructor';document.getElementById('createSaveBtn').innerHTML='<i class="fas fa-check"></i> Create Instructor';['cName','cEmail','cPhone','cBio']
+.forEach(id=>document.getElementById(id).value='');
+
+selectedSpecs = {};
+updateSpecUI();
+
+document.querySelectorAll('[id^="spec-"]').forEach(cb=>{
+  cb.checked = false;
+});document.getElementById('cStatus').value='active';resetDropdowns();openModal('createModal');}
+function openEditModal(id){const i=instructors.find(x=>x.id===id);if(!i)return;editMode=true;currentId=id;document.getElementById('createModalTitle').textContent='Edit Instructor';document.getElementById('createSaveBtn').innerHTML='<i class="fas fa-save"></i> Save Changes';document.getElementById('cName').value=i.name;document.getElementById('cEmail').value=i.email;document.getElementById('cPhone').value=i.phone||'';selectedSpecs = {};
+
+(i.specialization || '')
+.split(',')
+.map(x => x.trim())
+.forEach(spec => {
+
+  const map = {
+    'Frontend Developer':'frontend',
+    'Backend Developer':'backend',
+    'Full Stack Developer':'fullstack',
+    'UI/UX Designer':'uiux',
+    'Digital Marketer':'marketing'
+  };
+
+  const key = map[spec];
+
+  if(key){
+    selectedSpecs[key] = spec;
+
+    const cb = document.getElementById('spec-' + key);
+
+    if(cb) cb.checked = true;
+  }
+});
+
+updateSpecUI();document.getElementById('cBio').value=i.bio||'';document.getElementById('cStatus').value=i.status;resetDropdowns();(i.categories||[]).forEach(cat=>{const entry=Object.entries({it:'IT & Technology',medical:'Medical',business:'Business',design:'Design'}).find(([,v])=>v===cat);if(entry){selectedCats[entry[0]]=entry[1];const cb=document.getElementById('cat-'+entry[0]);if(cb)cb.checked=true;}});refreshSubPanel();(i.subcategories||[]).forEach(sub=>{Object.entries(SUBCATEGORIES).forEach(([,subs])=>{const found=subs.find(s=>s.label===sub);if(found){selectedSubs[found.id]=found.label;const cb=document.getElementById('sub-'+found.id);if(cb)cb.checked=true;}});});updateTriggerText('catTrigger','catTriggerText',selectedCats,'Select category…');updateTriggerText('subTrigger','subTriggerText',selectedSubs,'Select sub-category…');renderTags('catTags',selectedCats,removeCat);renderTags('subTags',selectedSubs,removeSub);openModal('createModal');}
+function saveInstructor(){const name = document.getElementById('cName').value.trim(),
+email = document.getElementById('cEmail').value.trim(),
+specialization = Object.values(selectedSpecs).join(', ');if(!name || !email || Object.keys(selectedSpecs).length===0){showToast('Please fill Name, Email & Specialization.',true);return;}const catValues=Object.values(selectedCats),subValues=Object.values(selectedSubs);if(editMode){const i=instructors.find(x=>x.id===currentId);Object.assign(i,{name,email,phone:document.getElementById('cPhone').value.trim(),specialization,bio:document.getElementById('cBio').value.trim(),status:document.getElementById('cStatus').value,categories:catValues,subcategories:subValues});showToast(`"${name}" updated!`);}else{const imgs=['1494790108755-2616b612b786','1559839734-2b71ea197ec2','1438761681033-6461ffad8d80'];instructors.unshift({id:Date.now(),status:document.getElementById('cStatus').value,name,email,phone:document.getElementById('cPhone').value.trim(),specialization,bio:document.getElementById('cBio').value.trim(),rating:4.5,students:0,courses:0,categories:catValues,subcategories:subValues,img:`https://images.unsplash.com/photo-${imgs[Math.floor(Math.random()*imgs.length)]}?w=600&q=80`});showToast(`"${name}" created!`);}closeModal('createModal');applyFilters();}
+function confirmDelete(id){const i=instructors.find(x=>x.id===id);if(!i)return;if(confirm(`Delete "${i.name}"?`)){instructors=instructors.filter(x=>x.id!==id);applyFilters();showToast(`"${i.name}" deleted.`);}}
+function toggleDropdown(wId){const t=document.getElementById(wId).querySelector('.dc-trigger'),p=document.getElementById(wId).querySelector('.dc-panel'),o=p.classList.contains('open');document.querySelectorAll('.dc-panel').forEach(x=>x.classList.remove('open'));document.querySelectorAll('.dc-trigger').forEach(x=>x.classList.remove('open'));if(!o){p.classList.add('open');t.classList.add('open');}}
+function onCatPick(key,label,e){e.stopPropagation();const cb=document.getElementById('cat-'+key);if(e.target!==cb)cb.checked=!cb.checked;if(cb.checked)selectedCats[key]=label;else{delete selectedCats[key];(SUBCATEGORIES[key]||[]).forEach(s=>delete selectedSubs[s.id]);}updateTriggerText('catTrigger','catTriggerText',selectedCats,'Select category…');renderTags('catTags',selectedCats,removeCat);refreshSubPanel();updateTriggerText('subTrigger','subTriggerText',selectedSubs,'Select sub-category…');renderTags('subTags',selectedSubs,removeSub);}
+function onSubPick(catKey,subId,subLabel,e){e.stopPropagation();const cb=document.getElementById('sub-'+subId);if(e.target!==cb)cb.checked=!cb.checked;if(cb.checked)selectedSubs[subId]=subLabel;else delete selectedSubs[subId];updateTriggerText('subTrigger','subTriggerText',selectedSubs,'Select sub-category…');renderTags('subTags',selectedSubs,removeSub);}
+function refreshSubPanel(){const inner=document.getElementById('subPanelInner'),catKeys=Object.keys(selectedCats);if(!catKeys.length){inner.innerHTML=`<div class="dc-group-head"><i class="fas fa-info-circle"></i> Select a category first</div>`;return;}inner.innerHTML=catKeys.map(k=>`<div class="dc-group-head"><i class="fas fa-folder-open"></i>${selectedCats[k]}</div>`+(SUBCATEGORIES[k]||[]).map(s=>`<div class="dc-item" onclick="onSubPick('${k}','${s.id}','${s.label}',event)"><input type="checkbox" id="sub-${s.id}"${selectedSubs[s.id]?' checked':''}><label for="sub-${s.id}">${s.label}</label></div>`).join('')).join('');}
+function removeCat(key){delete selectedCats[key];const cb=document.getElementById('cat-'+key);if(cb)cb.checked=false;(SUBCATEGORIES[key]||[]).forEach(s=>delete selectedSubs[s.id]);updateTriggerText('catTrigger','catTriggerText',selectedCats,'Select category…');renderTags('catTags',selectedCats,removeCat);refreshSubPanel();updateTriggerText('subTrigger','subTriggerText',selectedSubs,'Select sub-category…');renderTags('subTags',selectedSubs,removeSub);}
+function removeSub(key){delete selectedSubs[key];const cb=document.getElementById('sub-'+key);if(cb)cb.checked=false;updateTriggerText('subTrigger','subTriggerText',selectedSubs,'Select sub-category…');renderTags('subTags',selectedSubs,removeSub);}
+function updateTriggerText(tId,sId,obj,ph){const vals=Object.values(obj);document.getElementById(sId).textContent=vals.length?vals.slice(0,2).join(', ')+(vals.length>2?` +${vals.length-2}`:''):ph;document.getElementById(tId).style.color=vals.length?'var(--text)':'';}
+function renderTags(cId,obj,fn){document.getElementById(cId).innerHTML=Object.entries(obj).map(([k,v])=>`<div class="dc-tag">${v}<button onclick="${fn.name}('${k}')" title="Remove">✕</button></div>`).join('');}
+function resetDropdowns(){selectedCats={};selectedSubs={};document.querySelectorAll('#catPanel input,#subPanel input').forEach(cb=>cb.checked=false);document.getElementById('catTriggerText').textContent='Select category…';document.getElementById('subTriggerText').textContent='Select sub-category…';document.getElementById('catTags').innerHTML='';document.getElementById('subTags').innerHTML='';document.getElementById('subPanelInner').innerHTML=`<div class="dc-group-head"><i class="fas fa-info-circle"></i> Select a category first</div>`;document.querySelectorAll('.dc-panel').forEach(p=>p.classList.remove('open'));document.querySelectorAll('.dc-trigger').forEach(t=>t.classList.remove('open'));}
+function openModal(id){document.getElementById(id).classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');document.querySelectorAll('.dc-panel').forEach(p=>p.classList.remove('open'));document.querySelectorAll('.dc-trigger').forEach(t=>t.classList.remove('open'));}
+function closeOnBackdrop(e,id){if(e.target.id===id)closeModal(id);}
+document.addEventListener('click',e=>{if(!e.target.closest('.dropdown-checkbox')){document.querySelectorAll('.dc-panel').forEach(p=>p.classList.remove('open'));document.querySelectorAll('.dc-trigger').forEach(t=>t.classList.remove('open'));}});
+function showToast(msg,isErr){document.getElementById('toastMsg').textContent=msg;const ico=document.getElementById('toastIcon');ico.className=isErr?'fas fa-circle-exclamation':'fas fa-check-circle';const t=document.getElementById('toast');t.className='toast '+(isErr?'error':'success');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000);}
+document.getElementById('mobileToggle').onclick=()=>{document.getElementById('sidebar').classList.toggle('open');document.getElementById('mobileOverlay').classList.toggle('open');};
+document.getElementById('mobileOverlay').onclick=()=>{document.getElementById('sidebar').classList.remove('open');document.getElementById('mobileOverlay').classList.remove('open');};
+const si=localStorage.getItem('adminImage');if(si){document.getElementById('sidebarAvatar').src=si;document.getElementById('topbarAvatar').src=si;}
+try{const p=JSON.parse(localStorage.getItem('adminProfile')||'{}');if(p.name)document.getElementById('sidebarName').textContent=p.name;}catch(e){}
+applyFilters();
+</script>
+</body>
+</html>

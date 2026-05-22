@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Rebatur LMS – Webinar Reports</title>
+
+<link rel="stylesheet" href="assets/styles.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<button class="mobile-toggle" id="mobileToggle"><i class="fas fa-bars"></i></button>
+<div class="mobile-overlay" id="mobileOverlay"></div>
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-icon"><i class="fas fa-graduation-cap"></i></div>
+    <div>
+      <div class="brand-name">Rebatur</div>
+      <div class="brand-tag">LMS PLATFORM</div>
+    </div>
+  </div>
+
+  <div class="nav-section-label">Main</div>
+  <a href="dashboard.html" class="nav-link active"><i class="fas fa-house"></i><span>Dashboard</span></a>
+  <a href="students.html" class="nav-link "><i class="fas fa-users"></i><span>Students</span></a>
+  <div class="reports-wrapper">
+    <input type="checkbox" id="categoryToggle">
+    <label for="categoryToggle" class="nav-parent-label"><i class="fas fa-layer-group nav-icon"></i><span>Manage Category</span><i class="fas fa-chevron-down nav-arrow"></i></label>
+    <div class="nav-submenu">
+      <a href="category.html" class="nav-link nav-sub"><i class="fas fa-folder"></i><span>Category</span></a>
+      <a href="sub_category.html" class="nav-link nav-sub"><i class="fas fa-folder-open"></i><span>Sub Category</span></a></div>
+  </div>  
+  <a href="courses.html" class="nav-link"><i class="fas fa-book-open"></i><span>Courses</span></a>
+  <div class="nav-section-label">Management</div>
+  <a href="instructor.html" class="nav-link"><i class="fas fa-user-tie"></i><span>Instructors</span></a>
+  <a href="books.html" class="nav-link"><i class="fas fa-book"></i><span>Books</span></a>
+  <a href="orders.html" class="nav-link"><i class="fas fa-cart-shopping"></i><span>Orders</span></a>
+  <a href="certificates.html" class="nav-link"><i class="fas fa-certificate"></i><span>Certificates</span></a>
+  <a href="review.html" class="nav-link"><i class="fas fa-star"></i><span>Review</span></a>
+  <div class="nav-section-label">Event</div>
+  <a href="webinars.html" class="nav-link"><i class="fas fa-video"></i><span>Webinars</span></a>
+  <div class="nav-section-label">Analytics</div>
+  <div class="reports-wrapper"><input type="checkbox" id="reportsToggle">
+  <label for="reportsToggle" class="nav-parent-label"><i class="fas fa-chart-bar nav-icon"></i><span>Reports</span><i class="fas fa-chevron-down nav-arrow"></i></label>
+  <div class="nav-submenu">
+    <a href="reportstudent.html" class="nav-link nav-sub"><i class="fas fa-user-graduate"></i><span>Student Report</span></a>
+    <a href="reportrevenue.html" class="nav-link nav-sub"><i class="fas fa-dollar-sign"></i><span>Revenue Report</span></a>
+    <a href="reportcourse.html" class="nav-link nav-sub"><i class="fas fa-book-open"></i><span>Course Report</span></a>
+    <a href="reportprogress.html" class="nav-link nav-sub"><i class="fas fa-chart-line"></i><span>Progress Report</span></a>
+    <a href="reportwebinar.html" class="nav-link nav-sub active"><i class="fas fa-cart-shopping"></i><span>Webinar Report</span></a>
+  </div>
+  </div>
+  <div class="nav-section-label">Settings</div>
+<div class="reports-wrapper"><input type="checkbox" id="appSettingsToggle">
+  <label for="appSettingsToggle" class="nav-parent-label">
+    <i class="fas fa-sliders-h nav-icon"></i>
+    <span>Application Settings</span><i class="fas fa-chevron-down nav-arrow"></i></label>
+  <div class="nav-submenu">
+    <a href="sitesettings.html" class="nav-link nav-sub"><i class="fas fa-globe"></i><span>Site Settings</span></a>
+    <a href="sliders.html" class="nav-link nav-sub"><i class="fas fa-images"></i><span>Sliders</span></a>
+    <a href="blogs.html" class="nav-link nav-sub"><i class="fas fa-blog"></i><span>Blogs</span></a>
+    <a href="subscriber.html" class="nav-link nav-sub"><i class="fas fa-envelope-open-text"></i><span>Subscribers</span></a>
+  </div>
+</div>
+  <a href="settings.html" class="nav-link"><i class="fas fa-gear"></i><span>Settings</span></a>
+  <a href="login.html" class="nav-link" onclick="logout()"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a>
+
+  <div class="sidebar-footer">
+    <div class="admin-card">
+      <div class="admin-avatar">AD</div>
+      <div>
+        <div class="admin-name">Admin User</div>
+        <div class="admin-role">Super Administrator</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="topbar-left">
+      <h1>Webinar Reports</h1>
+      <p>Webinar attendance &amp; engagement analytics</p>
+    </div>
+
+    <div class="topbar-right">
+      <div class="search-bar">
+        <i class="fas fa-search"></i>
+        <input type="text" id="searchInput" placeholder="Search webinars…">
+      </div>
+      <button class="top-btn" title="Notifications">
+        <i class="fas fa-bell"></i><span class="notif-dot"></span>
+      </button>
+      <button class="top-btn" title="Messages"><i class="fas fa-envelope"></i></button>
+      <div class="user-avatar">AD</div>
+    </div>
+  </div>
+
+<div class="content">
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+
+    <div>
+      <h2>Webinar Reports</h2>
+      <p>Track webinar attendance and performance reports</p>
+    </div>
+
+    <!-- FILTERS -->
+    <div class="filter-row">
+
+      <!-- FROM DATE -->
+      <input type="date" class="date-input">
+
+      <!-- TO DATE -->
+      <input type="date" class="date-input">
+
+      <!-- STATUS -->
+      <select class="date-input">
+        <option>All Status</option>
+        <option>Completed</option>
+        <option>Upcoming</option>
+        <option>Live</option>
+        <option>Cancelled</option>
+      </select>
+
+      <!-- FILTER BUTTON -->
+      <button class="btn-primary filter-btn">
+        <i class="fas fa-filter"></i> Filter
+      </button>
+
+      <!-- EXPORT -->
+      <button class="btn-primary">
+        <i class="fas fa-download"></i> Export
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- WEBINAR REPORT TABLE -->
+  <div class="report-table-wrap">
+
+    <table class="report-table">
+
+      <thead>
+        <tr>
+          <th>Webinar</th>
+          <th>Trainer</th>
+          <th>Total Students</th>
+          <th>Duration</th>
+          <th>Status</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+
+          <td>
+            <div class="table-student">
+
+              <div class="stu-avatar" style="background:#10b981">
+                <i class="fas fa-video"></i>
+              </div>
+
+              <div>
+                <div class="stu-name">React JS Bootcamp</div>
+                <div class="table-email">Frontend Development Training</div>
+              </div>
+
+            </div>
+          </td>
+
+          <td>Sarah Wilson</td>
+
+          <td>95 Students</td>
+
+          <td>1h 45m</td>
+
+          <td>
+            <span class="status-badge progress">
+              Live
+            </span>
+          </td>
+
+          <td>18 May 2026</td>
+
+ 
+
+        </tr>
+
+        <tr>
+
+          <td>
+            <div class="table-student">
+
+              <div class="stu-avatar" style="background:#f59e0b">
+                <i class="fas fa-video"></i>
+              </div>
+
+              <div>
+                <div class="stu-name">UI/UX Design Workshop</div>
+                <div class="table-email">Creative Design Session</div>
+              </div>
+
+            </div>
+          </td>
+
+          <td>Mike Thomas</td>
+
+          <td>80 Students</td>
+
+          <td>3h 00m</td>
+
+          <td>
+            <span class="status-badge pending">
+              Upcoming
+            </span>
+          </td>
+
+          <td>22 May 2026</td>
+
+    
+
+        </tr>
+        
+        <tr>
+
+          <td>
+            <div class="table-student">
+
+              <div class="stu-avatar" style="background:#f59e0b">
+                <i class="fas fa-video"></i>
+              </div>
+
+              <div>
+                <div class="stu-name">UI/UX Design Workshop</div>
+                <div class="table-email">Creative Design Session</div>
+              </div>
+
+            </div>
+          </td>
+
+          <td>Mike Thomas</td>
+
+          <td>80 Students</td>
+
+          <td>3h 00m</td>
+
+          <td>
+            <span class="status-badge pending">
+              Upcoming
+            </span>
+          </td>
+
+          <td>22 May 2026</td>
+
+
+
+        </tr>
+        <tr>
+
+          <td>
+            <div class="table-student">
+
+              <div class="stu-avatar" style="background:#f59e0b">
+                <i class="fas fa-video"></i>
+              </div>
+
+              <div>
+                <div class="stu-name">UI/UX Design Workshop</div>
+                <div class="table-email">Creative Design Session</div>
+              </div>
+
+            </div>
+          </td>
+
+          <td>Mike Thomas</td>
+
+          <td>80 Students</td>
+
+          <td>3h 00m</td>
+
+          <td>
+            <span class="status-badge pending">
+              Upcoming
+            </span>
+          </td>
+
+          <td>22 May 2026</td>
+
+
+
+        </tr>
+        <tr>
+
+          <td>
+            <div class="table-student">
+
+              <div class="stu-avatar" style="background:#3b82f6">
+                <i class="fas fa-video"></i>
+              </div>
+
+              <div>
+                <div class="stu-name">Laravel Masterclass</div>
+                <div class="table-email">Advanced Backend Development</div>
+              </div>
+
+            </div>
+          </td>
+
+          <td>John Mathew</td>
+
+          <td>120 Students</td>
+
+          <td>2h 30m</td>
+
+          <td>
+            <span class="status-badge completed">
+              Completed
+            </span>
+          </td>
+
+          <td>15 May 2026</td>
+
+
+
+        </tr>
+        <tr>
+
+          <td>
+            <div class="table-student">
+
+              <div class="stu-avatar" style="background:#3b82f6">
+                <i class="fas fa-video"></i>
+              </div>
+
+              <div>
+                <div class="stu-name">Laravel Masterclass</div>
+                <div class="table-email">Advanced Backend Development</div>
+              </div>
+
+            </div>
+          </td>
+
+          <td>John Mathew</td>
+
+          <td>120 Students</td>
+
+          <td>2h 30m</td>
+
+          <td>
+            <span class="status-badge completed">
+              Completed
+            </span>
+          </td>
+
+          <td>15 May 2026</td>
+
+
+
+        </tr>
+        <tr>
+
+          <td>
+            <div class="table-student">
+
+              <div class="stu-avatar" style="background:#f59e0b">
+                <i class="fas fa-video"></i>
+              </div>
+
+              <div>
+                <div class="stu-name">UI/UX Design Workshop</div>
+                <div class="table-email">Creative Design Session</div>
+              </div>
+
+            </div>
+          </td>
+
+          <td>Mike Thomas</td>
+
+          <td>80 Students</td>
+
+          <td>3h 00m</td>
+
+          <td>
+            <span class="status-badge pending">
+              Upcoming
+            </span>
+          </td>
+
+          <td>22 May 2026</td>
+
+
+
+        </tr>
+        <tr>
+
+          <td>
+            <div class="table-student">
+
+              <div class="stu-avatar" style="background:#3b82f6">
+                <i class="fas fa-video"></i>
+              </div>
+
+              <div>
+                <div class="stu-name">Laravel Masterclass</div>
+                <div class="table-email">Advanced Backend Development</div>
+              </div>
+
+            </div>
+          </td>
+
+          <td>John Mathew</td>
+
+          <td>120 Students</td>
+
+          <td>2h 30m</td>
+
+          <td>
+            <span class="status-badge completed">
+              Completed
+            </span>
+          </td>
+
+          <td>15 May 2026</td>
+
+
+
+        </tr>
+        
+
+        <!-- ROW 1 -->
+        <tr>
+
+          <td>
+            <div class="table-student">
+
+              <div class="stu-avatar" style="background:#3b82f6">
+                <i class="fas fa-video"></i>
+              </div>
+
+              <div>
+                <div class="stu-name">Laravel Masterclass</div>
+                <div class="table-email">Advanced Backend Development</div>
+              </div>
+
+            </div>
+          </td>
+
+          <td>John Mathew</td>
+
+          <td>120 Students</td>
+
+          <td>2h 30m</td>
+
+          <td>
+            <span class="status-badge completed">
+              Completed
+            </span>
+          </td>
+
+          <td>15 May 2026</td>
+
+          
+
+        </tr>
+
+        <!-- ROW 2 -->
+        <tr>
+
+          <td>
+            <div class="table-student">
+
+              <div class="stu-avatar" style="background:#10b981">
+                <i class="fas fa-video"></i>
+              </div>
+
+              <div>
+                <div class="stu-name">React JS Bootcamp</div>
+                <div class="table-email">Frontend Development Training</div>
+              </div>
+
+            </div>
+          </td>
+
+          <td>Sarah Wilson</td>
+
+          <td>95 Students</td>
+
+          <td>1h 45m</td>
+
+          <td>
+            <span class="status-badge progress">
+              Live
+            </span>
+          </td>
+
+          <td>18 May 2026</td>
+        </tr>
+
+        <!-- ROW 3 -->
+        <tr>
+
+          <td>
+            <div class="table-student">
+
+              <div class="stu-avatar" style="background:#f59e0b">
+                <i class="fas fa-video"></i>
+              </div>
+
+              <div>
+                <div class="stu-name">UI/UX Design Workshop</div>
+                <div class="table-email">Creative Design Session</div>
+              </div>
+
+            </div>
+          </td>
+
+          <td>Mike Thomas</td>
+
+          <td>80 Students</td>
+
+          <td>3h 00m</td>
+
+          <td>
+            <span class="status-badge pending">
+              Upcoming
+            </span>
+          </td>
+
+          <td>22 May 2026</td>
+
+
+
+        </tr>
+
+      </tbody>
+
+    </table>
+<div class="pagination" id="pagination"></div>
+
+  </div>
+
+</div>
+
+<!-- STYLE -->
+<style>
+
+</style>
+
+<script>
+document.getElementById('mobileToggle').onclick=()=>{
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('mobileOverlay').classList.toggle('open');
+};
+document.getElementById('mobileOverlay').onclick=()=>{
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('mobileOverlay').classList.remove('open');
+};
+
+const today = new Date();
+const lastMonth = new Date(today.getTime() - 30 * 24 * 60 * 60 * 1000);
+document.getElementById('startDate').value = lastMonth.toISOString().split('T')[0];
+document.getElementById('endDate').value = today.toISOString().split('T')[0];
+
+function filterReports() {
+  const startDate = document.getElementById('startDate').value;
+  const endDate = document.getElementById('endDate').value;
+  const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+  let visibleCount = 0;
+
+  document.querySelectorAll('#reportList li').forEach(li => {
+    const itemDate = li.dataset.date;
+    const itemName = li.querySelector('.stu-name').textContent.toLowerCase();
+    const inDateRange = !startDate || !endDate || (itemDate >= startDate && itemDate <= endDate);
+    const matchesSearch = !searchTerm || itemName.includes(searchTerm);
+
+    if (inDateRange && matchesSearch) {
+      li.style.display = 'flex';
+      visibleCount++;
+    } else {
+      li.style.display = 'none';
+    }
+  });
+
+  document.getElementById('noResults').style.display = visibleCount === 0 ? 'block' : 'none';
+}
+
+document.getElementById('searchInput').addEventListener('input', filterReports);
+
+function viewReport(name) {
+  alert(`📊 Opening detailed report for "${name}"\n\nAttendance, engagement & replay stats...`);
+}
+
+filterReports();
+</script>
+<script src="script.js"></script>
+
+</body>
+</html>

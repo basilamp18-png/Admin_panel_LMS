@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Rebatur LMS – Reviews</title>
+<link rel="stylesheet" href="assets/styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+
+</style>
+</head>
+
+<body>
+
+<button class="mobile-toggle" id="mobileToggle"><i class="fas fa-bars"></i></button>
+<div class="mobile-overlay" id="mobileOverlay"></div>
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-icon"><i class="fas fa-graduation-cap"></i></div>
+    <div>
+      <div class="brand-name">Rebatur</div>
+      <div class="brand-tag">LMS PLATFORM</div>
+    </div>
+  </div>
+  <div class="nav-section-label">Main</div>
+  <a href="dashboard.html" class="nav-link"><i class="fas fa-house"></i><span>Dashboard</span></a>
+  <a href="students.html" class="nav-link"><i class="fas fa-users"></i><span>Students</span></a>
+  <div class="reports-wrapper">
+    <input type="checkbox" id="categoryToggle">
+    <label for="categoryToggle" class="nav-parent-label"><i class="fas fa-layer-group nav-icon"></i><span>Manage Category</span><i class="fas fa-chevron-down nav-arrow"></i></label>
+    <div class="nav-submenu">
+      <a href="category.html" class="nav-link nav-sub"><i class="fas fa-folder"></i><span>Category</span></a>
+      <a href="sub_category.html" class="nav-link nav-sub"><i class="fas fa-folder-open"></i><span>Sub Category</span></a>
+    </div>
+  </div>  
+  <a href="courses.html" class="nav-link"><i class="fas fa-book-open"></i><span>Courses</span></a>
+  
+  <div class="nav-section-label">Management</div>
+  <a href="instructor.html" class="nav-link"><i class="fas fa-user-tie"></i><span>Instructors</span></a>
+  <a href="books.html" class="nav-link"><i class="fas fa-book"></i><span>Books</span></a>
+  <a href="orders.html" class="nav-link"><i class="fas fa-cart-shopping"></i><span>Orders</span></a>
+  <a href="certificates.html" class="nav-link"><i class="fas fa-certificate"></i><span>Certificates</span></a>
+  <a href="review.html" class="nav-link active"><i class="fas fa-star"></i><span>Review</span></a>
+
+  <div class="nav-section-label">Event</div>
+  <a href="webinars.html" class="nav-link"><i class="fas fa-video"></i><span>Webinars</span></a>
+  
+  <div class="nav-section-label">Analytics</div>
+  <div class="reports-wrapper">
+    <input type="checkbox" id="reportsToggle">
+    <label for="reportsToggle" class="nav-parent-label"><i class="fas fa-chart-bar nav-icon"></i><span>Reports</span><i class="fas fa-chevron-down nav-arrow"></i></label>
+    <div class="nav-submenu">
+      <a href="reportstudent.html" class="nav-link nav-sub"><i class="fas fa-user-graduate"></i><span>Student Report</span></a>
+      <a href="reportrevenue.html" class="nav-link nav-sub"><i class="fas fa-dollar-sign"></i><span>Revenue Report</span></a>
+      <a href="reportcourse.html" class="nav-link nav-sub"><i class="fas fa-book-open"></i><span>Course Report</span></a>
+      <a href="reportprogress.html" class="nav-link nav-sub"><i class="fas fa-chart-line"></i><span>Progress Report</span></a>
+      <a href="reportwebinar.html" class="nav-link nav-sub"><i class="fas fa-video"></i><span>Webinar Report</span></a>
+    </div>
+  </div>
+
+  <div class="nav-section-label">Settings</div>
+  <div class="reports-wrapper">
+    <input type="checkbox" id="appSettingsToggle">
+    <label for="appSettingsToggle" class="nav-parent-label">
+      <i class="fas fa-sliders-h nav-icon"></i>
+      <span>Application Settings</span><i class="fas fa-chevron-down nav-arrow"></i>
+    </label>
+    <div class="nav-submenu">
+      <a href="sitesettings.html" class="nav-link nav-sub"><i class="fas fa-globe"></i><span>Site Settings</span></a>
+      <a href="sliders.html" class="nav-link nav-sub"><i class="fas fa-images"></i><span>Sliders</span></a>
+      <a href="partners.html" class="nav-link nav-sub"><i class="fas fa-handshake"></i><span>Partners</span></a>
+      <a href="blogs.html" class="nav-link nav-sub"><i class="fas fa-blog"></i><span>Blogs</span></a>
+      <a href="subscriber.html" class="nav-link nav-sub"><i class="fas fa-envelope-open-text"></i><span>Subscribers</span></a>
+    </div>
+  </div>
+  <a href="settings.html" class="nav-link"><i class="fas fa-gear"></i><span>Settings</span></a>
+  <a href="login.html" class="nav-link" onclick="logout()"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a>
+  <div class="sidebar-footer">
+    <div class="admin-card">
+      <a href="profile.html" style="text-decoration: none;">
+        <div class="admin-avatar">AD</div>
+      </a>
+      <div>
+        <div class="admin-name">Admin User</div>
+        <div class="admin-role">Super Administrator</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="topbar-left">
+      <h1>Reviews</h1>
+      <p>View all course reviews details</p>
+    </div>
+    <div class="topbar-right">
+      <div class="search-bar">
+        <i class="fas fa-search"></i>
+        <input type="text" id="searchInput" placeholder="Search reviews…">
+      </div>
+      <button class="top-btn" title="Notifications">
+        <i class="fas fa-bell"></i><span class="notif-dot"></span>
+      </button>
+      <button class="top-btn" title="Messages"><i class="fas fa-envelope"></i></button>
+      <a href="profile.html" style="text-decoration: none;"><div class="user-avatar">AD</div></a>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+    <div class="page-header">
+      <div><h2>Reviews Listing</h2><p>Manage and view all course reviews</p></div>
+      <div class="header-actions">
+  <button class="btn-primary" onclick="openModal('addReviewModal')">
+    <i class="fas fa-plus"></i> Add Review
+  </button>
+</div>
+    </div>
+
+    <!-- REVIEWS TABLE -->
+    <div class="table-card">
+      <table class="book-table">
+        <thead>
+          <tr>
+            <th>Review</th>
+            <th>Course</th>
+            <th>Username</th>
+            <th>Rating</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="reviewTable">
+
+          <!-- REVIEW 1 -->
+          <tr data-review='{"review":"This course completely transformed my React skills!","course":"React Mastery","username":"John Carter","rating":5,"status":"active","image":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=300"}'>
+            <td>
+              <div class="book-info">
+                <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=60&h=60&fit=crop" class="book-img">
+                <div class="review-text">"This course completely transformed..."</div>
+              </div>
+            </td>
+            <td><strong>React Mastery</strong></td>
+            <td>John Carter</td>
+            <td>
+              <div class="rating-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                <span class="rating-text">5.0</span>
+              </div>
+            </td>
+            <td><span class="status-pill status-active">Active</span></td>
+            <td>
+              <div class="action-btns">
+                <button class="act-btn act-toggle active" title="Disable"><i class="fas fa-toggle-on"></i></button>
+                <button class="act-btn act-view" title="View"><i class="fas fa-eye"></i></button>
+                <button class="act-btn act-del" title="Delete"><i class="fas fa-trash"></i></button>
+              </div>
+            </td>
+          </tr>
+
+          <!-- REVIEW 2 -->
+          <tr data-review='{"review":"Great Python course for beginners!","course":"Python for Beginners","username":"Sarah Wilson","rating":4,"status":"active","image":"https://images.unsplash.com/photo-1512820790803-83ca734da794?w=300"}'>
+            <td>
+              <div class="book-info">
+                <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?w=60&h=60&fit=crop" class="book-img">
+                <div class="review-text">"Great Python course for beginners!"</div>
+              </div>
+            </td>
+            <td><strong>Python for Beginners</strong></td>
+            <td>Sarah Wilson</td>
+            <td>
+              <div class="rating-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star empty"></i>
+                <span class="rating-text">4.0</span>
+              </div>
+            </td>
+            <td><span class="status-pill status-active">Active</span></td>
+            <td>
+              <div class="action-btns">
+                <button class="act-btn act-toggle active" title="Disable"><i class="fas fa-toggle-on"></i></button>
+                <button class="act-btn act-view" title="View"><i class="fas fa-eye"></i></button>
+                <button class="act-btn act-del" title="Delete"><i class="fas fa-trash"></i></button>
+              </div>
+            </td>
+          </tr>
+
+          <!-- REVIEW 3 -->
+          <tr data-review='{"review":"Excellent UI/UX content! Highly recommended.","course":"UI/UX Design System","username":"Emily Johnson","rating":5,"status":"disabled","image":"https://images.unsplash.com/photo-1495446815901-a7297e633e8d?w=300"}'>
+            <td>
+              <div class="book-info">
+                <img src="https://images.unsplash.com/photo-1495446815901-a7297e633e8d?w=60&h=60&fit=crop" class="book-img">
+                <div class="review-text">"Excellent UI/UX content! Highly..."</div>
+              </div>
+            </td>
+            <td><strong>UI/UX Design System</strong></td>
+            <td>Emily Johnson</td>
+            <td>
+              <div class="rating-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                <span class="rating-text">5.0</span>
+              </div>
+            </td>
+            <td><span class="status-pill status-inactive">Disabled</span></td>
+            <td>
+              <div class="action-btns">
+                <button class="act-btn act-toggle inactive" title="Enable"><i class="fas fa-toggle-off"></i></button>
+                <button class="act-btn act-view" title="View"><i class="fas fa-eye"></i></button>
+                <button class="act-btn act-del" title="Delete"><i class="fas fa-trash"></i></button>
+              </div>
+            </td>
+          </tr>
+
+        </tbody>
+        
+      </table>
+    </div>
+  </div>
+  <!-- ADD REVIEW MODAL -->
+<div class="modal-overlay" id="addReviewModal">
+  <div class="modal-box">
+    
+    <div class="modal-head">
+      <h3><i class="fas fa-plus-circle"></i> Add Review</h3>
+      <button class="modal-close" onclick="closeModal('addReviewModal')">✕</button>
+    </div>
+
+    <div class="modal-body">
+            <div class="form-group">
+            <label>Rating</label>
+
+            <div class="star-rating" id="starRating">
+            <i class="fas fa-star star active" data-value="1"></i>
+            <i class="fas fa-star star active" data-value="2"></i>
+            <i class="fas fa-star star active" data-value="3"></i>
+            <i class="fas fa-star star active" data-value="4"></i>
+            <i class="fas fa-star star active" data-value="5"></i>
+            </div>
+
+            <input type="hidden" id="reviewRating" value="5">
+            </div>
+      <div class="form-group">
+        <label>Course Name</label>
+        <input type="text" id="addCourse" placeholder="Enter course name">
+      </div>
+
+      <div class="form-group">
+        <label>User Name</label>
+        <input type="text" id="addUser" placeholder="Enter user name">
+      </div>
+      <div class="form-group">
+        <label>Review</label>
+        <textarea id="addReviewText" rows="4" placeholder="Write review"></textarea>
+      </div>
+
+    </div>
+
+    <div class="modal-foot">
+      <button class="btn-primary" onclick="addReview()">
+        <i class="fas fa-save"></i> Save Review
+      </button>
+
+      <button class="btn-ghost" onclick="closeModal('addReviewModal')">
+        Cancel
+      </button>
+    </div>
+
+  </div>
+</div>
+
+  <!-- VIEW MODAL -->
+  <div class="modal-overlay" id="viewModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3><i class="fas fa-eye"></i> Review Details</h3>
+        <button class="modal-close" id="closeViewModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="view-image">
+          <img id="viewReviewImage" src="" alt="Course Image">
+        </div>
+        <div class="view-details">
+          <h4><i class="fas fa-tag"></i> Review Information</h4>
+          <p><strong>Course:</strong> <span id="viewCourse"></span></p>
+          <p><strong>User:</strong> <span id="viewUsername"></span></p>
+          <p><strong>Rating:</strong> <span id="viewRating"></span></p>
+          <p><strong>Status:</strong> <span id="viewStatus"></span></p>
+        </div>
+        <div class="view-details">
+          <h4><i class="fas fa-quote-left"></i> Review Text</h4>
+          <p id="viewReview"></p>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn-ghost" id="closeViewFromFoot">Close</button>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /.main -->
+
+<script>
+      function addReview(){
+
+  const course = document.getElementById('addCourse').value;
+  const user = document.getElementById('addUser').value;
+  const rating = document.getElementById('addRating').value;
+  const review = document.getElementById('addReviewText').value;
+
+  if(!course || !user || !review){
+    alert('Please fill all fields');
+    return;
+  }
+
+  const stars = '<i class="fas fa-star"></i>'.repeat(rating);
+
+  const tr = document.createElement('tr');
+
+  tr.innerHTML = `
+    <td>
+      <div class="book-info">
+        <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=60&h=60&fit=crop" class="book-img">
+        <div class="review-text">"${review.substring(0,40)}..."</div>
+      </div>
+    </td>
+
+    <td><strong>${course}</strong></td>
+
+    <td>${user}</td>
+
+    <td>
+      <div class="rating-stars">
+        ${stars}
+        <span class="rating-text">${rating}.0</span>
+      </div>
+    </td>
+
+    <td><span class="status-pill status-active">Active</span></td>
+
+    <td>
+      <div class="action-btns">
+        <button class="act-btn act-toggle active" title="Disable">
+          <i class="fas fa-toggle-on"></i>
+        </button>
+
+        <button class="act-btn act-view" title="View">
+          <i class="fas fa-eye"></i>
+        </button>
+
+        <button class="act-btn act-del" title="Delete">
+          <i class="fas fa-trash"></i>
+        </button>
+      </div>
+    </td>
+  `;
+
+  document.getElementById('reviewTable').prepend(tr);
+
+  closeModal('addReviewModal');
+
+  document.getElementById('addCourse').value='';
+  document.getElementById('addUser').value='';
+  document.getElementById('addReviewText').value='';
+
+}
+  // ── Modal helpers ──────────────────────────────────────
+  function openModal(id) {
+    document.getElementById(id).classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(id) {
+    document.getElementById(id).classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  // ── View modal ─────────────────────────────────────────
+  document.getElementById('closeViewModal').onclick = () => closeModal('viewModal');
+  document.getElementById('closeViewFromFoot').onclick = () => closeModal('viewModal');
+  document.getElementById('viewModal').onclick = (e) => {
+    if (e.target === this) closeModal('viewModal');
+  };
+
+  function openViewModal(row) {
+    const r = JSON.parse(row.dataset.review);
+    document.getElementById('viewReviewImage').src = r.image;
+    document.getElementById('viewCourse').textContent = r.course;
+    document.getElementById('viewUsername').textContent = r.username;
+    document.getElementById('viewRating').innerHTML = `★ ${r.rating}.0`;
+    document.getElementById('viewStatus').textContent = r.status.charAt(0).toUpperCase() + r.status.slice(1);
+    document.getElementById('viewReview').textContent = r.review;
+    openModal('viewModal');
+  }
+
+  // ── Toggle status functionality ────────────────────────
+  document.addEventListener('click', function(e) {
+    const toggleBtn = e.target.closest('.act-toggle');
+    if (toggleBtn) {
+      const row = toggleBtn.closest('tr');
+      const statusPill = row.cells[4].querySelector('.status-pill');
+      const isActive = toggleBtn.classList.contains('active');
+      
+      if (isActive) {
+        // Disable
+        toggleBtn.classList.remove('active');
+        toggleBtn.classList.add('inactive');
+        toggleBtn.querySelector('i').className = 'fas fa-toggle-off';
+        toggleBtn.title = 'Enable';
+        statusPill.textContent = 'Disabled';
+        statusPill.className = 'status-pill status-inactive';
+      } else {
+        // Enable
+        toggleBtn.classList.remove('inactive');
+        toggleBtn.classList.add('active');
+        toggleBtn.querySelector('i').className = 'fas fa-toggle-on';
+        toggleBtn.title = 'Disable';
+        statusPill.textContent = 'Active';
+        statusPill.className = 'status-pill status-active';
+      }
+      return;
+    }
+
+    // Delete
+    const delBtn = e.target.closest('.act-del');
+    if (delBtn) {
+      const row = delBtn.closest('tr');
+      if (confirm('Are you sure you want to delete this review?')) {
+        row.style.transition = '0.3s';
+        row.style.opacity = '0';
+        setTimeout(() => row.remove(), 300);
+      }
+      return;
+    }
+
+    // View
+    const viewBtn = e.target.closest('.act-view');
+    if (viewBtn) {
+      openViewModal(viewBtn.closest('tr'));
+      return;
+    }
+  });
+
+  // ── Search ─────────────────────────────────────────────
+  document.getElementById('searchInput').addEventListener('input', function() {
+    const term = this.value.toLowerCase();
+    document.querySelectorAll('#reviewTable tr').forEach(row => {
+      row.style.display = row.textContent.toLowerCase().includes(term) ? '' : 'none';
+    });
+  });
+
+  // ── Mobile & logout ────────────────────────────────────
+  document.getElementById('mobileToggle').onclick = () => {
+    document.getElementById('sidebar').classList.toggle('open');
+    document.getElementById('mobileOverlay').classList.toggle('open');
+  };
+  document.getElementById('mobileOverlay').onclick = () => {
+    document.getElementById('sidebar').classList.remove('open');
+    document.getElementById('mobileOverlay').classList.remove('open');
+  };
+
+  function logout() {
+    if (confirm('Are you sure you want to logout?')) window.location.href = 'login.html';
+  }
+</script>
+
+<style>
+
+</style>
+
+</body>
+</html>

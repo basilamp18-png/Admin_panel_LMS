@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Rebatur LMS – Settings</title>
+<link rel="stylesheet" href="assets/styles.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<button class="mobile-toggle" id="mobileToggle"><i class="fas fa-bars"></i></button>
+<div class="mobile-overlay" id="mobileOverlay"></div>
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-icon"><i class="fas fa-graduation-cap"></i></div>
+    <div>
+      <div class="brand-name">Rebatur</div>
+      <div class="brand-tag">LMS PLATFORM</div>
+    </div>
+  </div>
+
+  <div class="nav-section-label">Main</div>
+  <a href="dashboard.html" class="nav-link "><i class="fas fa-house"></i><span>Dashboard</span></a>
+  <a href="students.html" class="nav-link "><i class="fas fa-users"></i><span>Students</span></a>
+  <div class="reports-wrapper">
+    <input type="checkbox" id="categoryToggle">
+    <label for="categoryToggle" class="nav-parent-label"><i class="fas fa-layer-group nav-icon"></i><span>Manage Category</span><i class="fas fa-chevron-down nav-arrow"></i></label>
+    <div class="nav-submenu">
+      <a href="category.html" class="nav-link nav-sub"><i class="fas fa-folder"></i><span>Category</span></a>
+      <a href="sub_category.html" class="nav-link nav-sub"><i class="fas fa-folder-open"></i><span>Sub Category</span></a></div>
+  </div>  
+  <a href="courses.html" class="nav-link"><i class="fas fa-book-open"></i><span>Courses</span></a>
+  <div class="nav-section-label">Management</div>
+  <a href="instructor.html" class="nav-link"><i class="fas fa-user-tie"></i><span>Instructors</span></a>
+  <a href="books.html" class="nav-link"><i class="fas fa-book"></i><span>Books</span></a>
+  <a href="orders.html" class="nav-link"><i class="fas fa-cart-shopping"></i><span>Orders</span></a>
+  <a href="certificates.html" class="nav-link"><i class="fas fa-certificate"></i><span>Certificates</span></a>
+  <a href="review.html" class="nav-link"><i class="fas fa-star"></i><span>Review</span></a>
+  <div class="nav-section-label">Event</div>
+  <a href="webinars.html" class="nav-link"><i class="fas fa-video"></i><span>Webinars</span></a>
+  <div class="nav-section-label">Analytics</div>
+  <div class="reports-wrapper"><input type="checkbox" id="reportsToggle">
+  <label for="reportsToggle" class="nav-parent-label"><i class="fas fa-chart-bar nav-icon"></i><span>Reports</span><i class="fas fa-chevron-down nav-arrow"></i></label>
+  <div class="nav-submenu">
+    <a href="reportstudent.html" class="nav-link nav-sub"><i class="fas fa-user-graduate"></i><span>Student Report</span></a>
+    <a href="reportrevenue.html" class="nav-link nav-sub"><i class="fas fa-dollar-sign"></i><span>Revenue Report</span></a>
+    <a href="reportcourse.html" class="nav-link nav-sub"><i class="fas fa-book-open"></i><span>Course Report</span></a>
+    <a href="reportprogress.html" class="nav-link nav-sub"><i class="fas fa-chart-line"></i><span>Progress Report</span></a>
+    <a href="reportwebinar.html" class="nav-link nav-sub"><i class="fas fa-video"></i><span>Webinar Report</span></a>
+  </div>
+  </div>
+  <div class="nav-section-label">Settings</div>
+<div class="reports-wrapper"><input type="checkbox" id="appSettingsToggle">
+  <label for="appSettingsToggle" class="nav-parent-label">
+    <i class="fas fa-sliders-h nav-icon"></i>
+    <span>Application Settings</span><i class="fas fa-chevron-down nav-arrow"></i></label>
+  <div class="nav-submenu">
+    <a href="sitesettings.html" class="nav-link nav-sub "><i class="fas fa-globe"></i><span>Site Settings</span></a>
+    <a href="sliders.html" class="nav-link nav-sub"><i class="fas fa-images"></i><span>Sliders</span></a>
+    <a href="blogs.html" class="nav-link nav-sub"><i class="fas fa-blog"></i><span>Blogs</span></a>
+    <a href="subscriber.html" class="nav-link nav-sub"><i class="fas fa-envelope-open-text"></i><span>Subscribers</span></a>
+  </div>
+</div>
+  <a href="settings.html" class="nav-link active "><i class="fas fa-gear"></i><span>Settings</span></a>
+  <a href="login.html" class="nav-link" onclick="logout()"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a>
+
+  <div class="sidebar-footer">
+    <div class="admin-card">
+      <div class="admin-avatar">AD</div>
+      <div>
+        <div class="admin-name">Admin User</div>
+        <div class="admin-role">Super Administrator</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="topbar-left">
+      <h1>Settings</h1>
+      <p>Manage your LMS configuration</p>
+    </div>
+
+    <div class="topbar-right">
+      <div class="search-bar">
+        <i class="fas fa-search"></i>
+        <input type="text" id="searchInput" placeholder="Search settings…">
+      </div>
+      <button class="top-btn" title="Notifications">
+        <i class="fas fa-bell"></i><span class="notif-dot"></span>
+      </button>
+      <button class="top-btn" title="Messages"><i class="fas fa-envelope"></i></button>
+      <div class="user-avatar">AD</div>
+    </div>
+    
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <!-- HEADER -->
+    <div class="page-header">
+      <div>
+        <h2>System Settings</h2>
+        <p>Configure your platform preferences</p>
+      </div>
+
+      <button class="btn-primary">
+        <i class="fas fa-save"></i> Save Changes
+      </button>
+    </div>
+
+    <!-- SETTINGS LIST -->
+    <div class="student-list-ul" id="settingsList">
+
+      <li>
+        <div class="student-cell">
+          <div class="stu-avatar" style="background:#3b82f6">
+            <i class="fas fa-user"></i>
+          </div>
+          <div>
+            <div class="stu-name">Profile Settings</div>
+            <div class="stu-email">Update admin profile information</div>
+          </div>
+        </div>
+
+        <div class="course-info">General</div>
+
+        <span class="status-pill status-active">Enabled</span>
+
+        <div class="join-date">Edit</div>
+
+        <div class="action-btns">
+          <button class="act-btn act-view"><a href="profile.html" style="text-decoration: none;"><i class="fas fa-eye"></i></a></button>
+          <button class="act-btn act-edit"><a href="Profileedit.html" style="text-decoration: none;"><i class="fas fa-pen"></i></a></button>
+        </div>
+      </li>
+      <!--2-->
+<!-- MAIL SETTINGS -->
+      <li>
+        <div class="student-cell">
+          <div class="stu-avatar" style="background:#0ea5e9">
+            <i class="fas fa-envelope"></i>
+          </div>
+          <div>
+            <div class="stu-name">Mail Settings</div>
+            <div class="stu-email">Configure SMTP & email notifications</div>
+          </div>
+        </div>
+        <div class="course-info">Email</div>
+        <span class="status-pill status-active">Enabled</span>
+        <div class="join-date">Configure</div>
+        <div class="action-btns">
+            
+          <button class="act-btn act-edit">
+            <a href="mail_settings.html" style="text-decoration:none;color:inherit;">
+              <i class="fas fa-pen"></i>
+            </a>
+          </button>
+        </div>
+      </li>
+
+      <!-- PAYMENT GATEWAY SETTINGS -->
+      <li>
+        <div class="student-cell">
+          <div class="stu-avatar" style="background:#10b981">
+            <i class="fas fa-credit-card"></i>
+          </div>
+          <div>
+            <div class="stu-name">Payment Gateway</div>
+            <div class="stu-email">Manage Razorpay, Stripe & payment setup</div>
+          </div>
+        </div>
+        <div class="course-info">Payments</div>
+        <span class="status-pill status-active">Connected</span>
+        <div class="join-date">Manage</div>
+        <div class="action-btns">
+          
+          <button class="act-btn act-edit">
+            <a href="paymentgateway_settings.html" style="text-decoration:none;color:inherit;">
+              <i class="fas fa-pen"></i>
+            </a>
+          </button>
+        </div>
+      </li>
+
+      <!-- GOOGLE SETTINGS -->
+      <li>
+        <div class="student-cell">
+          <div class="stu-avatar" style="background:#ef4444">
+            <i class="fab fa-google"></i>
+          </div>
+          <div>
+            <div class="stu-name">Google Settings</div>
+            <div class="stu-email">Google login, analytics & API integration</div>
+          </div>
+        </div>
+        <div class="course-info">Integration</div>
+        <span class="status-pill status-active">Connected</span>
+        <div class="join-date">Setup</div>
+        <div class="action-btns">
+          
+          <button class="act-btn act-edit">
+            <a href="google_settings.html" style="text-decoration:none;color:inherit;">
+              <i class="fas fa-pen"></i>
+            </a>
+          </button>
+        </div>
+      </li>
+      <li>
+        <div class="student-cell">
+          <div class="stu-avatar" style="background:#7c3aed">
+            <i class="fas fa-bell"></i>
+          </div>
+          <div>
+            <div class="stu-name">Notifications</div>
+            <div class="stu-email">Manage alerts & email settings</div>
+          </div>
+        </div>
+        <div class="course-info">System</div>
+        <span class="status-pill status-active">On</span>
+        <div class="join-date">Configure</div>
+        <div class="action-btns">
+<button class="act-btn act-edit">
+            <a href="notification_settings.html" style="text-decoration:none;color:inherit;">
+              <i class="fas fa-pen"></i>
+            </a>
+          </button>        </div>
+      </li>
+
+      <li>
+        <div class="student-cell">
+          <div class="stu-avatar" style="background:#f59e0b">
+            <i class="fas fa-shield"></i>
+          </div>
+          <div>
+            <div class="stu-name">Security Settings</div>
+            <div class="stu-email">Password & authentication setup</div>
+          </div>
+        </div>
+
+        <div class="course-info">Security</div>
+
+        <span class="status-pill status-pending">Review</span>
+
+        <div class="join-date">Update</div>
+
+        <div class="action-btns">
+            <button class="act-btn act-edit">
+            <a href="security_settings.html" style="text-decoration:none;color:inherit;">
+              <i class="fas fa-pen"></i>
+            </a>
+          </button>        </div>
+      </li>
+
+      <li>
+        <div class="student-cell">
+          <div class="stu-avatar" style="background:#16a34a">
+            <i class="fas fa-database"></i>
+          </div>
+          <div>
+            <div class="stu-name">Database Backup</div>
+            <div class="stu-email">Backup & restore LMS data</div>
+          </div>
+        </div>
+
+        <div class="course-info">System</div>
+
+        <span class="status-pill status-active">Active</span>
+
+        <div class="join-date">Run</div>
+
+        <div class="action-btns">
+          <button class="act-btn act-edit"><i class="fas fa-download"></i></button>
+        </div>
+      </li>
+
+    </div>
+
+  </div>
+</div>
+
+<!-- MINIMAL JS -->
+<script>
+document.getElementById('mobileToggle').onclick=()=>{
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('mobileOverlay').classList.toggle('open');
+};
+
+document.getElementById('mobileOverlay').onclick=()=>{
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('mobileOverlay').classList.remove('open');
+};
+
+// search
+document.getElementById('searchInput').addEventListener('input',function(){
+  let q=this.value.toLowerCase();
+  document.querySelectorAll('#settingsList li').forEach(li=>{
+    li.style.display = li.innerText.toLowerCase().includes(q) ? 'flex':'none';
+  });
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Rebatur LMS – Messages</title>
+<link rel="stylesheet" href="assets/styles.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+
+</style>
+</head>
+<body>
+
+<button class="mobile-toggle" id="mobileToggle"><i class="fas fa-bars"></i></button>
+<div class="mobile-overlay" id="mobileOverlay"></div>
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-icon"><i class="fas fa-graduation-cap"></i></div>
+    <div>
+      <div class="brand-name">Rebatur</div>
+      <div class="brand-tag">LMS PLATFORM</div>
+    </div>
+  </div>
+
+  <div class="nav-section-label">Main</div>
+  <a href="dashboard.html" class="nav-link active"><i class="fas fa-house"></i><span>Dashboard</span></a>
+  <a href="students.html" class="nav-link "><i class="fas fa-users"></i><span>Students</span></a>
+  <div class="reports-wrapper">
+    <input type="checkbox" id="categoryToggle">
+    <label for="categoryToggle" class="nav-parent-label"><i class="fas fa-layer-group nav-icon"></i><span>Manage Category</span><i class="fas fa-chevron-down nav-arrow"></i></label>
+    <div class="nav-submenu">
+      <a href="category.html" class="nav-link nav-sub"><i class="fas fa-folder"></i><span>Category</span></a>
+      <a href="sub_category.html" class="nav-link nav-sub"><i class="fas fa-folder-open"></i><span>Sub Category</span></a></div>
+  </div>  
+  <a href="courses.html" class="nav-link"><i class="fas fa-book-open"></i><span>Courses</span></a>
+  <div class="nav-section-label">Management</div>
+  <a href="instructor.html" class="nav-link"><i class="fas fa-user-tie"></i><span>Instructors</span></a>
+  <a href="books.html" class="nav-link"><i class="fas fa-book"></i><span>Books</span></a>
+  <a href="orders.html" class="nav-link"><i class="fas fa-cart-shopping"></i><span>Orders</span></a>
+  <a href="certificates.html" class="nav-link"><i class="fas fa-certificate"></i><span>Certificates</span></a>
+  <a href="review.html" class="nav-link"><i class="fas fa-star"></i><span>Review</span></a>
+  <div class="nav-section-label">Event</div>
+  <a href="webinars.html" class="nav-link"><i class="fas fa-video"></i><span>Webinars</span></a>
+  <div class="nav-section-label">Analytics</div>
+  <div class="reports-wrapper"><input type="checkbox" id="reportsToggle">
+  <label for="reportsToggle" class="nav-parent-label"><i class="fas fa-chart-bar nav-icon"></i><span>Reports</span><i class="fas fa-chevron-down nav-arrow"></i></label>
+  <div class="nav-submenu">
+    <a href="reportstudent.html" class="nav-link nav-sub"><i class="fas fa-user-graduate"></i><span>Student Report</span></a>
+    <a href="reportrevenue.html" class="nav-link nav-sub"><i class="fas fa-dollar-sign"></i><span>Revenue Report</span></a>
+    <a href="reportcourse.html" class="nav-link nav-sub"><i class="fas fa-book-open"></i><span>Course Report</span></a>
+    <a href="reportprogress.html" class="nav-link nav-sub"><i class="fas fa-chart-line"></i><span>Progress Report</span></a>
+    <a href="reportwebinar.html" class="nav-link nav-sub"><i class="fas fa-video"></i><span>Webinar Report</span></a>
+  </div>
+  </div>
+  <div class="nav-section-label">Settings</div>
+<div class="reports-wrapper"><input type="checkbox" id="appSettingsToggle">
+  <label for="appSettingsToggle" class="nav-parent-label">
+    <i class="fas fa-sliders-h nav-icon"></i>
+    <span>Application Settings</span><i class="fas fa-chevron-down nav-arrow"></i></label>
+  <div class="nav-submenu">
+    <a href="sitesettings.html" class="nav-link nav-sub"><i class="fas fa-globe"></i><span>Site Settings</span></a>
+    <a href="sliders.html" class="nav-link nav-sub"><i class="fas fa-images"></i><span>Sliders</span></a>
+    <a href="blogs.html" class="nav-link nav-sub"><i class="fas fa-blog"></i><span>Blogs</span></a>
+    <a href="subscriber.html" class="nav-link nav-sub"><i class="fas fa-envelope-open-text"></i><span>Subscribers</span></a>
+  </div>
+</div>
+  <a href="settings.html" class="nav-link"><i class="fas fa-gear"></i><span>Settings</span></a>
+  <a href="login.html" class="nav-link" onclick="logout()"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a>
+
+  <div class="sidebar-footer">
+    <div class="admin-card">
+      <div class="admin-avatar">AD</div>
+      <div>
+        <div class="admin-name">Admin User</div>
+        <div class="admin-role">Super Administrator</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="topbar-left">
+      <h1>Messages</h1>
+      <p>Stay connected with students and instructors</p>
+    </div>
+    <div class="topbar-right">
+      <div class="search-bar">
+        <i class="fas fa-search"></i>
+        <input type="text" id="globalSearch" placeholder="Search messages…">
+      </div>
+      <button class="top-btn" title="Notifications"><i class="fas fa-bell"></i><span class="notif-dot"></span></button>
+      <a href="messages.html" class="top-btn active" title="Messages">
+        <i class="fas fa-envelope"></i>
+      </a>
+      <a href="profile.html" style="text-decoration: none;"><div class="user-avatar">AD</div></a>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+    <div class="page-header">
+      <div>
+        <h2>Inbox</h2>
+        <p>Recent conversations with students and staff</p>
+      </div>
+      <div class="header-actions">
+        <!--<button class="btn-primary" id="newMessageBtn">
+          <i class="fas fa-plus"></i> New Message
+        </button>-->
+      </div>
+    </div>
+
+    <div class="messages-container">
+      <!-- Messages Sidebar -->
+      <div class="messages-sidebar">
+        <div class="msg-search">
+          <i class="fas fa-search"></i>
+          <input type="text" id="msgSearch" placeholder="Search conversations...">
+        </div>
+        <div class="msg-conversations">
+          <div class="msg-convo active" data-convo="arjun">
+            <div class="msg-avatar" style="background: #3b82f6">AS</div>
+            <div class="msg-info">
+              <div class="msg-name">Arjun Sharma</div>
+              <div class="msg-preview">Thanks for the course update...</div>
+            </div>
+            <div class="msg-time">2:30 PM</div>
+            <div class="msg-unread"></div>
+          </div>
+          
+          <div class="msg-convo" data-convo="priya">
+            <div class="msg-avatar" style="background: #ec4899">PN</div>
+            <div class="msg-info">
+              <div class="msg-name">Priya Nair</div>
+              <div class="msg-preview">Payment receipt received...</div>
+            </div>
+            <div class="msg-time">Yesterday</div>
+          </div>
+          
+          <div class="msg-convo" data-convo="rohan">
+            <div class="msg-avatar" style="background: #16a34a">RV</div>
+            <div class="msg-info">
+              <div class="msg-name">Rohan Verma</div>
+              <div class="msg-preview">Assignment submission query...</div>
+            </div>
+            <div class="msg-time">3 days ago</div>
+          </div>
+          
+          <div class="msg-convo" data-convo="sneha">
+            <div class="msg-avatar" style="background: #f59e0b">SP</div>
+            <div class="msg-info">
+              <div class="msg-name">Sneha Pillai</div>
+              <div class="msg-preview">Course access issue resolved...</div>
+            </div>
+            <div class="msg-time">1 week ago</div>
+          </div>
+          
+          <div class="msg-convo" data-convo="divya">
+            <div class="msg-avatar" style="background: #06b6d4">DK</div>
+            <div class="msg-info">
+              <div class="msg-name">Divya Krishnan</div>
+              <div class="msg-preview">Certificate download link...</div>
+            </div>
+            <div class="msg-time">2 weeks ago</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Messages Main Area -->
+      <div class="messages-main">
+        <div class="msg-header">
+          <div class="msg-header-avatar" style="background: linear-gradient(135deg, #3b82f6, #60a5fa)">AS</div>
+          <div class="msg-header-info">
+            <h3>Arjun Sharma</h3>
+            <p>Active 2 mins ago</p>
+          </div>
+        </div>
+
+        <div class="msg-messages" id="msgMessages">
+          <div class="message received">
+            <div class="msg-bubble">
+              Hi Admin, thanks for approving my course enrollment! Looking forward to starting React & Next.js 14 🚀
+              <div class="msg-time-small">10:45 AM</div>
+            </div>
+          </div>
+
+          <div class="message sent">
+            <div class="msg-bubble">
+              You're welcome Arjun! The course materials are ready. You can start anytime. Let me know if you need any help getting started.
+              <div class="msg-time-small">10:47 AM</div>
+            </div>
+          </div>
+
+          <div class="message received">
+            <div class="msg-bubble">
+              Perfect! One quick question - do I need any prior React knowledge or is it beginner-friendly?
+              <div class="msg-time-small">10:50 AM</div>
+            </div>
+          </div>
+
+          <div class="message sent">
+            <div class="msg-bubble">
+              Great question! Basic HTML/CSS/JS knowledge is helpful but not required. We start from fundamentals and gradually build up to advanced concepts.
+              <div class="msg-time-small">10:52 AM</div>
+            </div>
+          </div>
+
+          <div class="message received">
+            <div class="msg-bubble">
+              Awesome, that sounds perfect for me! Starting right away. Thanks for the quick response! 😊
+              <div class="msg-time-small">2:30 PM</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="msg-input-area">
+          <div class="msg-input-wrap">
+            <textarea class="msg-input" placeholder="Type a message..." rows="1"></textarea>
+            <button class="msg-send-btn"><i class="fas fa-paper-plane"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Mobile toggle
+  document.getElementById('mobileToggle').onclick = () => {
+    document.getElementById('sidebar').classList.toggle('open');
+    document.getElementById('mobileOverlay').classList.toggle('open');
+  };
+  document.getElementById('mobileOverlay').onclick = () => {
+    document.getElementById('sidebar').classList.remove('open');
+    document.getElementById('mobileOverlay').classList.remove('open');
+  };
+
+  // Messages functionality
+  const conversations = document.querySelectorAll('.msg-convo');
+  const msgMessages = document.getElementById('msgMessages');
+  const msgInput = document.querySelector('.msg-input');
+  const sendBtn = document.querySelector('.msg-send-btn');
+
+  conversations.forEach(convo => {
+    convo.addEventListener('click', () => {
+      conversations.forEach(c => c.classList.remove('active'));
+      convo.classList.add('active');
+      
+      // Update header
+      const avatar = convo.querySelector('.msg-avatar');
+      const name = convo.querySelector('.msg-name').textContent;
+      document.querySelector('.msg-header-avatar').textContent = avatar.textContent;
+      document.querySelector('.msg-header-info h3').textContent = name;
+    });
+  });
+
+  // Send message
+  function sendMessage() {
+    const text = msgInput.value.trim();
+    if (text) {
+      const messageDiv = document.createElement('div');
+      messageDiv.className = 'message sent';
+      messageDiv.innerHTML = `
+        <div class="msg-bubble">
+          ${text}
+          <div class="msg-time-small">${new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</div>
+        </div>
+      `;
+      msgMessages.appendChild(messageDiv);
+      msgMessages.scrollTop = msgMessages.scrollHeight;
+      msgInput.value = '';
+    }
+  }
+
+  sendBtn.addEventListener('click', sendMessage);
+  msgInput.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      sendMessage();
+    }
+  });
+
+  // Auto-resize textarea
+  msgInput.addEventListener('input', function() {
+    this.style.height = 'auto';
+    this.style.height = Math.min(this.scrollHeight, 120) + 'px';
+  });
+
+  // Search conversations
+  document.getElementById('msgSearch').addEventListener('input', function() {
+    const query = this.value.toLowerCase();
+    conversations.forEach(convo => {
+      const name = convo.querySelector('.msg-name').textContent.toLowerCase();
+      const preview = convo.querySelector('.msg-preview').textContent.toLowerCase();
+      convo.style.display = name.includes(query) || preview.includes(query) ? '' : 'none';
+    });
+  });
+
+  // Global search (minimal)
+  document.getElementById('globalSearch').addEventListener('input', function() {
+    // Could integrate with conversation search
+  });
+
+  // New message button
+  document.getElementById('newMessageBtn').addEventListener('click', () => {
+    alert('New message composer coming soon!');
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Rebatur LMS – Webinars</title>
+<link rel="stylesheet" href="assets/styles.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+
+</style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <i id="toastIcon" class="fas fa-check-circle" style="color:#4ade80"></i>
+  <span id="toastMsg"></span>
+</div>
+
+<!-- MOBILE -->
+<button class="mobile-toggle" id="mobileToggle"><i class="fas fa-bars"></i></button>
+<div class="mobile-overlay" id="mobileOverlay"></div>
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-icon"><i class="fas fa-graduation-cap"></i></div>
+    <div>
+      <div class="brand-name">Rebatur</div>
+      <div class="brand-tag">LMS PLATFORM</div>
+    </div>
+  </div>
+  <div class="nav-section-label">Main</div>
+  <a href="dashboard.html" class="nav-link "><i class="fas fa-house"></i><span>Dashboard</span></a>
+  <a href="students.html" class="nav-link "><i class="fas fa-users"></i><span>Students</span></a>
+  <div class="reports-wrapper">
+    <input type="checkbox" id="categoryToggle">
+    <label for="categoryToggle" class="nav-parent-label"><i class="fas fa-layer-group nav-icon"></i><span>Manage Category</span><i class="fas fa-chevron-down nav-arrow"></i></label>
+    <div class="nav-submenu">
+      <a href="category.html" class="nav-link nav-sub"><i class="fas fa-folder"></i><span>Category</span></a>
+      <a href="sub_category.html" class="nav-link nav-sub"><i class="fas fa-folder-open"></i><span>Sub Category</span></a></div>
+  </div>  
+  <a href="courses.html" class="nav-link"><i class="fas fa-book-open"></i><span>Courses</span></a>
+  <div class="nav-section-label">Management</div>
+  <a href="instructor.html" class="nav-link"><i class="fas fa-user-tie"></i><span>Instructors</span></a>
+  <a href="books.html" class="nav-link"><i class="fas fa-book"></i><span>Books</span></a>
+  <a href="orders.html" class="nav-link"><i class="fas fa-cart-shopping"></i><span>Orders</span></a>
+  <a href="certificates.html" class="nav-link"><i class="fas fa-certificate"></i><span>Certificates</span></a>
+  <a href="review.html" class="nav-link"><i class="fas fa-star"></i><span>Review</span></a>
+  <div class="nav-section-label">Event</div>
+  <a href="webinars.html" class="nav-link active"><i class="fas fa-video"></i><span>Webinars</span></a>
+  <div class="nav-section-label">Analytics</div>
+  <div class="reports-wrapper"><input type="checkbox" id="reportsToggle">
+  <label for="reportsToggle" class="nav-parent-label"><i class="fas fa-chart-bar nav-icon"></i><span>Reports</span><i class="fas fa-chevron-down nav-arrow"></i></label>
+  <div class="nav-submenu">
+    <a href="reportstudent.html" class="nav-link nav-sub"><i class="fas fa-user-graduate"></i><span>Student Report</span></a>
+    <a href="reportrevenue.html" class="nav-link nav-sub"><i class="fas fa-dollar-sign"></i><span>Revenue Report</span></a>
+    <a href="reportcourse.html" class="nav-link nav-sub"><i class="fas fa-book-open"></i><span>Course Report</span></a>
+    <a href="reportprogress.html" class="nav-link nav-sub"><i class="fas fa-chart-line"></i><span>Progress Report</span></a>
+    <a href="reportwebinar.html" class="nav-link nav-sub"><i class="fas fa-video"></i><span>Webinar Report</span></a>
+  </div>
+  </div>
+  <div class="nav-section-label">Settings</div>
+<div class="reports-wrapper"><input type="checkbox" id="appSettingsToggle">
+  <label for="appSettingsToggle" class="nav-parent-label">
+    <i class="fas fa-sliders-h nav-icon"></i>
+    <span>Application Settings</span><i class="fas fa-chevron-down nav-arrow"></i></label>
+  <div class="nav-submenu">
+    <a href="sitesettings.html" class="nav-link nav-sub"><i class="fas fa-globe"></i><span>Site Settings</span></a>
+    <a href="sliders.html" class="nav-link nav-sub"><i class="fas fa-images"></i><span>Sliders</span></a>
+    <a href="blogs.html" class="nav-link nav-sub"><i class="fas fa-blog"></i><span>Blogs</span></a>
+    <a href="subscriber.html" class="nav-link nav-sub"><i class="fas fa-envelope-open-text"></i><span>Subscribers</span></a>
+  </div>
+</div>
+  <a href="settings.html" class="nav-link"><i class="fas fa-gear"></i><span>Settings</span></a>
+  <a href="login.html" class="nav-link" onclick="logout()"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a>
+  <div class="sidebar-footer">
+    <div class="admin-card">
+      <img src="https://i.pravatar.cc/150?img=68" id="sidebarAvatar" class="admin-avatar-img" alt="Admin">
+      <div>
+        <div class="admin-name" id="sidebarName">Admin User</div>
+        <div class="admin-role">Super Administrator</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="topbar-left">
+      <h1>Webinar Management</h1>
+      <p>Manage live sessions and recordings</p>
+    </div>
+    <div class="topbar-right">
+      <div class="search-bar">
+        <i class="fas fa-search"></i>
+        <input type="text" id="searchInput" placeholder="Search webinars…" oninput="applyFilters()">
+      </div>
+      <button class="top-btn" title="Notifications">
+        <i class="fas fa-bell"></i>
+        <span class="notif-dot"></span>
+      </button>
+      <button class="top-btn" title="Messages"><i class="fas fa-envelope"></i></button>
+      <div class="topbar-avatar-wrap">
+        <img src="https://i.pravatar.cc/150?img=68" id="topbarAvatar" class="topbar-avatar-img" alt="Admin">
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <div class="page-header">
+      <div>
+        <h2>Upcoming Webinars</h2>
+        <p>Schedule, manage and track webinar attendance</p>
+      </div>
+      <button class="btn-primary" onclick="openScheduleModal()">
+        <i class="fas fa-plus"></i> Schedule Webinar
+      </button>
+    </div>
+
+    <div class="filter-tabs">
+      <button class="tab-btn active" onclick="filterByTab(this,'all')">All</button>
+      <button class="tab-btn" onclick="filterByTab(this,'live')">🔴 Live</button>
+      <button class="tab-btn" onclick="filterByTab(this,'upcoming')">Upcoming</button>
+      <button class="tab-btn" onclick="filterByTab(this,'completed')">Completed</button>
+    </div>
+
+    <div class="webinar-grid" id="webinarGrid"></div>
+
+  </div>
+</div>
+
+<!-- VIEW DETAIL MODAL -->
+<div class="modal-backdrop" id="viewModal" onclick="closeOnBackdrop(event,'viewModal')">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>Webinar Details</h3>
+      <button class="modal-close" onclick="closeModal('viewModal')"><i class="fas fa-xmark"></i></button>
+    </div>
+    <img id="vThumb" src="" alt="" class="view-thumb">
+    <div id="vBadge" class="view-badge"></div>
+    <div id="vTitle" class="view-title"></div>
+    <div class="view-info-grid">
+      <div class="view-box"><div class="lbl">Date</div><div class="val" id="vDate"></div></div>
+      <div class="view-box"><div class="lbl">Time</div><div class="val" id="vTime"></div></div>
+      <div class="view-box"><div class="lbl">Host</div><div class="val" id="vHost"></div></div>
+      <div class="view-box"><div class="lbl">Platform</div><div class="val" id="vPlatform"></div></div>
+    </div>
+    <div id="vDesc" class="view-desc"></div>
+    <button id="vJoinBtn" class="view-join-btn" onclick="joinFromModal()">
+      <i class="fas fa-play"></i> Join Live
+    </button>
+  </div>
+</div>
+
+<!-- SCHEDULE MODAL -->
+<!-- SCHEDULE MODAL -->
+<div class="modal-backdrop" id="scheduleModal" onclick="closeOnBackdrop(event,'scheduleModal')">
+  <div class="modal-box">
+
+    <!-- HEADER -->
+    <div class="modal-head">
+      <h3 id="scheduleModalTitle">Schedule New Webinar</h3>
+      <button class="modal-close" onclick="closeModal('scheduleModal')">
+        <i class="fas fa-xmark"></i>
+      </button>
+    </div>
+
+    <!-- BODY -->
+    <div class="modal-body">
+      <div class="form-row">
+
+        <div class="form-group full-width">
+          <label>Webinar Title</label>
+          <input type="text" id="sTitle" placeholder="e.g. Advanced React Patterns">
+        </div>
+
+        <div class="form-group">
+          <label>Date</label>
+          <input type="date" id="sDate">
+        </div>
+
+        <div class="form-group">
+          <label>Start Time</label>
+          <input type="time" id="sStart">
+        </div>
+
+        <div class="form-group">
+          <label>End Time</label>
+          <input type="time" id="sEnd">
+        </div>
+
+        <div class="form-group">
+          <label>Host Name</label>
+          <input type="text" id="sHost" placeholder="Instructor name">
+        </div>
+
+        <div class="form-group">
+          <label>Platform</label>
+          <select id="sPlatform">
+            <option>Google Meet</option>
+            <option>Zoom</option>
+            <option>Microsoft Teams</option>
+            <option>YouTube Live</option>
+          </select>
+        </div>
+
+        <div class="form-group full-width">
+          <label>Meet / Join Link</label>
+          <input type="url" id="sLink" placeholder="https://meet.google.com/...">
+        </div>
+
+        <div class="form-group full-width">
+          <label>Description</label>
+          <textarea id="sDesc" placeholder="Brief description of the webinar…"></textarea>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="modal-foot">
+      <button class="btn-primary" onclick="saveWebinar()">
+        <i class="fas fa-check"></i> Schedule Webinar
+      </button>
+
+      <button class="btn-ghost" onclick="closeModal('scheduleModal')">
+        Cancel
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+/* ── DATA ── */
+let webinars = [
+  {id:1,status:'live',title:'DevOps Pipeline Masterclass',date:'Today',time:'5:00 PM – 7:00 PM',host:'Rahul Nair',platform:'Google Meet',link:'https://meet.google.com/abc-defg-hij',desc:'A hands-on deep dive into CI/CD pipelines, Docker containers and Kubernetes orchestration for modern teams.',img:'https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=600&q=80'},
+  {id:2,status:'upcoming',title:'React Hooks Deep Dive',date:'Tomorrow',time:'10:00 AM – 12:00 PM',host:'Ananya Das',platform:'Zoom',link:'',desc:'Master useState, useEffect, useContext and custom hooks with real-world examples and live coding.',img:'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&q=80'},
+  {id:3,status:'upcoming',title:'Python Data Science',date:'Dec 15',time:'6:00 PM – 8:00 PM',host:'Priya Menon',platform:'Google Meet',link:'',desc:'From pandas and numpy to matplotlib — learn data analysis and visualisation in Python from scratch.',img:'https://images.unsplash.com/photo-1551650975-87deedd944c3?w=600&q=80'},
+  {id:4,status:'completed',title:'Figma Design Systems',date:'Yesterday',time:'3:00 PM – 5:00 PM',host:'Sara Jacob',platform:'Microsoft Teams',link:'',desc:'Building scalable design systems with Figma components, variants, tokens and auto-layout.',img:'https://images.unsplash.com/photo-1561070791-2526d30994b5?w=600&q=80'},
+  {id:5,status:'completed',title:'AWS Cloud Practitioner',date:'Dec 10',time:'1:00 PM – 3:00 PM',host:'Arjun Pillai',platform:'Zoom',link:'',desc:'Core AWS services: IAM, EC2, S3, Lambda, RDS and billing essentials for beginners entering cloud.',img:'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=600&q=80'},
+];
+
+let currentViewId=null, activeTab='all';
+
+/* ── RENDER ── */
+function renderWebinars(list){
+  const grid=document.getElementById('webinarGrid');
+  if(!list.length){
+    grid.innerHTML=`<div style="grid-column:1/-1;text-align:center;padding:60px 0;color:#9ca3af;"><i class="fas fa-video" style="font-size:32px;display:block;margin-bottom:12px;opacity:0.25;"></i>No webinars found.</div>`;
+    return;
+  }
+  const ord={live:0,upcoming:1,completed:2};
+  const sorted=[...list].sort((a,b)=>ord[a.status]-ord[b.status]);
+  grid.innerHTML=sorted.map(w=>{
+    const isLive=w.status==='live',isUp=w.status==='upcoming';
+    const bc=isLive?'status-live':isUp?'status-upcoming':'status-completed';
+    const bt=isLive?'<span class="live-dot"></span>LIVE':isUp?'UPCOMING':'COMPLETED';
+    const act=isLive
+      ?`<button class="action-btn btn-join" onclick="joinMeet(${w.id})"><i class="fas fa-play"></i> Start</button><button class="action-btn btn-view" onclick="openViewModal(${w.id})"><i class="fas fa-eye"></i> View</button>`
+      :isUp
+      ?`<button class="action-btn btn-view" onclick="openViewModal(${w.id})"><i class="fas fa-eye"></i> View Details</button><button class="action-btn btn-replay" onclick="remindMe(${w.id})"><i class="fas fa-bell"></i> Remind</button>`
+      :`<button class="action-btn btn-disabled" disabled><i class="fas fa-circle-stop"></i> Session Ended</button><button class="action-btn btn-view" onclick="openViewModal(${w.id})"><i class="fas fa-chart-bar"></i> Analytics</button>`;
+    return `<div class="webinar-card${isLive?' is-live':''}" data-status="${w.status}">
+      <div class="webinar-thumb">
+        <img src="${w.img}" alt="${w.title}" loading="lazy">
+        <div class="thumb-status ${bc}">${bt}</div>
+      </div>
+      <div class="webinar-body">
+        <div class="webinar-title">${w.title}</div>
+        <div class="webinar-details">
+          <div class="detail-row"><i class="fas fa-calendar"></i>${w.date}</div>
+          <div class="detail-row"><i class="fas fa-clock"></i>${w.time}</div>
+        </div>
+        <div class="webinar-actions">${act}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+/* ── FILTERS ── */
+function filterByTab(btn,tab){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active'); activeTab=tab; applyFilters();
+}
+function applyFilters(){
+  const q=document.getElementById('searchInput').value.toLowerCase();
+  renderWebinars(webinars.filter(w=>(activeTab==='all'||w.status===activeTab)&&(w.title.toLowerCase().includes(q)||w.host.toLowerCase().includes(q))));
+}
+
+/* ── VIEW MODAL ── */
+function openViewModal(id){
+  const w=webinars.find(x=>x.id===id);if(!w)return;
+  currentViewId=id;
+  document.getElementById('vThumb').src=w.img;
+  document.getElementById('vTitle').textContent=w.title;
+  document.getElementById('vDate').textContent=w.date;
+  document.getElementById('vTime').textContent=w.time;
+  document.getElementById('vHost').textContent=w.host;
+  document.getElementById('vPlatform').textContent=w.platform;
+  document.getElementById('vDesc').textContent=w.desc;
+  const cols={live:'#3b82f6',upcoming:'#16a34a',completed:'#6366f1'};
+  const b=document.getElementById('vBadge');
+  b.textContent=w.status.toUpperCase();b.style.background=cols[w.status]+'22';b.style.color=cols[w.status];
+  const jb=document.getElementById('vJoinBtn');
+  if(w.status==='live'&&w.link){jb.className='view-join-btn';jb.innerHTML='<i class="fas fa-play"></i> Join Live Now';}
+  else if(w.status==='upcoming'){jb.className='view-join-btn off';jb.innerHTML='<i class="fas fa-clock"></i> Session Not Started Yet';}
+  else{jb.className='view-join-btn off';jb.innerHTML='<i class="fas fa-circle-stop"></i> Session Ended';}
+  openModal('viewModal');
+}
+function joinFromModal(){
+  const w=webinars.find(x=>x.id===currentViewId);
+  if(w&&w.status==='live'&&w.link)window.open(w.link,'_blank');
+}
+
+/* ── JOIN / REMIND ── */
+function joinMeet(id){const w=webinars.find(x=>x.id===id);if(w&&w.link)window.open(w.link,'_blank');else showToast('Meeting link not available yet.');}
+function remindMe(id){const w=webinars.find(x=>x.id===id);showToast(`Reminder set for "${w.title}"!`);}
+
+/* ── SCHEDULE MODAL ── */
+function openScheduleModal(){
+  ['sTitle','sHost','sLink','sDesc','sStart','sEnd'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('sDate').value=new Date().toISOString().split('T')[0];
+  openModal('scheduleModal');
+}
+function saveWebinar(){
+  const title=document.getElementById('sTitle').value.trim();
+  const date=document.getElementById('sDate').value;
+  const start=document.getElementById('sStart').value;
+  const end=document.getElementById('sEnd').value;
+  const host=document.getElementById('sHost').value.trim();
+  const platform=document.getElementById('sPlatform').value;
+  const link=document.getElementById('sLink').value.trim();
+  const desc=document.getElementById('sDesc').value.trim();
+  if(!title||!date||!start||!end){showToast('Please fill Title, Date and Times.',true);return;}
+  const dateStr=new Date(date+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+  const timeStr=fmtTime(start)+' – '+fmtTime(end);
+  const imgs=['https://images.unsplash.com/photo-1543269865-cbf427effbad?w=600&q=80','https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600&q=80','https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=600&q=80'];
+  webinars.unshift({id:Date.now(),status:'upcoming',title,date:dateStr,time:timeStr,host:host||'TBA',platform,link,desc:desc||'No description provided.',img:imgs[Math.floor(Math.random()*imgs.length)]});
+  closeModal('scheduleModal');applyFilters();showToast(`"${title}" scheduled!`);
+}
+function fmtTime(t){if(!t)return'';const[h,m]=t.split(':');const hr=+h;return((hr%12)||12)+':'+m+(hr>=12?' PM':' AM');}
+
+/* ── MODAL HELPERS ── */
+function openModal(id){document.getElementById(id).classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+function closeOnBackdrop(e,id){if(e.target.id===id)closeModal(id);}
+
+/* ── TOAST ── */
+function showToast(msg,isErr){
+  document.getElementById('toastMsg').textContent=msg;
+  const ico=document.getElementById('toastIcon');
+  ico.className=isErr?'fas fa-circle-exclamation':'fas fa-check-circle';
+  ico.style.color=isErr?'#f87171':'#4ade80';
+  const t=document.getElementById('toast');
+  t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+/* ── MOBILE ── */
+document.getElementById('mobileToggle').onclick=()=>{document.getElementById('sidebar').classList.toggle('open');document.getElementById('mobileOverlay').classList.toggle('open');};
+document.getElementById('mobileOverlay').onclick=()=>{document.getElementById('sidebar').classList.remove('open');document.getElementById('mobileOverlay').classList.remove('open');};
+
+/* ── ADMIN AVATAR FROM LOCALSTORAGE ── */
+const savedImg=localStorage.getItem('adminImage');
+if(savedImg){document.getElementById('sidebarAvatar').src=savedImg;document.getElementById('topbarAvatar').src=savedImg;}
+try{const p=JSON.parse(localStorage.getItem('adminProfile')||'{}');if(p.name)document.getElementById('sidebarName').textContent=p.name;}catch(e){}
+
+/* ── INIT ── */
+renderWebinars(webinars);
+</script>
+</body>
+</html>

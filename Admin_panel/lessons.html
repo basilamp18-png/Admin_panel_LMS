@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Rebatur LMS – Lessons</title>
+
+<link rel="stylesheet" href="assets/styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+</style>
+</head>
+
+<body>
+
+<button class="mobile-toggle" id="mobileToggle"><i class="fas fa-bars"></i></button>
+<div class="mobile-overlay" id="mobileOverlay"></div>
+
+<!-- SIDEBAR (unchanged) -->
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-icon"><i class="fas fa-graduation-cap"></i></div>
+    <div>
+      <div class="brand-name">Rebatur</div>
+      <div class="brand-tag">LMS PLATFORM</div>
+    </div>
+  </div>
+
+  <div class="nav-section-label">Main</div>
+  <a href="dashboard.html" class="nav-link active"><i class="fas fa-house"></i><span>Dashboard</span></a>
+  <a href="students.html" class="nav-link "><i class="fas fa-users"></i><span>Students</span></a>
+  <div class="reports-wrapper">
+    <input type="checkbox" id="categoryToggle">
+    <label for="categoryToggle" class="nav-parent-label"><i class="fas fa-layer-group nav-icon"></i><span>Manage Category</span><i class="fas fa-chevron-down nav-arrow"></i></label>
+    <div class="nav-submenu">
+      <a href="category.html" class="nav-link nav-sub"><i class="fas fa-folder"></i><span>Category</span></a>
+      <a href="sub_category.html" class="nav-link nav-sub"><i class="fas fa-folder-open"></i><span>Sub Category</span></a></div>
+  </div>  
+  <a href="courses.html" class="nav-link"><i class="fas fa-book-open"></i><span>Courses</span></a>
+  <div class="nav-section-label">Management</div>
+  <a href="instructor.html" class="nav-link"><i class="fas fa-user-tie"></i><span>Instructors</span></a>
+  <a href="books.html" class="nav-link"><i class="fas fa-book"></i><span>Books</span></a>
+  <a href="orders.html" class="nav-link"><i class="fas fa-cart-shopping"></i><span>Orders</span></a>
+  <a href="certificates.html" class="nav-link"><i class="fas fa-certificate"></i><span>Certificates</span></a>
+  <a href="review.html" class="nav-link"><i class="fas fa-star"></i><span>Review</span></a>
+  <div class="nav-section-label">Event</div>
+  <a href="webinars.html" class="nav-link"><i class="fas fa-video"></i><span>Webinars</span></a>
+  <div class="nav-section-label">Analytics</div>
+  <div class="reports-wrapper"><input type="checkbox" id="reportsToggle">
+  <label for="reportsToggle" class="nav-parent-label"><i class="fas fa-chart-bar nav-icon"></i><span>Reports</span><i class="fas fa-chevron-down nav-arrow"></i></label>
+  <div class="nav-submenu">
+    <a href="reportstudent.html" class="nav-link nav-sub"><i class="fas fa-user-graduate"></i><span>Student Report</span></a>
+    <a href="reportrevenue.html" class="nav-link nav-sub"><i class="fas fa-dollar-sign"></i><span>Revenue Report</span></a>
+    <a href="reportcourse.html" class="nav-link nav-sub"><i class="fas fa-book-open"></i><span>Course Report</span></a>
+    <a href="reportprogress.html" class="nav-link nav-sub"><i class="fas fa-chart-line"></i><span>Progress Report</span></a>
+    <a href="reportwebinar.html" class="nav-link nav-sub"><i class="fas fa-video"></i><span>Webinar Report</span></a>
+  </div>
+  </div>
+  <div class="nav-section-label">Settings</div>
+<div class="reports-wrapper"><input type="checkbox" id="appSettingsToggle">
+  <label for="appSettingsToggle" class="nav-parent-label">
+    <i class="fas fa-sliders-h nav-icon"></i>
+    <span>Application Settings</span><i class="fas fa-chevron-down nav-arrow"></i></label>
+  <div class="nav-submenu">
+    <a href="sitesettings.html" class="nav-link nav-sub"><i class="fas fa-globe"></i><span>Site Settings</span></a>
+    <a href="sliders.html" class="nav-link nav-sub"><i class="fas fa-images"></i><span>Sliders</span></a>
+    <a href="blogs.html" class="nav-link nav-sub"><i class="fas fa-blog"></i><span>Blogs</span></a>
+    <a href="subscriber.html" class="nav-link nav-sub"><i class="fas fa-envelope-open-text"></i><span>Subscribers</span></a>
+  </div>
+</div>
+  <a href="settings.html" class="nav-link"><i class="fas fa-gear"></i><span>Settings</span></a>
+  <a href="login.html" class="nav-link" onclick="logout()"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a>
+
+  <div class="sidebar-footer">
+    <div class="admin-card">
+      <div class="admin-avatar">AD</div>
+      <div>
+        <div class="admin-name">Admin User</div>
+        <div class="admin-role">Super Administrator</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- TOPBAR (unchanged) -->
+  <div class="topbar">
+    <div class="topbar-left">
+      <h1>Lesson Management</h1>
+      <p>Manage video lessons and modules</p>
+    </div>
+    <div class="topbar-right">
+      <div class="search-bar">
+        <i class="fas fa-search"></i>
+        <input type="text" id="searchInput" placeholder="Search lessons…">
+      </div>
+      <button class="top-btn" title="Notifications">
+        <i class="fas fa-bell"></i><span class="notif-dot"></span>
+      </button>
+      <button class="top-btn" title="Messages"><i class="fas fa-envelope"></i></button>
+      <div class="user-avatar">AD</div>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <!-- HEADER -->
+    <div class="page-header">
+      <div>
+        <h2>Laravel Masterclass</h2>
+        <p>Complete Laravel beginner to advanced course with APIs and authentication.</p>
+      </div>
+      <div class="header-actions">
+        <a href="courses.html" class="btn-ghost">
+          <i class="fas fa-arrow-left"></i> Back
+        </a>
+        <button class="btn-primary" id="openAddModal">
+          <i class="fas fa-plus"></i> Add Lesson
+        </button>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-icon" style="background:#eff6ff;color:#3b82f6"><i class="fas fa-play"></i></div>
+        <div><div class="stat-val">24</div><div class="stat-label">Total Lessons</div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon" style="background:#f0fdf4;color:#16a34a"><i class="fas fa-video"></i></div>
+        <div><div class="stat-val">12</div><div class="stat-label">Video Lessons</div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon" style="background:#fefce8;color:#ca8a04"><i class="fas fa-clock"></i></div>
+        <div><div class="stat-val">18h</div><div class="stat-label">Total Duration</div></div>
+      </div>
+    </div>
+
+    <!-- LESSON LIST -->
+    <ul class="student-list-ul" id="lessonList">
+
+      <li data-title="Introduction to Laravel"
+          data-sub="Basics of MVC structure"
+          data-course="Laravel Course"
+          data-status="Published"
+          data-status-class="status-active"
+          data-duration="10"
+          data-url="https://youtube.com/example1"
+          data-desc="An introduction to Laravel framework covering the basics of MVC architecture, routing fundamentals, and project setup."
+          data-color="#3b82f6"
+          data-label="L1">
+        <div class="student-cell">
+          <div class="stu-avatar" style="background:#3b82f6">L1</div>
+          <div>
+            <div class="stu-name">Introduction to Laravel</div>
+            <div class="stu-email">Basics of MVC structure</div>
+          </div>
+        </div>
+        <div class="course-info">Laravel Course</div>
+        <span class="status-pill status-active">Published</span>
+        <div class="join-date">10 min</div>
+        <div class="action-btns">
+          <button class="act-btn act-view" title="View"><i class="fas fa-eye"></i></button>
+          <button class="act-btn act-edit" title="Edit"><i class="fas fa-pen"></i></button>
+          <button class="act-btn act-del"  title="Delete"><i class="fas fa-trash"></i></button>
+        </div>
+      </li>
+
+      <li data-title="Routing in Laravel"
+          data-sub="Web routes & controllers"
+          data-course="Laravel Course"
+          data-status="Published"
+          data-status-class="status-active"
+          data-duration="15"
+          data-url="https://youtube.com/example2"
+          data-desc="Deep dive into Laravel routing — named routes, route groups, middleware assignment and resourceful controllers."
+          data-color="#7c3aed"
+          data-label="L2">
+        <div class="student-cell">
+          <div class="stu-avatar" style="background:#7c3aed">L2</div>
+          <div>
+            <div class="stu-name">Routing in Laravel</div>
+            <div class="stu-email">Web routes & controllers</div>
+          </div>
+        </div>
+        <div class="course-info">Laravel Course</div>
+        <span class="status-pill status-active">Published</span>
+        <div class="join-date">15 min</div>
+        <div class="action-btns">
+          <button class="act-btn act-view" title="View"><i class="fas fa-eye"></i></button>
+          <button class="act-btn act-edit" title="Edit"><i class="fas fa-pen"></i></button>
+          <button class="act-btn act-del"  title="Delete"><i class="fas fa-trash"></i></button>
+        </div>
+      </li>
+
+      <li data-title="Database Migration"
+          data-sub="Tables & schema creation"
+          data-course="Laravel Course"
+          data-status="Draft"
+          data-status-class="status-pending"
+          data-duration="20"
+          data-url="https://youtube.com/example3"
+          data-desc="Learn how to create and manage database migrations in Laravel — defining schemas, rolling back, and seeding data."
+          data-color="#f59e0b"
+          data-label="L3">
+        <div class="student-cell">
+          <div class="stu-avatar" style="background:#f59e0b">L3</div>
+          <div>
+            <div class="stu-name">Database Migration</div>
+            <div class="stu-email">Tables & schema creation</div>
+          </div>
+        </div>
+        <div class="course-info">Laravel Course</div>
+        <span class="status-pill status-pending">Draft</span>
+        <div class="join-date">20 min</div>
+        <div class="action-btns">
+          <button class="act-btn act-view" title="View"><i class="fas fa-eye"></i></button>
+          <button class="act-btn act-edit" title="Edit"><i class="fas fa-pen"></i></button>
+          <button class="act-btn act-del"  title="Delete"><i class="fas fa-trash"></i></button>
+        </div>
+      </li>
+
+    </ul>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════
+     ADD LESSON MODAL
+══════════════════════════ -->
+<div class="modal-overlay" id="addModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>Add New Lesson</h3>
+      <button class="modal-close" onclick="closeModal('addModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group" style="grid-column:1/-1">
+          <label>Lesson Title</label>
+          <input type="text" id="addTitle" placeholder="e.g. Introduction to Laravel">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Course</label>
+          <select id="addCourse">
+            <option>Laravel Course</option>
+            <option>UI/UX Design Bootcamp</option>
+            <option>Python for Data Science</option>
+            <option>React Native Essentials</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Status</label>
+          <select id="addStatus">
+            <option value="Published|status-active">Published</option>
+            <option value="Draft|status-pending">Draft</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Duration (min)</label>
+          <input type="number" id="addDuration" placeholder="e.g. 15">
+        </div>
+        <div class="form-group">
+          <label>Video URL</label>
+          <input type="text" id="addUrl" placeholder="https://...">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Description</label>
+        <textarea id="addDesc" placeholder="Brief description of this lesson"></textarea>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-ghost" onclick="closeModal('addModal')">Cancel</button>
+      <button class="btn-primary" onclick="saveLesson()"><i class="fas fa-save"></i> Save Lesson</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════
+     VIEW LESSON MODAL
+══════════════════════════ -->
+<div class="modal-overlay" id="viewModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>Lesson Details</h3>
+      <button class="modal-close" onclick="closeModal('viewModal')">✕</button>
+    </div>
+    <div class="view-lesson-header">
+      <div class="view-lesson-avatar" id="viewAvatar"></div>
+      <div>
+        <div class="view-lesson-title" id="viewTitle"></div>
+        <div class="view-lesson-sub"   id="viewSub"></div>
+      </div>
+    </div>
+    <div class="view-fields">
+      <div class="view-grid">
+        <div class="view-chip"><span>Course</span><strong id="viewCourse"></strong></div>
+        <div class="view-chip"><span>Duration</span><strong id="viewDuration"></strong></div>
+        <div class="view-chip"><span>Status</span><strong id="viewStatus"></strong></div>
+      </div>
+      <div class="view-field">
+        <label>Video URL</label>
+        <p id="viewUrl"></p>
+      </div>
+      <div class="view-field">
+        <label>Description</label>
+        <p id="viewDesc"></p>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-ghost" onclick="closeModal('viewModal')">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════
+     EDIT LESSON MODAL
+══════════════════════════ -->
+<div class="modal-overlay" id="editModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>Edit Lesson</h3>
+      <button class="modal-close" onclick="closeModal('editModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group" style="grid-column:1/-1">
+          <label>Lesson Title</label>
+          <input type="text" id="editTitle">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Course</label>
+          <select id="editCourse">
+            <option>Laravel Course</option>
+            <option>UI/UX Design Bootcamp</option>
+            <option>Python for Data Science</option>
+            <option>React Native Essentials</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Status</label>
+          <select id="editStatus">
+            <option value="Published|status-active">Published</option>
+            <option value="Draft|status-pending">Draft</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Duration (min)</label>
+          <input type="number" id="editDuration">
+        </div>
+        <div class="form-group">
+          <label>Video URL</label>
+          <input type="text" id="editUrl">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Description</label>
+        <textarea id="editDesc"></textarea>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-ghost" onclick="closeModal('editModal')">Cancel</button>
+      <button class="btn-primary" onclick="saveEdit()"><i class="fas fa-save"></i> Update Lesson</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════
+     DELETE CONFIRM MODAL
+══════════════════════════ -->
+<div class="modal-overlay" id="deleteModal">
+  <div class="del-modal-box">
+    <div class="del-modal-icon"><i class="fas fa-trash"></i></div>
+    <div class="del-modal-title">Delete Lesson?</div>
+    <div class="del-modal-msg" id="deleteMsg">Are you sure you want to delete this lesson? This action cannot be undone.</div>
+    <div class="del-modal-foot">
+      <button class="btn-ghost" onclick="closeModal('deleteModal')">Cancel</button>
+      <button class="btn-danger" id="confirmDeleteBtn"><i class="fas fa-trash"></i> Delete</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── Mobile sidebar
+document.getElementById('mobileToggle').onclick = () => {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('mobileOverlay').classList.toggle('open');
+};
+document.getElementById('mobileOverlay').onclick = () => {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('mobileOverlay').classList.remove('open');
+};
+
+// ── Search
+document.getElementById('searchInput').addEventListener('input', function () {
+  const q = this.value.toLowerCase();
+  document.querySelectorAll('#lessonList li').forEach(li => {
+    li.style.display = li.innerText.toLowerCase().includes(q) ? 'flex' : 'none';
+  });
+});
+
+// ── Modal helpers
+function openModal(id)  { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+// Close on backdrop click
+document.querySelectorAll('.modal-overlay').forEach(ov => {
+  ov.addEventListener('click', e => { if (e.target === ov) ov.classList.remove('open'); });
+});
+
+// ── ADD
+document.getElementById('openAddModal').onclick = () => {
+  document.getElementById('addTitle').value    = '';
+  document.getElementById('addDuration').value = '';
+  document.getElementById('addUrl').value      = '';
+  document.getElementById('addDesc').value     = '';
+  openModal('addModal');
+};
+
+const avatarColors = ['#3b82f6','#7c3aed','#16a34a','#ea580c','#0891b2','#be185d','#ca8a04'];
+let lessonCount = 3;
+
+function saveLesson() {
+  const title    = document.getElementById('addTitle').value.trim()    || 'New Lesson';
+  const course   = document.getElementById('addCourse').value;
+  const duration = document.getElementById('addDuration').value.trim() || '0';
+  const url      = document.getElementById('addUrl').value.trim()      || '—';
+  const desc     = document.getElementById('addDesc').value.trim()     || '—';
+  const statusVal= document.getElementById('addStatus').value;
+  const [statusLabel, statusClass] = statusVal.split('|');
+
+  lessonCount++;
+  const label = 'L' + lessonCount;
+  const color = avatarColors[(lessonCount - 1) % avatarColors.length];
+
+  const li = document.createElement('li');
+  li.dataset.title       = title;
+  li.dataset.sub         = desc.substring(0, 50);
+  li.dataset.course      = course;
+  li.dataset.status      = statusLabel;
+  li.dataset.statusClass = statusClass;
+  li.dataset.duration    = duration;
+  li.dataset.url         = url;
+  li.dataset.desc        = desc;
+  li.dataset.color       = color;
+  li.dataset.label       = label;
+
+  li.innerHTML = `
+    <div class="student-cell">
+      <div class="stu-avatar" style="background:${color}">${label}</div>
+      <div>
+        <div class="stu-name">${title}</div>
+        <div class="stu-email">${desc.substring(0,50)}</div>
+      </div>
+    </div>
+    <div class="course-info">${course}</div>
+    <span class="status-pill ${statusClass}">${statusLabel}</span>
+    <div class="join-date">${duration} min</div>
+    <div class="action-btns">
+      <button class="act-btn act-view" title="View"><i class="fas fa-eye"></i></button>
+      <button class="act-btn act-edit" title="Edit"><i class="fas fa-pen"></i></button>
+      <button class="act-btn act-del"  title="Delete"><i class="fas fa-trash"></i></button>
+    </div>`;
+  document.getElementById('lessonList').appendChild(li);
+  closeModal('addModal');
+}
+
+// ── VIEW
+function openView(li) {
+  document.getElementById('viewAvatar').textContent          = li.dataset.label;
+  document.getElementById('viewAvatar').style.background    = li.dataset.color;
+  document.getElementById('viewTitle').textContent           = li.dataset.title;
+  document.getElementById('viewSub').textContent             = li.dataset.sub;
+  document.getElementById('viewCourse').textContent          = li.dataset.course;
+  document.getElementById('viewDuration').textContent        = li.dataset.duration + ' min';
+  document.getElementById('viewStatus').textContent          = li.dataset.status;
+  document.getElementById('viewUrl').textContent             = li.dataset.url;
+  document.getElementById('viewDesc').textContent            = li.dataset.desc;
+  openModal('viewModal');
+}
+
+// ── EDIT
+let currentEditLi = null;
+function openEdit(li) {
+  currentEditLi = li;
+  document.getElementById('editTitle').value    = li.dataset.title;
+  document.getElementById('editDuration').value = li.dataset.duration;
+  document.getElementById('editUrl').value      = li.dataset.url;
+  document.getElementById('editDesc').value     = li.dataset.desc;
+
+  // set course select
+  const cs = document.getElementById('editCourse');
+  [...cs.options].forEach(o => o.selected = o.value === li.dataset.course);
+
+  // set status select
+  const ss = document.getElementById('editStatus');
+  [...ss.options].forEach(o => o.selected = o.value.startsWith(li.dataset.status));
+
+  openModal('editModal');
+}
+
+function saveEdit() {
+  if (!currentEditLi) return;
+  const title    = document.getElementById('editTitle').value.trim()    || currentEditLi.dataset.title;
+  const course   = document.getElementById('editCourse').value;
+  const duration = document.getElementById('editDuration').value.trim() || currentEditLi.dataset.duration;
+  const url      = document.getElementById('editUrl').value.trim()      || currentEditLi.dataset.url;
+  const desc     = document.getElementById('editDesc').value.trim()     || currentEditLi.dataset.desc;
+  const statusVal = document.getElementById('editStatus').value;
+  const [statusLabel, statusClass] = statusVal.split('|');
+
+  // update data attrs
+  currentEditLi.dataset.title       = title;
+  currentEditLi.dataset.course      = course;
+  currentEditLi.dataset.duration    = duration;
+  currentEditLi.dataset.url         = url;
+  currentEditLi.dataset.desc        = desc;
+  currentEditLi.dataset.status      = statusLabel;
+  currentEditLi.dataset.statusClass = statusClass;
+  currentEditLi.dataset.sub         = desc.substring(0, 50);
+
+  // update visible cells
+  currentEditLi.querySelector('.stu-name').textContent  = title;
+  currentEditLi.querySelector('.stu-email').textContent = desc.substring(0, 50);
+  currentEditLi.querySelector('.course-info').textContent = course;
+  currentEditLi.querySelector('.join-date').textContent  = duration + ' min';
+  const pill = currentEditLi.querySelector('.status-pill');
+  pill.textContent = statusLabel;
+  pill.className   = 'status-pill ' + statusClass;
+
+  closeModal('editModal');
+}
+
+// ── DELETE
+let liToDelete = null;
+function openDelete(li) {
+  liToDelete = li;
+  document.getElementById('deleteMsg').textContent =
+    `Are you sure you want to delete "${li.dataset.title}"? This action cannot be undone.`;
+  openModal('deleteModal');
+}
+document.getElementById('confirmDeleteBtn').onclick = () => {
+  if (!liToDelete) return;
+  liToDelete.style.transition = '.3s';
+  liToDelete.style.opacity = '0';
+  setTimeout(() => { liToDelete.remove(); liToDelete = null; }, 300);
+  closeModal('deleteModal');
+};
+
+// ── Delegate clicks on lesson list
+document.getElementById('lessonList').addEventListener('click', function (e) {
+  const li      = e.target.closest('li');
+  if (!li) return;
+  if (e.target.closest('.act-view')) openView(li);
+  if (e.target.closest('.act-edit')) openEdit(li);
+  if (e.target.closest('.act-del'))  openDelete(li);
+});
+</script>
+</body>
+</html>

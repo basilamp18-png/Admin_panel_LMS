@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rebatur LMS - Student Profile</title>
+<link rel="stylesheet" href="assets/styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+
+
+
+
+</style>
+</head>
+<body>
+
+<!-- MOBILE TOGGLE -->
+<button class="mobile-toggle" id="mobileToggle">
+  <i class="fas fa-bars"></i>
+</button>
+<div class="mobile-overlay" id="mobileOverlay"></div>
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-icon"><i class="fas fa-graduation-cap"></i></div>
+    <div>
+      <div class="brand-name">Rebatur</div>
+      <div class="brand-tag">LMS PLATFORM</div>
+    </div>
+  </div>
+  <div class="nav-section-label">Main</div>
+  <a href="dashboard.html" class="nav-link"><i class="fas fa-house"></i><span>Dashboard</span></a>
+  <a href="students.html" class="nav-link active"><i class="fas fa-users"></i><span>Students</span></a>
+  <div class="reports-wrapper">
+    <input type="checkbox" id="categoryToggle">
+    <label for="categoryToggle" class="nav-parent-label"><i class="fas fa-layer-group nav-icon"></i><span>Manage Category</span><i class="fas fa-chevron-down nav-arrow"></i></label>
+    <div class="nav-submenu">
+      <a href="category.html" class="nav-link nav-sub"><i class="fas fa-folder"></i><span>Category</span></a>
+      <a href="sub_category.html" class="nav-link nav-sub"><i class="fas fa-folder-open"></i><span>Sub Category</span></a></div>
+  </div>  
+  <a href="courses.html" class="nav-link"><i class="fas fa-book-open"></i><span>Courses</span></a>
+  <div class="nav-section-label">Management</div>
+  <a href="instructor.html" class="nav-link"><i class="fas fa-user-tie"></i><span>Instructors</span></a>
+  <a href="books.html" class="nav-link"><i class="fas fa-book"></i><span>Books</span></a>
+  <a href="orders.html" class="nav-link"><i class="fas fa-cart-shopping"></i><span>Orders</span></a>
+  <a href="certificates.html" class="nav-link"><i class="fas fa-certificate"></i><span>Certificates</span></a>
+  <a href="review.html" class="nav-link"><i class="fas fa-star"></i><span>Review</span></a>
+  <div class="nav-section-label">Event</div>
+  <a href="webinars.html" class="nav-link"><i class="fas fa-video"></i><span>Webinars</span></a>
+  <div class="nav-section-label">Analytics</div>
+  <div class="reports-wrapper"><input type="checkbox" id="reportsToggle">
+  <label for="reportsToggle" class="nav-parent-label"><i class="fas fa-chart-bar nav-icon"></i><span>Reports</span><i class="fas fa-chevron-down nav-arrow"></i></label>
+  <div class="nav-submenu">
+    <a href="reportstudent.html" class="nav-link nav-sub"><i class="fas fa-user-graduate"></i><span>Student Report</span></a>
+    <a href="reportrevenue.html" class="nav-link nav-sub"><i class="fas fa-dollar-sign"></i><span>Revenue Report</span></a>
+    <a href="reportcourse.html" class="nav-link nav-sub"><i class="fas fa-book-open"></i><span>Course Report</span></a>
+    <a href="reportprogress.html" class="nav-link nav-sub"><i class="fas fa-chart-line"></i><span>Progress Report</span></a>
+    <a href="reportwebinar.html" class="nav-link nav-sub"><i class="fas fa-video"></i><span>Webinar Report</span></a>
+  </div>
+  </div>
+  <div class="nav-section-label">Settings</div>
+<div class="reports-wrapper"><input type="checkbox" id="appSettingsToggle">
+  <label for="appSettingsToggle" class="nav-parent-label">
+    <i class="fas fa-sliders-h nav-icon"></i>
+    <span>Application Settings</span><i class="fas fa-chevron-down nav-arrow"></i></label>
+  <div class="nav-submenu">
+    <a href="sitesettings.html" class="nav-link nav-sub"><i class="fas fa-globe"></i><span>Site Settings</span></a>
+    <a href="sliders.html" class="nav-link nav-sub"><i class="fas fa-images"></i><span>Sliders</span></a>
+    <a href="blogs.html" class="nav-link nav-sub"><i class="fas fa-blog"></i><span>Blogs</span></a>
+    <a href="subscriber.html" class="nav-link nav-sub"><i class="fas fa-envelope-open-text"></i><span>Subscribers</span></a>
+  </div>
+</div>
+  <a href="settings.html" class="nav-link"><i class="fas fa-gear"></i><span>Settings</span></a>
+  <a href="login.html" class="nav-link" onclick="logout()"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a>
+  <div class="sidebar-footer">
+    <div class="admin-card">
+      <img src="https://i.pravatar.cc/150?img=68" id="sidebarAvatar" class="admin-avatar-img" alt="Admin">
+      <div>
+        <div class="admin-name" id="sidebarName">Admin User</div>
+        <div class="admin-role">Super Administrator</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="topbar-left">
+      <h1>Student Profile</h1>
+      <p>Detailed student information</p>
+    </div>
+    <div class="topbar-right">
+      <div class="search-bar">
+        <i class="fas fa-search"></i>
+        <input type="text" placeholder="Search...">
+      </div>
+      <div class="topbar-avatar-wrap">
+        <img src="https://i.pravatar.cc/150?img=68" id="topbarAvatar" class="topbar-avatar-img" alt="Admin">
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <a href="students.html" class="back-btn">
+      <i class="fas fa-arrow-left"></i> Back
+    </a>
+
+    <div class="profile-wrap">
+
+      <!-- LEFT: PROFILE CARD -->
+      <div class="profile-card">
+        <div class="profile-top">
+          <div class="avatar-ring">AS</div>
+          <div class="profile-name">Arjun Sharma</div>
+          <div class="profile-role">React &amp; Next.js Student</div>
+          <div class="status-badge">Active</div>
+        </div>
+        <div class="info-list">
+          <div class="info-item">
+            <div class="info-icon"><i class="fas fa-envelope"></i></div>
+            <div>
+              <div class="info-title">Email</div>
+              <div class="info-value">arjun@gmail.com</div>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon"><i class="fas fa-phone"></i></div>
+            <div>
+              <div class="info-title">Phone</div>
+              <div class="info-value">+91 9876543210</div>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon"><i class="fas fa-location-dot"></i></div>
+            <div>
+              <div class="info-title">Location</div>
+              <div class="info-value">Kochi, Kerala</div>
+            </div>
+          </div>
+          
+          
+        </div>
+      </div>
+
+      <!-- RIGHT: DETAIL CARD -->
+      <div class="detail-card">
+        <div class="detail-header">
+          <div class="detail-title">Student Details</div>
+          <button class="edit-btn" onclick="editStudent()">
+            <i class="fas fa-pen"></i> Edit Student
+          </button>
+        </div>
+
+        <div class="detail-grid">
+          <div class="detail-box">
+            <div class="detail-label">Course</div>
+            <div class="detail-value">React &amp; Next.js</div>
+          </div>
+          <div class="detail-box">
+            <div class="detail-label">Education</div>
+            <div class="detail-value">B.Tech Computer Science</div>
+          </div>
+          <div class="detail-box">
+            <div class="detail-label">Experience</div>
+            <div class="detail-value">Fresher</div>
+          </div>
+          <div class="detail-box">
+            <div class="detail-label">Joined Date</div>
+            <div class="detail-value">March 10, 2024</div>
+          </div>
+          <div class="detail-box">
+            <div class="detail-label">Status</div>
+            <div class="detail-value active">● Active</div>
+          </div>
+          <div class="detail-box">
+            <div class="detail-label">Certificates</div>
+            <div class="detail-value">Completed 2</div>
+          </div>
+          <!-- WEBINARS ATTENDED — right detail grid -->
+          <div class="detail-box webinar-box">
+            <div class="detail-label">Webinars Attended</div>
+            <div class="detail-value">7 of 24</div>
+          </div>
+          <div class="detail-box webinar-box">
+            <div class="detail-label">Last Webinar</div>
+            <div class="detail-value">UX Design Principles</div>
+          </div>
+        </div>
+
+        <div class="progress-area">
+          <div class="progress-head">
+            <span>Course Progress</span>
+            <strong>78%</strong>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- EDIT MODAL -->
+<div id="editModal" style="
+  display:none;position:fixed;inset:0;
+  background:rgba(0,0,0,0.4);z-index:500;
+  align-items:center;justify-content:center;
+">
+  <div style="
+    background:#fff;border-radius:28px;
+    padding:32px;width:90%;max-width:560px;
+    box-shadow:0 20px 60px rgba(0,0,0,0.15);
+  ">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;">
+      <div style="font-family:'Sora',sans-serif;font-size:17px;font-weight:700;color:#111827;">Edit Student</div>
+      <button onclick="closeModal()" style="border:none;background:#f3f4f6;width:36px;height:36px;border-radius:10px;cursor:pointer;font-size:16px;color:#6b7280;">✕</button>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <label style="font-size:12px;font-weight:600;color:#6b7280;text-transform:uppercase;">Full Name</label>
+        <input id="mName" value="Arjun Sharma" style="border:1px solid #d1d5db;border-radius:12px;padding:12px 14px;font-family:inherit;font-size:14px;outline:none;">
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <label style="font-size:12px;font-weight:600;color:#6b7280;text-transform:uppercase;">Email</label>
+        <input id="mEmail" value="arjun@gmail.com" style="border:1px solid #d1d5db;border-radius:12px;padding:12px 14px;font-family:inherit;font-size:14px;outline:none;">
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <label style="font-size:12px;font-weight:600;color:#6b7280;text-transform:uppercase;">Phone</label>
+        <input id="mPhone" value="+91 9876543210" style="border:1px solid #d1d5db;border-radius:12px;padding:12px 14px;font-family:inherit;font-size:14px;outline:none;">
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <label style="font-size:12px;font-weight:600;color:#6b7280;text-transform:uppercase;">Location</label>
+        <input id="mLocation" value="Kochi, Kerala" style="border:1px solid #d1d5db;border-radius:12px;padding:12px 14px;font-family:inherit;font-size:14px;outline:none;">
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <label style="font-size:12px;font-weight:600;color:#6b7280;text-transform:uppercase;">Course</label>
+        <input id="mCourse" value="React & Next.js" style="border:1px solid #d1d5db;border-radius:12px;padding:12px 14px;font-family:inherit;font-size:14px;outline:none;">
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <label style="font-size:12px;font-weight:600;color:#6b7280;text-transform:uppercase;">Status</label>
+        <select id="mStatus" style="border:1px solid #d1d5db;border-radius:12px;padding:12px 14px;font-family:inherit;font-size:14px;outline:none;background:#fff;">
+          <option>Active</option>
+          <option>Inactive</option>
+          <option>Completed</option>
+        </select>
+      </div>
+    </div>
+    <div style="display:flex;gap:12px;margin-top:24px;">
+      <button onclick="saveStudent()" style="
+        flex:1;border:none;background:#4f46e5;color:#fff;
+        padding:14px;border-radius:12px;font-weight:600;
+        font-family:inherit;cursor:pointer;font-size:14px;
+      "><i class="fas fa-check"></i> Save Changes</button>
+      <button onclick="closeModal()" style="
+        border:none;background:#e5e7eb;color:#374151;
+        padding:14px 20px;border-radius:12px;font-weight:600;
+        font-family:inherit;cursor:pointer;font-size:14px;
+      ">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ─── MOBILE SIDEBAR ─── */
+document.getElementById('mobileToggle').onclick = () => {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('mobileOverlay').classList.toggle('open');
+};
+document.getElementById('mobileOverlay').onclick = () => {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('mobileOverlay').classList.remove('open');
+};
+
+/* ─── LOAD ADMIN AVATAR FROM LOCALSTORAGE ─── */
+const savedImage = localStorage.getItem('adminImage');
+if (savedImage) {
+  document.getElementById('sidebarAvatar').src = savedImage;
+  document.getElementById('topbarAvatar').src  = savedImage;
+}
+const savedProfile = localStorage.getItem('adminProfile');
+if (savedProfile) {
+  try {
+    const d = JSON.parse(savedProfile);
+    if (d.name) document.getElementById('sidebarName').textContent = d.name;
+  } catch(e) {}
+}
+
+/* ─── EDIT MODAL ─── */
+function editStudent() {
+  document.getElementById('editModal').style.display = 'flex';
+}
+function closeModal() {
+  document.getElementById('editModal').style.display = 'none';
+}
+
+function saveStudent() {
+  const name     = document.getElementById('mName').value.trim();
+  const email    = document.getElementById('mEmail').value.trim();
+  const phone    = document.getElementById('mPhone').value.trim();
+  const location = document.getElementById('mLocation').value.trim();
+  const course   = document.getElementById('mCourse').value.trim();
+  const status   = document.getElementById('mStatus').value;
+
+  // Update profile card
+  document.querySelector('.profile-name').textContent = name;
+  document.querySelector('.profile-role').textContent = course + ' Student';
+  document.querySelector('.avatar-ring').textContent  = name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+
+  // Update info list
+  const vals = document.querySelectorAll('.info-value');
+  vals[0].textContent = email;
+  vals[1].textContent = phone;
+  vals[2].textContent = location;
+
+  // Update detail grid
+  const detailVals = document.querySelectorAll('.detail-value');
+  detailVals[0].textContent = course;
+  detailVals[4].textContent = '● ' + status;
+  detailVals[4].style.color = status === 'Active' ? '#16a34a' : status === 'Inactive' ? '#ef4444' : '#4f46e5';
+
+  // Update status badge
+  document.querySelector('.status-badge').textContent = status;
+
+  closeModal();
+  showToast('Student updated successfully!');
+}
+
+function showToast(msg) {
+  const t = document.createElement('div');
+  t.textContent = msg;
+  Object.assign(t.style, {
+    position:'fixed',bottom:'28px',right:'28px',
+    background:'#111827',color:'#fff',
+    padding:'14px 22px',borderRadius:'14px',
+    fontSize:'14px',fontWeight:'500',
+    boxShadow:'0 8px 30px rgba(0,0,0,0.2)',
+    zIndex:'9999',
+    transition:'opacity 0.4s',opacity:'1'
+  });
+  document.body.appendChild(t);
+  setTimeout(()=>{ t.style.opacity='0'; setTimeout(()=>t.remove(),400); }, 2800);
+}
+
+/* close modal on backdrop click */
+document.getElementById('editModal').onclick = function(e){
+  if(e.target === this) closeModal();
+};
+</script>
+</body>
+</html>

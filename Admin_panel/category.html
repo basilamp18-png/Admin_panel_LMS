@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Rebatur LMS – Categories</title>
+<link rel="stylesheet" href="assets/styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+
+
+
+</style>
+</head>
+
+<body>
+
+<button class="mobile-toggle" id="mobileToggle"><i class="fas fa-bars"></i></button>
+<div class="mobile-overlay" id="mobileOverlay"></div>
+
+<!-- SIDEBAR (same as before) -->
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-icon"><i class="fas fa-graduation-cap"></i></div>
+    <div>
+      <div class="brand-name">Rebatur</div>
+      <div class="brand-tag">LMS PLATFORM</div>
+    </div>
+  </div>
+  <div class="nav-section-label">Main</div>
+  <a href="dashboard.html" class="nav-link "><i class="fas fa-house"></i><span>Dashboard</span></a>
+  <a href="students.html" class="nav-link "><i class="fas fa-users"></i><span>Students</span></a>
+  <div class="reports-wrapper">
+    <input type="checkbox" id="categoryToggle">
+    <label for="categoryToggle" class="nav-parent-label"><i class="fas fa-layer-group nav-icon"></i><span>Manage Category</span><i class="fas fa-chevron-down nav-arrow"></i></label>
+    <div class="nav-submenu">
+      <a href="category.html" class="nav-link nav-sub active"><i class="fas fa-folder"></i><span>Category</span></a>
+      <a href="sub_category.html" class="nav-link nav-sub"><i class="fas fa-folder-open"></i><span>Sub Category</span></a></div>
+  </div>  
+  <a href="courses.html" class="nav-link"><i class="fas fa-book-open"></i><span>Courses</span></a>
+  <div class="nav-section-label">Management</div>
+  <a href="instructor.html" class="nav-link"><i class="fas fa-user-tie"></i><span>Instructors</span></a>
+  <a href="books.html" class="nav-link"><i class="fas fa-book"></i><span>Books</span></a>
+  <a href="orders.html" class="nav-link"><i class="fas fa-cart-shopping"></i><span>Orders</span></a>
+  <a href="certificates.html" class="nav-link"><i class="fas fa-certificate"></i><span>Certificates</span></a>
+  <a href="review.html" class="nav-link"><i class="fas fa-star"></i><span>Review</span></a>
+  <div class="nav-section-label">Event</div>
+  <a href="webinars.html" class="nav-link"><i class="fas fa-video"></i><span>Webinars</span></a>
+  <div class="nav-section-label">Analytics</div>
+  <div class="reports-wrapper"><input type="checkbox" id="reportsToggle">
+  <label for="reportsToggle" class="nav-parent-label"><i class="fas fa-chart-bar nav-icon"></i><span>Reports</span><i class="fas fa-chevron-down nav-arrow"></i></label>
+  <div class="nav-submenu">
+    <a href="reportstudent.html" class="nav-link nav-sub"><i class="fas fa-user-graduate"></i><span>Student Report</span></a>
+    <a href="reportrevenue.html" class="nav-link nav-sub"><i class="fas fa-dollar-sign"></i><span>Revenue Report</span></a>
+    <a href="reportcourse.html" class="nav-link nav-sub"><i class="fas fa-book-open"></i><span>Course Report</span></a>
+    <a href="reportprogress.html" class="nav-link nav-sub"><i class="fas fa-chart-line"></i><span>Progress Report</span></a>
+    <a href="reportwebinar.html" class="nav-link nav-sub"><i class="fas fa-video"></i><span>Webinar Report</span></a>
+  </div>
+  </div>
+  <div class="nav-section-label">Settings</div>
+<div class="reports-wrapper"><input type="checkbox" id="appSettingsToggle">
+  <label for="appSettingsToggle" class="nav-parent-label">
+    <i class="fas fa-sliders-h nav-icon"></i>
+    <span>Application Settings</span><i class="fas fa-chevron-down nav-arrow"></i></label>
+  <div class="nav-submenu">
+    <a href="sitesettings.html" class="nav-link nav-sub"><i class="fas fa-globe"></i><span>Site Settings</span></a>
+    <a href="sliders.html" class="nav-link nav-sub"><i class="fas fa-images"></i><span>Sliders</span></a>
+    <a href="partners.html" class="nav-link nav-sub"><i class="fas fa-user"></i><span>Partners</span></a>
+    <a href="blogs.html" class="nav-link nav-sub"><i class="fas fa-blog"></i><span>Blogs</span></a>
+    <a href="subscriber.html" class="nav-link nav-sub"><i class="fas fa-envelope-open-text"></i><span>Subscribers</span></a>
+  </div>
+</div>
+  <a href="settings.html" class="nav-link"><i class="fas fa-gear"></i><span>Settings</span></a>
+  <a href="login.html" class="nav-link" onclick="logout()"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a>
+  <div class="sidebar-footer">
+    <div class="admin-card">
+      <a href="profile.html" style="text-decoration: none;">
+      <div class="admin-avatar">AD</div></a>
+      <div>
+        <div class="admin-name">Admin User</div>
+        <div class="admin-role">Super Administrator</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="topbar-left">
+      <h1>Category Management</h1>
+      <p>View all category details</p>
+    </div>
+    <div class="topbar-right">
+      <div class="search-bar">
+        <i class="fas fa-search"></i>
+        <input type="text" id="searchInput" placeholder="Search categories…">
+      </div>
+      <button class="top-btn" title="Notifications">
+        <i class="fas fa-bell"></i><span class="notif-dot"></span>
+      </button>
+      <button class="top-btn" title="Messages"><i class="fas fa-envelope"></i></button>
+      <a href="profile.html" style="text-decoration: none;"><div class="user-avatar">AD</div></a>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+    <div class="page-header">
+      <div>
+        <h2>Category Listing</h2>
+        <p>Manage and view all LMS categories (IT, Medical, etc.)</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn-primary" id="addCategoryBtn">
+          <i class="fas fa-plus"></i> Add Category
+        </button>
+      </div>
+    </div>
+
+    <!-- CATEGORY TABLE -->
+    <div class="table-card">
+      <table class="book-table">
+        <thead>
+          <tr>
+            <th>Category Name</th>
+            <th>Slug</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="categoryTable">
+          <!-- CATEGORY 1 -->
+          <tr data-category='{
+            "name":"IT & Technology",
+            "slug":"it-technology",
+            "image":"https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=300",
+            "status":"Active",
+            "created":"2024-01-15"
+          }'>
+            <td>
+              <div class="category-info">
+                <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=300" class="table-thumb">
+                <div>
+                  <div class="book-title">IT & Technology</div>
+                  <div class="book-sub">Programming, Web Dev</div>
+                </div>
+              </div>
+            </td>
+            <td><span class="slug-text">it-technology</span></td>
+            <td><span class="status-badge status-active">Active</span></td>
+            <td>
+              <div class="action-btns">
+                <button class="act-btn act-edit" title="Edit">
+                  <i class="fas fa-pen"></i>
+                </button>
+                <button class="act-btn act-del" title="Delete">
+                  <i class="fas fa-trash"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+
+          <!-- CATEGORY 2 -->
+          <tr data-category='{
+            "name":"Medical",
+            "slug":"medical",
+            "image":"https://media.istockphoto.com/id/2154850841/photo/medical-industry-stock-market-graph-chart.jpg?s=612x612&w=0&k=20&c=cr-K0mY5NltPKeD442dg7lUHx8wykRHuigQYEcp7Q7E=",
+            "status":"Active",
+            "created":"2024-01-10"
+          }'>
+            <td>
+              <div class="category-info">
+                <img src="https://media.istockphoto.com/id/2154850841/photo/medical-industry-stock-market-graph-chart.jpg?s=612x612&w=0&k=20&c=cr-K0mY5NltPKeD442dg7lUHx8wykRHuigQYEcp7Q7E=" class="table-thumb">
+                <div>
+                  <div class="book-title">Medical</div>
+                  <div class="book-sub">Healthcare, Nursing</div>
+                </div>
+              </div>
+            </td>
+            <td><span class="slug-text">medical</span></td>
+            <td><span class="status-badge status-active">Active</span></td>
+            <td>
+              <div class="action-btns">
+                <button class="act-btn act-edit" title="Edit">
+                  <i class="fas fa-pen"></i>
+                </button>
+                <button class="act-btn act-del" title="Delete">
+                  <i class="fas fa-trash"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+
+          <!-- More categories... (same structure) -->
+          <tr data-category='{"name":"Business","slug":"business","image":"https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=300","status":"Inactive","created":"2024-01-05"}'>
+            <td>
+              <div class="category-info">
+                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=300" class="table-thumb">
+                <div>
+                  <div class="book-title">Business</div>
+                  <div class="book-sub">Management, Marketing</div>
+                </div>
+              </div>
+            </td>
+            <td><span class="slug-text">business</span></td>
+            <td><span class="status-badge status-inactive">Inactive</span></td>
+            <td>
+              <div class="action-btns">
+                <button class="act-btn act-edit" title="Edit"><i class="fas fa-pen"></i></button>
+                <button class="act-btn act-del" title="Delete"><i class="fas fa-trash"></i></button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <!-- PAGINATION -->
+      <div class="pagination">
+        <button class="page-btn active"></button>
+        <button class="page-btn"></button>
+        <button class="page-btn"></button>
+        <button class="page-btn"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD CATEGORY MODAL -->
+  <div class="modal-overlay" id="addCategoryModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3><i class="fas fa-plus"></i> Add New Category</h3>
+        <button class="modal-close" id="closeAddModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="addCategoryForm">
+          <div class="modal-form-group">
+            <label for="addCategoryName">Category Name</label>
+            <input type="text" id="addCategoryName" placeholder="e.g. IT, Medical, Business" required>
+          </div>
+          <div class="modal-form-group">
+            <label for="addCategorySlug">Slug</label>
+            <input type="text" id="addCategorySlug" placeholder="e.g. it-technology, medical" required>
+          </div>
+          <div class="modal-form-group">
+  <label for="addCategoryImage">Choose Category Image</label>
+  
+  <input type="file" 
+         id="addCategoryImage" 
+         accept="image/*" 
+         required>
+
+  <img id="addImagePreview" 
+       class="modal-image-preview" 
+       style="display:none; width:100px; height:100px; object-fit:cover; border-radius:10px; margin-top:10px;">
+</div>
+        </form>
+      </div>
+      <div class="modal-foot">
+        <button class="btn-ghost"id="cancelAddBtn">Cancel</button>
+        <button class="btn-primary" id="saveAddCategoryBtn">Save Category</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- EDIT CATEGORY MODAL -->
+  <div class="modal-overlay" id="editCategoryModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3><i class="fas fa-edit"></i> Edit Category</h3>
+        <button class="modal-close" id="closeEditModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="editCategoryForm">
+          <input type="hidden" id="editCategoryId">
+          <div class="modal-form-group">
+            <label for="editCategoryName">Category Name</label>
+            <input type="text" id="editCategoryName" required>
+          </div>
+          <div class="modal-form-group">
+            <label for="editCategorySlug">Slug</label>
+            <input type="text" id="editCategorySlug" required>
+          </div>
+          <div class="modal-form-group">
+  <label for="editCategoryImage">Choose Category Image</label>
+
+  <input type="file" 
+         id="editCategoryImage" 
+         accept="image/*">
+
+  <img id="editImagePreview" 
+       class="modal-image-preview" 
+       style="display:none; width:100px; height:100px; object-fit:cover; border-radius:10px; margin-top:10px;">
+</div>
+          <div class="modal-form-group">
+            <label>Status</label>
+            <div style="display:flex; gap:15px; margin-top:8px;">
+              <label><input type="radio" name="editStatus" value="Active"> Active</label>
+              <label><input type="radio" name="editStatus" value="Inactive"> Inactive</label>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-foot">
+        <button class="btn-ghost" id="cancelEditBtn">Cancel</button>
+        <button class="btn-primary" id="saveEditCategoryBtn">Update Category</button>
+      </div>
+    </div>
+  </div>
+</div><!-- /.main -->
+<script>
+let currentEditingRow = null;
+
+// DOM
+const addCategoryBtn = document.getElementById('addCategoryBtn');
+const addModal = document.getElementById('addCategoryModal');
+const editModal = document.getElementById('editCategoryModal');
+
+const addCategoryName = document.getElementById('addCategoryName');
+const addCategorySlug = document.getElementById('addCategorySlug');
+const addCategoryImage = document.getElementById('addCategoryImage');
+
+const editCategoryName = document.getElementById('editCategoryName');
+const editCategorySlug = document.getElementById('editCategorySlug');
+const editCategoryImage = document.getElementById('editCategoryImage');
+const editImagePreview = document.getElementById('editImagePreview');
+
+const categoryTable = document.getElementById('categoryTable');
+const searchInput = document.getElementById('searchInput');
+
+// MODAL
+function openModal(modal) {
+  if (!modal) return;
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(modal) {
+  if (!modal) return;
+  modal.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// OPEN ADD
+addCategoryBtn?.addEventListener('click', () => openModal(addModal));
+
+// CLOSE ADD
+document.getElementById('closeAddModal')?.addEventListener('click', () => closeModal(addModal));
+document.getElementById('cancelAddBtn')?.addEventListener('click', () => closeModal(addModal));
+
+document.getElementById('closeEditModal')?.addEventListener('click', () => closeModal(editModal));
+document.getElementById('cancelEditBtn')?.addEventListener('click', () => closeModal(editModal));
+
+addModal?.addEventListener('click', (e) => {
+  if (e.target === addModal) closeModal(addModal);
+});
+
+editModal?.addEventListener('click', (e) => {
+  if (e.target === editModal) closeModal(editModal);
+});
+
+// SLUG
+addCategoryName?.addEventListener('input', () => {
+  addCategorySlug.value = addCategoryName.value
+    .toLowerCase()
+    .trim()
+    .replace(/[^\w\s-]/g, '')
+    .replace(/[\s_-]+/g, '-');
+});
+
+// ADD CATEGORY
+document.getElementById('saveAddCategoryBtn')?.addEventListener('click', () => {
+  const file = addCategoryImage.files[0];
+
+  if (!addCategoryName.value || !addCategorySlug.value || !file) {
+    alert('Fill all fields');
+    return;
+  }
+
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    const data = {
+      name: addCategoryName.value,
+      slug: addCategorySlug.value,
+      image: e.target.result,
+      status: 'Active',
+      created: new Date().toISOString().split('T')[0]
+    };
+
+    const row = document.createElement('tr');
+    row.dataset.category = JSON.stringify(data);
+
+    row.innerHTML = `
+      <td>
+        <div class="category-info">
+          <img src="${data.image}" class="table-thumb">
+          <div>
+            <div class="book-title">${data.name}</div>
+            <div class="book-sub">${data.status}</div>
+          </div>
+        </div>
+      </td>
+      <td>${data.slug}</td>
+      <td><span class="status-badge status-active">Active</span></td>
+      <td>
+        <button type="button" class="act-edit">✏</button>
+        <button type="button" class="act-del">🗑</button>
+      </td>
+    `;
+
+    categoryTable.prepend(row);
+    closeModal(addModal);
+  };
+
+  reader.readAsDataURL(file);
+});
+
+// EDIT + DELETE
+document.addEventListener('click', (e) => {
+  const editBtn = e.target.closest('.act-edit');
+  const delBtn = e.target.closest('.act-del');
+
+  if (editBtn) {
+    currentEditingRow = editBtn.closest('tr');
+    const data = JSON.parse(currentEditingRow.dataset.category);
+
+    editCategoryName.value = data.name;
+    editCategorySlug.value = data.slug;
+    editImagePreview.src = data.image;
+    editImagePreview.style.display = 'block';
+
+    document.querySelector(
+      `input[name="editStatus"][value="${data.status}"]`
+    ).checked = true;
+
+    openModal(editModal);
+  }
+
+  if (delBtn) {
+    const row = delBtn.closest('tr');
+    if (confirm('Delete this category?')) row.remove();
+  }
+});
+
+// EDIT IMAGE
+editCategoryImage?.addEventListener('change', function () {
+  const file = this.files[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    editImagePreview.src = e.target.result;
+    editImagePreview.style.display = 'block';
+  };
+  reader.readAsDataURL(file);
+});
+
+// SAVE EDIT
+document.getElementById('saveEditCategoryBtn')?.addEventListener('click', () => {
+  if (!currentEditingRow) return;
+
+  const data = JSON.parse(currentEditingRow.dataset.category);
+
+  const updated = {
+    ...data,
+    name: editCategoryName.value,
+    slug: editCategorySlug.value,
+    image: editImagePreview.src,
+    status: document.querySelector('input[name="editStatus"]:checked')?.value || 'Active'
+  };
+
+  currentEditingRow.dataset.category = JSON.stringify(updated);
+
+  currentEditingRow.querySelector('.book-title').textContent = updated.name;
+  currentEditingRow.querySelector('.book-sub').textContent = updated.status;
+  currentEditingRow.querySelector('img').src = updated.image;
+  currentEditingRow.children[1].textContent = updated.slug;
+
+  closeModal(editModal);
+});
+
+// SEARCH
+searchInput?.addEventListener('input', () => {
+  const val = searchInput.value.toLowerCase();
+
+  document.querySelectorAll('#categoryTable tr').forEach(row => {
+    row.style.display = row.textContent.toLowerCase().includes(val)
+      ? ''
+      : 'none';
+  });
+});
+
+// CLOSE MODAL ON BACKDROP
+addModal?.addEventListener('click', e => {
+  if (e.target === addModal) closeModal(addModal);
+});
+editModal?.addEventListener('click', e => {
+  if (e.target === editModal) closeModal(editModal);
+});
+
+// LOGOUT
+function logout() {
+  if (confirm('Logout?')) location.href = 'login.html';
+}
+</script>
+
+</body>
+</html>

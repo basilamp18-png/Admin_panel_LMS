@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Rebatur LMS – Dashboard</title>
+<link rel="stylesheet" href="assets/styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+/* SIDEBAR SCROLL FIX */
+
+
+
+
+</style>
+</head>
+<body>
+<button class="mobile-toggle" id="mobileToggle"><i class="fas fa-bars"></i></button>
+<div class="mobile-overlay" id="mobileOverlay"></div>
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-icon"><i class="fas fa-graduation-cap"></i></div>
+    <div>
+      <div class="brand-name">Rebatur</div>
+      <div class="brand-tag">LMS PLATFORM</div>
+    </div>
+  </div>
+  <div class="nav-section-label">Main</div>
+  <a href="dashboard.html" class="nav-link active"><i class="fas fa-house"></i><span>Dashboard</span></a>
+  <a href="students.html" class="nav-link "><i class="fas fa-users"></i><span>Students</span></a>
+  <div class="reports-wrapper">
+    <input type="checkbox" id="categoryToggle">
+    <label for="categoryToggle" class="nav-parent-label"><i class="fas fa-layer-group nav-icon"></i><span>Manage Category</span><i class="fas fa-chevron-down nav-arrow"></i></label>
+    <div class="nav-submenu">
+      <a href="category.html" class="nav-link nav-sub"><i class="fas fa-folder"></i><span>Category</span></a>
+      <a href="sub_category.html" class="nav-link nav-sub"><i class="fas fa-folder-open"></i><span>Sub Category</span></a></div>
+  </div>  
+  <a href="courses.html" class="nav-link"><i class="fas fa-book-open"></i><span>Courses</span></a>
+  <div class="nav-section-label">Management</div>
+  <a href="instructor.html" class="nav-link"><i class="fas fa-user-tie"></i><span>Instructors</span></a>
+  <a href="books.html" class="nav-link"><i class="fas fa-book"></i><span>Books</span></a>
+  <a href="orders.html" class="nav-link"><i class="fas fa-cart-shopping"></i><span>Orders</span></a>
+  <a href="certificates.html" class="nav-link"><i class="fas fa-certificate"></i><span>Certificates</span></a>
+  <a href="review.html" class="nav-link"><i class="fas fa-star"></i><span>Review</span></a>
+  <div class="nav-section-label">Event</div>
+  <a href="webinars.html" class="nav-link"><i class="fas fa-cart-shopping"></i><span>Webinars</span></a>
+  <div class="nav-section-label">Analytics</div>
+  <div class="reports-wrapper"><input type="checkbox" id="reportsToggle">
+  <label for="reportsToggle" class="nav-parent-label"><i class="fas fa-chart-bar nav-icon"></i><span>Reports</span><i class="fas fa-chevron-down nav-arrow"></i></label>
+  <div class="nav-submenu">
+    <a href="reportstudent.html" class="nav-link nav-sub"><i class="fas fa-user-graduate"></i><span>Student Report</span></a>
+    <a href="reportrevenue.html" class="nav-link nav-sub"><i class="fas fa-dollar-sign"></i><span>Revenue Report</span></a>
+    <a href="reportcourse.html" class="nav-link nav-sub"><i class="fas fa-book-open"></i><span>Course Report</span></a>
+    <a href="reportprogress.html" class="nav-link nav-sub"><i class="fas fa-chart-line"></i><span>Progress Report</span></a>
+    <a href="reportwebinar.html" class="nav-link nav-sub"><i class="fas fa-video"></i><span>Webinar Report</span></a>
+  </div>
+  </div>
+  <div class="nav-section-label">Settings</div>
+<div class="reports-wrapper"><input type="checkbox" id="appSettingsToggle">
+  <label for="appSettingsToggle" class="nav-parent-label">
+    <i class="fas fa-sliders-h nav-icon"></i>
+    <span>Application Settings</span><i class="fas fa-chevron-down nav-arrow"></i></label>
+  <div class="nav-submenu">
+    <a href="sitesettings.html" class="nav-link nav-sub"><i class="fas fa-globe"></i><span>Site Settings</span></a>
+    <a href="sliders.html" class="nav-link nav-sub"><i class="fas fa-images"></i><span>Sliders</span></a>
+    <a href="partners.html" class="nav-link nav-sub"><i class="fas fa-user"></i><span>Partners</span></a>
+    <a href="blogs.html" class="nav-link nav-sub"><i class="fas fa-blog"></i><span>Blogs</span></a>
+    <a href="subscriber.html" class="nav-link nav-sub"><i class="fas fa-envelope-open-text"></i><span>Subscribers</span></a>
+  </div>
+</div>
+  <a href="settings.html" class="nav-link"><i class="fas fa-gear"></i><span>Settings</span></a>
+  <a href="login.html" class="nav-link" onclick="logout()"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a>
+  <div class="sidebar-footer">
+    <div class="admin-card">
+      <a href="profile.html" style="text-decoration: none;">
+      <div class="admin-avatar">AD</div></a>
+      <div>
+        <div class="admin-name">Admin User</div>
+        <div class="admin-role">Super Administrator</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="main">
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <!-- WELCOME BANNER -->
+    <div class="welcome-banner">
+      <div>
+        <div class="wb-title">Good Morning, Admin 👋</div>
+        <div class="wb-sub">You have 12 new student enrollments and 3 pending approvals today.</div>
+        <div class="wb-actions">
+          <a href="reports.html" class="wb-btn wb-btn-primary" style="text-decoration: none;"><i class="fas fa-eye" style="margin-right:6px"></i>View Reports</a>
+          <a href="studentsadd.html" class="wb-btn wb-btn-ghost" style="text-decoration: none;"><i class="fas fa-user-plus" style="margin-right:6px"></i>Add Student</a>
+        </div>
+      </div>
+      <div class="wb-illustration">
+        <div class="wb-icon-ring"><i class="fas fa-graduation-cap"></i></div>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-row">
+      <div class="stat-card blue">
+        <div class="stat-top">
+          <div class="stat-icon" style="background:#eff6ff;color:#3b82f6"><i class="fas fa-users"></i></div>
+          <div class="stat-change up"><i class="fas fa-arrow-up"></i> +12%</div>
+        </div>
+        <div class="stat-val">2,417</div>
+        <div class="stat-label">Total Students</div>
+        <div class="stat-bar"><div class="stat-bar-fill" style="width:72%;background:linear-gradient(90deg,#4f8ef7,#60a5fa)"></div></div>
+      </div>
+      <div class="stat-card purple">
+        <div class="stat-top">
+          <div class="stat-icon" style="background:#fdf4ff;color:#9333ea"><i class="fas fa-book-open"></i></div>
+          <div class="stat-change up"><i class="fas fa-arrow-up"></i> +8</div>
+        </div>
+        <div class="stat-val">128</div>
+        <div class="stat-label">Active Courses</div>
+        <div class="stat-bar"><div class="stat-bar-fill" style="width:58%;background:linear-gradient(90deg,#7c3aed,#a78bfa)"></div></div>
+      </div>
+      <div class="stat-card green">
+        <div class="stat-top">
+          <div class="stat-icon" style="background:#f0fdf4;color:#16a34a"><i class="fas fa-dollar-sign"></i></div>
+          <div class="stat-change up"><i class="fas fa-arrow-up"></i> +24%</div>
+        </div>
+        <div class="stat-val">$54,200</div>
+        <div class="stat-label">Total Revenue</div>
+        <div class="stat-bar"><div class="stat-bar-fill" style="width:85%;background:linear-gradient(90deg,#16a34a,#4ade80)"></div></div>
+      </div>
+      <div class="stat-card orange">
+        <div class="stat-top">
+          <div class="stat-icon" style="background:#fff7ed;color:#ea580c"><i class="fas fa-chart-line"></i></div>
+          <div class="stat-change up"><i class="fas fa-arrow-up"></i> +2.3%</div>
+        </div>
+        <div class="stat-val">97.8%</div>
+        <div class="stat-label">Completion Rate</div>
+        <div class="stat-bar"><div class="stat-bar-fill" style="width:97%;background:linear-gradient(90deg,#ea580c,#fb923c)"></div></div>
+      </div>
+    </div>
+
+    <!-- QUICK STATS -->
+    <div class="quick-row">
+      <div class="quick-card">
+        <div class="quick-icon" style="background:#eff6ff;color:#3b82f6"><i class="fas fa-user-plus"></i></div>
+        <div><div class="quick-val">+12</div><div class="quick-label">New enrollments today</div></div>
+      </div>
+      <div class="quick-card">
+        <div class="quick-icon" style="background:#fefce8;color:#ca8a04"><i class="fas fa-clock"></i></div>
+        <div><div class="quick-val">3</div><div class="quick-label">Pending approvals</div></div>
+      </div>
+      <div class="quick-card">
+        <div class="quick-icon" style="background:#f0fdf4;color:#16a34a"><i class="fas fa-trophy"></i></div>
+        <div><div class="quick-val">47</div><div class="quick-label">Certificates issued</div></div>
+      </div>
+      <div class="quick-card">
+        <div class="quick-icon" style="background:#f0fdf4;color:#8216a3"><i class="fas fa-chalkboard-user"></i></div>
+        <div><div class="quick-val">67</div><div class="quick-label">Total Instructors</div></div>
+      </div>
+    </div>
+
+    <!-- CHARTS ROW -->
+    <div class="charts-row">
+      <div class="chart-card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Enrollment Trends</div>
+            <div class="card-sub">Student enrollments over time</div>
+          </div>
+          <div class="chart-tabs">
+            <button class="chart-tab active" onclick="switchChart('monthly',this)">Monthly</button>
+            <button class="chart-tab" onclick="switchChart('weekly',this)">Weekly</button>
+          </div>
+        </div>
+        <div class="chart-wrap"><canvas id="enrollChart"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Course Categories</div>
+            <div class="card-sub">Distribution by type</div>
+          </div>
+        </div>
+        <div class="donut-wrap">
+          <canvas id="donutChart"></canvas>
+          <div class="donut-center">
+            <div class="donut-val">128</div>
+            <div class="donut-lbl">Courses</div>
+          </div>
+        </div>
+        <div class="legend-list">
+          <div class="legend-item"><div class="legend-dot" style="background:#4f8ef7"></div><span class="legend-name">Web Dev</span><span class="legend-val">42</span></div>
+          <div class="legend-item"><div class="legend-dot" style="background:#7c3aed"></div><span class="legend-name">Design</span><span class="legend-val">31</span></div>
+          <div class="legend-item"><div class="legend-dot" style="background:#16a34a"></div><span class="legend-name">Data Science</span><span class="legend-val">28</span></div>
+          <div class="legend-item"><div class="legend-dot" style="background:#ea580c"></div><span class="legend-name">Mobile</span><span class="legend-val">27</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOTTOM ROW -->
+    <div class="bottom-row">
+      <!-- RECENT STUDENTS TABLE -->
+      <div class="table-card">
+        <div class="card-header" style="padding:18px 20px 14px">
+          <div>
+            <div class="card-title">Recent Students</div>
+            <div class="card-sub">Latest enrollments</div>
+          </div>
+          <button style="font-size:.78rem;color:var(--accent);background:none;border:none;cursor:pointer;font-weight:600;font-family:'DM Sans',sans-serif"><a href="students.html"> View All →</a></button>
+        </div>
+        <table class="std-table">
+          <thead>
+            <tr>
+              <th>Student</th>
+              <th>Course</th>
+              <th>Progress</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><div class="stu-cell"><div class="stu-av" style="background:#3b82f6">AR</div><div><div class="stu-nm">Arjun Sharma</div><div class="stu-em">arjun@gmail.com</div></div></div></td>
+              <td style="color:var(--muted);font-size:.82rem">React & Next.js</td>
+              <td>
+                <div style="display:flex;align-items:center;gap:7px">
+                  <div style="width:60px;height:5px;background:var(--bg);border-radius:20px;overflow:hidden"><div style="width:78%;height:100%;background:linear-gradient(90deg,#4f8ef7,#7c3aed);border-radius:20px"></div></div>
+                  <span style="font-size:.75rem;color:var(--muted);font-weight:600">78%</span>
+                </div>
+              </td>
+              <td><span class="status-pill sp-active">Active</span></td>
+            </tr>
+            <tr>
+              <td><div class="stu-cell"><div class="stu-av" style="background:#7c3aed">PN</div><div><div class="stu-nm">Priya Nair</div><div class="stu-em">priya@gmail.com</div></div></div></td>
+              <td style="color:var(--muted);font-size:.82rem">Data Science</td>
+              <td>
+                <div style="display:flex;align-items:center;gap:7px">
+                  <div style="width:60px;height:5px;background:var(--bg);border-radius:20px;overflow:hidden"><div style="width:92%;height:100%;background:linear-gradient(90deg,#4f8ef7,#7c3aed);border-radius:20px"></div></div>
+                  <span style="font-size:.75rem;color:var(--muted);font-weight:600">92%</span>
+                </div>
+              </td>
+              <td><span class="status-pill sp-active">Active</span></td>
+            </tr>
+            <tr>
+              <td><div class="stu-cell"><div class="stu-av" style="background:#ea580c">RV</div><div><div class="stu-nm">Rohan Verma</div><div class="stu-em">rohan@gmail.com</div></div></div></td>
+              <td style="color:var(--muted);font-size:.82rem">Laravel</td>
+              <td>
+                <div style="display:flex;align-items:center;gap:7px">
+                  <div style="width:60px;height:5px;background:var(--bg);border-radius:20px;overflow:hidden"><div style="width:15%;height:100%;background:linear-gradient(90deg,#4f8ef7,#7c3aed);border-radius:20px"></div></div>
+                  <span style="font-size:.75rem;color:var(--muted);font-weight:600">15%</span>
+                </div>
+              </td>
+              <td><span class="status-pill sp-pending">Pending</span></td>
+            </tr>
+            <tr>
+              <td><div class="stu-cell"><div class="stu-av" style="background:#16a34a">SP</div><div><div class="stu-nm">Sneha Pillai</div><div class="stu-em">sneha@gmail.com</div></div></div></td>
+              <td style="color:var(--muted);font-size:.82rem">UI/UX Design</td>
+              <td>
+                <div style="display:flex;align-items:center;gap:7px">
+                  <div style="width:60px;height:5px;background:var(--bg);border-radius:20px;overflow:hidden"><div style="width:55%;height:100%;background:linear-gradient(90deg,#4f8ef7,#7c3aed);border-radius:20px"></div></div>
+                  <span style="font-size:.75rem;color:var(--muted);font-weight:600">55%</span>
+                </div>
+              </td>
+              <td><span class="status-pill sp-active">Active</span></td>
+            </tr>
+            <tr>
+              <td><div class="stu-cell"><div class="stu-av" style="background:#06b6d4">KM</div><div><div class="stu-nm">Karthik Menon</div><div class="stu-em">karthik@gmail.com</div></div></div></td>
+              <td style="color:var(--muted);font-size:.82rem">Flutter Dev</td>
+              <td>
+                <div style="display:flex;align-items:center;gap:7px">
+                  <div style="width:60px;height:5px;background:var(--bg);border-radius:20px;overflow:hidden"><div style="width:30%;height:100%;background:linear-gradient(90deg,#4f8ef7,#7c3aed);border-radius:20px"></div></div>
+                  <span style="font-size:.75rem;color:var(--muted);font-weight:600">30%</span>
+                </div>
+              </td>
+              <td><span class="status-pill sp-done">Completed</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- ACTIVITY FEED -->
+      <div class="activity-card">
+        <div class="card-header" style="margin-bottom:16px">
+          <div>
+            <div class="card-title">Recent Activity</div>
+            <div class="card-sub">Live platform updates</div>
+          </div>
+          <button style="font-size:.78rem;color:var(--accent);background:none;border:none;cursor:pointer;font-weight:600;font-family:'DM Sans',sans-serif">Clear</button>
+        </div>
+        <div class="activity-list">
+          <div class="activity-item">
+            <div class="act-icon-wrap" style="background:#eff6ff;color:#3b82f6"><i class="fas fa-user-plus"></i></div>
+            <div style="flex:1">
+              <div class="act-title">New student enrolled</div>
+              <div style="font-size:.78rem;color:var(--muted)">Divya Krishnan joined AWS Cloud</div>
+              <div class="act-time">2 min ago</div>
+            </div>
+          </div>
+          <div class="activity-item">
+            <div class="act-icon-wrap" style="background:#f0fdf4;color:#16a34a"><i class="fas fa-trophy"></i></div>
+            <div style="flex:1">
+              <div class="act-title">Certificate issued</div>
+              <div style="font-size:.78rem;color:var(--muted)">Aditya Reddy completed React</div>
+              <div class="act-time">18 min ago</div>
+            </div>
+          </div>
+          <div class="activity-item">
+            <div class="act-icon-wrap" style="background:#fefce8;color:#ca8a04"><i class="fas fa-book-open"></i></div>
+            <div style="flex:1">
+              <div class="act-title">New course published</div>
+              <div style="font-size:.78rem;color:var(--muted)">Machine Learning Bootcamp went live</div>
+              <div class="act-time">1 hr ago</div>
+            </div>
+          </div>
+          <div class="activity-item">
+            <div class="act-icon-wrap" style="background:#fdf4ff;color:#9333ea"><i class="fas fa-dollar-sign"></i></div>
+            <div style="flex:1">
+              <div class="act-title">Payment received</div>
+              <div style="font-size:.78rem;color:var(--muted)">₹4,999 from Lakshmi Iyer</div>
+              <div class="act-time">2 hr ago</div>
+            </div>
+          </div>
+          <div class="activity-item">
+            <div class="act-icon-wrap" style="background:#fef2f2;color:#ef4444"><i class="fas fa-circle-exclamation"></i></div>
+            <div style="flex:1">
+              <div class="act-title">Enrollment pending</div>
+              <div style="font-size:.78rem;color:var(--muted)">3 students awaiting approval</div>
+              <div class="act-time">3 hr ago</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+</div><!-- /main -->
+
+<script>
+  /* logout*/
+
+function logout() {
+  localStorage.removeItem("user"); // clear login data (if any)
+  sessionStorage.clear();
+  alert("'Are you sure you want to logout?'");
+}
+
+/* MOBILE */
+document.getElementById('mobileToggle').onclick=()=>{
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('mobileOverlay').classList.toggle('open');
+};
+document.getElementById('mobileOverlay').onclick=()=>{
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('mobileOverlay').classList.remove('open');
+};
+
+/* NAV LINKS */
+document.querySelectorAll('.nav-link').forEach(l=>{
+  l.addEventListener('click',function(e){
+    document.querySelectorAll('.nav-link').forEach(x=>x.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+
+/* ENROLLMENT CHART */
+const MONTHLY = {
+  labels:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug'],
+  data:[120,190,280,500,310,420,380,510]
+};
+const WEEKLY = {
+  labels:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+  data:[45,72,38,91,55,30,18]
+};
+
+const enrollCtx = document.getElementById('enrollChart').getContext('2d');
+const enrollChart = new Chart(enrollCtx,{
+  type:'line',
+  data:{
+    labels:MONTHLY.labels,
+    datasets:[{
+      label:'Enrollments',
+      data:MONTHLY.data,
+      borderColor:'#4f8ef7',
+      backgroundColor:'rgba(79,142,247,0.08)',
+      borderWidth:2.5,
+      fill:true,
+      tension:.4,
+      pointBackgroundColor:'#fff',
+      pointBorderColor:'#4f8ef7',
+      pointBorderWidth:2,
+      pointRadius:4,
+      pointHoverRadius:6,
+    },{
+      label:'Revenue',
+      data:MONTHLY.data.map(v=>Math.round(v*0.7)),
+      borderColor:'#7c3aed',
+      backgroundColor:'rgba(124,58,237,0.06)',
+      borderWidth:2,
+      fill:true,
+      tension:.4,
+      pointBackgroundColor:'#fff',
+      pointBorderColor:'#7c3aed',
+      pointBorderWidth:2,
+      pointRadius:3,
+      pointHoverRadius:5,
+    }]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{mode:'index',intersect:false,backgroundColor:'#1e293b',titleFont:{family:'Sora',size:12},bodyFont:{family:'DM Sans',size:12},padding:10,cornerRadius:8}},
+    scales:{
+      y:{beginAtZero:true,grid:{color:'rgba(0,0,0,0.04)'},ticks:{font:{size:11,family:'DM Sans'},color:'#94a3b8',callback:v=>v>999?(v/1000).toFixed(1)+'k':v}},
+      x:{grid:{display:false},ticks:{font:{size:11,family:'DM Sans'},color:'#94a3b8'}}
+    }
+  }
+});
+
+function switchChart(type,el){
+  document.querySelectorAll('.chart-tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  const d = type==='monthly'?MONTHLY:WEEKLY;
+  enrollChart.data.labels=d.labels;
+  enrollChart.data.datasets[0].data=d.data;
+  enrollChart.data.datasets[1].data=d.data.map(v=>Math.round(v*0.7));
+  enrollChart.update();
+}
+
+/* DONUT CHART */
+const donutCtx = document.getElementById('donutChart').getContext('2d');
+new Chart(donutCtx,{
+  type:'doughnut',
+  data:{
+    labels:['Web Dev','Design','Data Science','Mobile'],
+    datasets:[{
+      data:[42,31,28,27],
+      backgroundColor:['#4f8ef7','#7c3aed','#16a34a','#ea580c'],
+      borderWidth:0,
+      hoverOffset:6,
+    }]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    cutout:'72%',
+    plugins:{
+      legend:{display:false},
+      tooltip:{backgroundColor:'#1e293b',titleFont:{family:'Sora',size:12},bodyFont:{family:'DM Sans',size:12},padding:10,cornerRadius:8}
+    }
+  }
+});
+</script>
+<script src="script.js"></script>
+
+</body>
+</html>

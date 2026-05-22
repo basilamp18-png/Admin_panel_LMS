@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Rebatur LMS – Orders</title>
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/orders.css">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <i id="toastIcon" class="fas fa-check-circle"></i>
+  <span id="toastMsg"></span>
+</div>
+
+<button class="mobile-toggle" id="mobileToggle"><i class="fas fa-bars"></i></button>
+<div class="mobile-overlay" id="mobileOverlay"></div>
+
+<!-- ══════════════ SIDEBAR ══════════════ -->
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-icon"><i class="fas fa-graduation-cap"></i></div>
+    <div><div class="brand-name">Rebatur</div><div class="brand-tag">LMS PLATFORM</div></div>
+  </div>
+
+  <div class="nav-section-label">Main</div>
+  <a href="dashboard.html" class="nav-link"><i class="fas fa-house"></i><span>Dashboard</span></a>
+  <a href="students.html"  class="nav-link"><i class="fas fa-users"></i><span>Students</span></a>
+
+  <div class="reports-wrapper">
+    <input type="checkbox" id="categoryToggle">
+    <label for="categoryToggle" class="nav-parent-label">
+      <i class="fas fa-layer-group nav-icon"></i><span>Manage Category</span><i class="fas fa-chevron-down nav-arrow"></i>
+    </label>
+    <div class="nav-submenu">
+      <a href="category.html"     class="nav-link nav-sub"><i class="fas fa-folder"></i><span>Category</span></a>
+      <a href="sub_category.html" class="nav-link nav-sub"><i class="fas fa-folder-open"></i><span>Sub Category</span></a>
+    </div>
+  </div>
+
+  <a href="courses.html" class="nav-link"><i class="fas fa-book-open"></i><span>Courses</span></a>
+
+  <div class="nav-section-label">Management</div>
+  <a href="instructor.html"   class="nav-link"><i class="fas fa-user-tie"></i><span>Instructors</span></a>
+  <a href="books.html"        class="nav-link"><i class="fas fa-book"></i><span>Books</span></a>
+  <a href="orders.html"       class="nav-link active"><i class="fas fa-receipt"></i><span>Orders</span></a>
+  <a href="certificates.html" class="nav-link"><i class="fas fa-certificate"></i><span>Certificates</span></a>
+  <a href="review.html"       class="nav-link"><i class="fas fa-star"></i><span>Review</span></a>
+
+  <div class="nav-section-label">Event</div>
+  <a href="webinars.html" class="nav-link"><i class="fas fa-video"></i><span>Webinars</span></a>
+
+  <div class="nav-section-label">Analytics</div>
+  <div class="reports-wrapper">
+    <input type="checkbox" id="reportsToggle">
+    <label for="reportsToggle" class="nav-parent-label">
+      <i class="fas fa-chart-bar nav-icon"></i><span>Reports</span><i class="fas fa-chevron-down nav-arrow"></i>
+    </label>
+    <div class="nav-submenu">
+      <a href="reportstudent.html"  class="nav-link nav-sub"><i class="fas fa-user-graduate"></i><span>Student Report</span></a>
+      <a href="reportrevenue.html"  class="nav-link nav-sub"><i class="fas fa-dollar-sign"></i><span>Revenue Report</span></a>
+      <a href="reportcourse.html"   class="nav-link nav-sub"><i class="fas fa-book-open"></i><span>Course Report</span></a>
+      <a href="reportprogress.html" class="nav-link nav-sub"><i class="fas fa-chart-line"></i><span>Progress Report</span></a>
+      <a href="reportwebinar.html"  class="nav-link nav-sub"><i class="fas fa-video"></i><span>Webinar Report</span></a>
+    </div>
+  </div>
+
+  <div class="nav-section-label">Settings</div>
+  <div class="reports-wrapper">
+    <input type="checkbox" id="appSettingsToggle">
+    <label for="appSettingsToggle" class="nav-parent-label">
+      <i class="fas fa-sliders-h nav-icon"></i><span>Application Settings</span><i class="fas fa-chevron-down nav-arrow"></i>
+    </label>
+    <div class="nav-submenu">
+      <a href="sitesettings.html" class="nav-link nav-sub"><i class="fas fa-globe"></i><span>Site Settings</span></a>
+      <a href="sliders.html"      class="nav-link nav-sub"><i class="fas fa-images"></i><span>Sliders</span></a>
+      <a href="blogs.html"        class="nav-link nav-sub"><i class="fas fa-blog"></i><span>Blogs</span></a>
+      <a href="subscriber.html"   class="nav-link nav-sub"><i class="fas fa-envelope-open-text"></i><span>Subscribers</span></a>
+    </div>
+  </div>
+
+  <a href="settings.html" class="nav-link"><i class="fas fa-gear"></i><span>Settings</span></a>
+  <a href="login.html"    class="nav-link"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a>
+
+  <div class="sidebar-footer">
+    <div class="admin-card">
+      <img src="https://i.pravatar.cc/150?img=68" id="sidebarAvatar" class="admin-avatar-img" alt="Admin">
+      <div>
+        <div class="admin-name" id="sidebarName">Admin User</div>
+        <div class="admin-role">Super Administrator</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ MAIN ══════════════ -->
+<div class="main">
+
+  <!-- Topbar -->
+  <div class="topbar">
+    <div class="topbar-left">
+      <h1>Orders Management</h1>
+      <p>Track course purchases and payment status</p>
+    </div>
+    <div class="topbar-right">
+      <div class="search-bar">
+        <i class="fas fa-search"></i>
+        <input type="text" id="searchInput" placeholder="Search orders…" oninput="applySearch()">
+      </div>
+      <button class="top-btn"><i class="fas fa-bell"></i><span class="notif-dot"></span></button>
+      <button class="top-btn"><i class="fas fa-envelope"></i></button>
+      <div class="topbar-avatar-wrap">
+        <img src="https://i.pravatar.cc/150?img=68" id="topbarAvatar" class="topbar-avatar-img" alt="Admin">
+      </div>
+    </div>
+  </div>
+
+  <!-- Scrollable page content -->
+  <div class="content">
+
+    <!-- Page header -->
+    <div class="page-header">
+      <div>
+        <h2>All Orders</h2>
+        <p>Purchases, invoices and payment tracking</p>
+      </div>
+      <button class="btn-primary"><i class="fas fa-file-export"></i> Export CSV</button>
+    </div>
+
+    <!-- Summary cards -->
+    <div class="summary-row">
+      <div class="sum-card blue">
+        <div class="sum-icon blue"><i class="fas fa-receipt"></i></div>
+        <div>
+          <div class="sum-label">Total Orders</div>
+          <div class="sum-value" id="sumTotal">0</div>
+        </div>
+      </div>
+      <div class="sum-card green">
+        <div class="sum-icon green"><i class="fas fa-indian-rupee-sign"></i></div>
+        <div>
+          <div class="sum-label">Revenue</div>
+          <div class="sum-value" id="sumRevenue">₹0</div>
+        </div>
+      </div>
+      <div class="sum-card yellow">
+        <div class="sum-icon yellow"><i class="fas fa-clock"></i></div>
+        <div>
+          <div class="sum-label">Pending</div>
+          <div class="sum-value" id="sumPending">0</div>
+        </div>
+      </div>
+      <div class="sum-card purple">
+        <div class="sum-icon purple"><i class="fas fa-ban"></i></div>
+        <div>
+          <div class="sum-label">Cancelled</div>
+          <div class="sum-value" id="sumCancelled">0</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Orders table card -->
+    <div class="orders-card">
+
+      <!-- Toolbar / filter tabs -->
+      <div class="table-toolbar">
+        <div class="table-toolbar-left">
+          <button class="tab-btn active" onclick="filterStatus(this,'all')">All</button>
+          <button class="tab-btn" onclick="filterStatus(this,'Completed')">Completed</button>
+          <button class="tab-btn" onclick="filterStatus(this,'Pending')">Pending</button>
+          <button class="tab-btn" onclick="filterStatus(this,'Cancelled')">Cancelled</button>
+          <span class="table-count" id="tableCount"></span>
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="orders-table-wrap">
+        <table class="orders-table">
+          <colgroup><col><col><col><col><col><col><col><col><col></colgroup>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Course</th>
+              <th>User</th>
+              <th>Duration</th>
+              <th>Date</th>
+              <th>Amount</th>
+              <th>Invoice</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="orderTableBody"></tbody>
+        </table>
+      </div>
+
+      <!-- Pagination -->
+      <div class="tbl-pagination">
+        <div class="page-info-txt" id="pageInfo"></div>
+        <div class="page-btns-row" id="pageBtns"></div>
+      </div>
+
+    </div><!-- /.orders-card -->
+
+  </div><!-- /.content -->
+</div><!-- /.main -->
+
+
+<!-- ══════════════ EDIT MODAL ══════════════ -->
+<div class="modal-overlay" id="editModal" onclick="closeOnBackdrop(event,'editModal')">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3><i class="fas fa-pen" style="color:var(--accent);margin-right:6px;"></i> Edit Order</h3>
+      <button class="modal-close" onclick="closeModal('editModal')"><i class="fas fa-xmark"></i></button>
+    </div>
+
+    <div class="modal-body">
+      <div class="edit-form-grid">
+        <div class="form-group full-width">
+          <label>Order ID</label>
+          <input type="text" id="eOrderId" readonly style="opacity:.6;cursor:not-allowed;">
+        </div>
+        <div class="form-group full-width">
+          <label>Course Name</label>
+          <input type="text" id="eCourse">
+        </div>
+        <div class="form-group"><label>User Name</label><input type="text"   id="eUser"></div>
+        <div class="form-group"><label>Email</label>     <input type="email" id="eEmail"></div>
+        <div class="form-group"><label>Duration</label>  <input type="text"  id="eDuration"></div>
+        <div class="form-group"><label>Amount</label>    <input type="text"  id="eAmount"></div>
+        <div class="form-group full-width">
+          <label>Status</label>
+          <select id="eStatus">
+            <option value="Completed">Completed</option>
+            <option value="Pending">Pending</option>
+            <option value="Cancelled">Cancelled</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-foot">
+      <button class="btn-primary" onclick="saveEdit()"><i class="fas fa-save"></i> Save Changes</button>
+      <button class="btn-ghost"   onclick="closeModal('editModal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════ JAVASCRIPT ══════════════ -->
+<script>
+/* ─────────────────────────────────────
+   DATA
+───────────────────────────────────── */
+const COURSES = [
+  { name:'React Mastery',      cat:'Web Dev',     img:'https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=400&q=80' },
+  { name:'Python Data Science',cat:'Data Science', img:'https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=400&q=80' },
+  { name:'UI/UX Design',       cat:'Design',       img:'https://images.unsplash.com/photo-1561070791-2526d30994b5?w=400&q=80' },
+  { name:'Digital Marketing',  cat:'Business',     img:'https://images.unsplash.com/photo-1557804506-669a67965ba0?w=400&q=80' },
+  { name:'Node.js Backend',    cat:'Web Dev',      img:'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=400&q=80' },
+  { name:'Machine Learning',   cat:'Data Science', img:'https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=400&q=80' },
+  { name:'AWS Cloud',          cat:'DevOps',       img:'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=400&q=80' },
+  { name:'Cardiology Basics',  cat:'Medical',      img:'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=400&q=80' },
+];
+
+const USERS = [
+  { name:'Arjun Nair',    email:'arjun@gmail.com',  avatar:'https://i.pravatar.cc/150?img=11' },
+  { name:'Meera Pillai',  email:'meera@gmail.com',  avatar:'https://i.pravatar.cc/150?img=25' },
+  { name:'Rahul Menon',   email:'rahul@gmail.com',  avatar:'https://i.pravatar.cc/150?img=33' },
+  { name:'Priya Suresh',  email:'priya@gmail.com',  avatar:'https://i.pravatar.cc/150?img=47' },
+  { name:'Amal Krishnan', email:'amal@gmail.com',   avatar:'https://i.pravatar.cc/150?img=52' },
+  { name:'Divya Nambiar', email:'divya@gmail.com',  avatar:'https://i.pravatar.cc/150?img=44' },
+  { name:'Siddharth Das', email:'sid@gmail.com',    avatar:'https://i.pravatar.cc/150?img=60' },
+  { name:'Lakshmi Raj',   email:'lak@gmail.com',    avatar:'https://i.pravatar.cc/150?img=16' },
+];
+
+const DURATIONS = ['4 wks','6 wks','8 wks','10 wks','12 wks','3 mon'];
+const STATUSES  = ['Completed','Completed','Completed','Pending','Cancelled'];
+const AMOUNTS   = ['₹1,299','₹2,499','₹999','₹1,799','₹3,299','₹599','₹4,199','₹1,099'];
+const DATES     = ['2025-01-10','2025-02-14','2025-03-05','2025-03-22','2025-04-08','2025-04-19','2025-05-01','2025-05-10'];
+
+let orders = Array.from({ length: 32 }, (_, i) => {
+  const c = COURSES[i % COURSES.length];
+  const u = USERS[i % USERS.length];
+  return {
+    id:       'ORD-' + String(1001 + i).padStart(4, '0'),
+    course:   c.name,   category: c.cat, img: c.img,
+    user:     u.name,   email:    u.email, avatar: u.avatar,
+    duration: DURATIONS[i % DURATIONS.length],
+    date:     DATES[i % DATES.length],
+    amount:   AMOUNTS[i % AMOUNTS.length],
+    status:   STATUSES[i % STATUSES.length],
+  };
+});
+
+let filtered = [...orders], currentPage = 1, activeStatus = 'all';
+let currentEditId = null;
+const PER_PAGE = 10;
+
+/* ─────────────────────────────────────
+   SUMMARY
+───────────────────────────────────── */
+function updateSummary() {
+  document.getElementById('sumTotal').textContent = orders.length;
+  const rev = orders
+    .filter(o => o.status === 'Completed')
+    .reduce((a, o) => a + parseFloat(o.amount.replace(/[₹,]/g, '') || 0), 0);
+  document.getElementById('sumRevenue').textContent   = '₹' + rev.toLocaleString('en-IN');
+  document.getElementById('sumPending').textContent   = orders.filter(o => o.status === 'Pending').length;
+  document.getElementById('sumCancelled').textContent = orders.filter(o => o.status === 'Cancelled').length;
+}
+
+/* ─────────────────────────────────────
+   TABLE
+───────────────────────────────────── */
+function renderTable() {
+  const tbody = document.getElementById('orderTableBody');
+  const start = (currentPage - 1) * PER_PAGE;
+  const page  = filtered.slice(start, start + PER_PAGE);
+
+  if (!filtered.length) {
+    tbody.innerHTML = `<tr><td colspan="9" style="text-align:center;padding:56px;color:var(--muted);">
+      <i class="fas fa-box-open" style="font-size:2.2rem;opacity:.15;display:block;margin-bottom:12px;"></i>No orders found.</td></tr>`;
+    document.getElementById('pageInfo').textContent   = '';
+    document.getElementById('pageBtns').innerHTML     = '';
+    document.getElementById('tableCount').textContent = '0 orders';
+    return;
+  }
+
+  const sc = { Completed:'ob-green', Pending:'ob-yellow', Cancelled:'ob-red' };
+
+  tbody.innerHTML = page.map((o, i) => `
+    <tr>
+      <td style="color:var(--muted);font-size:11px;font-weight:600;">${start + i + 1}</td>
+      <td>
+        <div class="course-cell">
+          <img src="${o.img}" class="course-pic" alt="" loading="lazy">
+          <div>
+            <div class="course-name" title="${o.course}">${o.course}</div>
+            <div class="course-cat">${o.category}</div>
+          </div>
+        </div>
+      </td>
+      <td>
+        <div class="user-cell">
+          <img src="${o.avatar}" class="user-av-sm" alt="" loading="lazy">
+          <div>
+            <div class="user-nm" title="${o.user}">${o.user}</div>
+            <div class="user-em">${o.email}</div>
+          </div>
+        </div>
+      </td>
+      <td style="color:var(--muted);font-size:11.5px;white-space:nowrap;">
+        <i class="fas fa-clock" style="color:var(--accent);font-size:9px;margin-right:3px;"></i>${o.duration}
+      </td>
+      <td style="color:var(--muted);font-size:11.5px;white-space:nowrap;">${fmtDate(o.date)}</td>
+      <td><span class="amount-val">${o.amount}</span></td>
+      <td>
+        <button class="inv-row-btn" onclick="viewInvoice('${o.id}')">
+          <i class="fas fa-file-invoice"></i> View
+        </button>
+      </td>
+      <td><span class="order-badge ${sc[o.status] || 'ob-green'}">${o.status}</span></td>
+      <td>
+        <div class="action-btns">
+          <button class="act-btn act-edit" title="Edit"   onclick="openEdit('${o.id}')"><i class="fas fa-pen"></i></button>
+          <button class="act-btn act-del"  title="Delete" onclick="delOrder('${o.id}')"><i class="fas fa-trash"></i></button>
+        </div>
+      </td>
+    </tr>`).join('');
+
+  renderPagination();
+  document.getElementById('tableCount').textContent = filtered.length + ' order' + (filtered.length !== 1 ? 's' : '');
+}
+
+function renderPagination() {
+  const total = Math.ceil(filtered.length / PER_PAGE);
+  const s = (currentPage - 1) * PER_PAGE + 1;
+  const e = Math.min(currentPage * PER_PAGE, filtered.length);
+  document.getElementById('pageInfo').textContent = `Showing ${s}–${e} of ${filtered.length}`;
+
+  const btns = document.getElementById('pageBtns');
+  btns.innerHTML = '';
+  for (let p = 1; p <= total; p++) {
+    const b = document.createElement('button');
+    b.className = 'page-num-btn' + (p === currentPage ? ' active' : '');
+    b.textContent = p;
+    b.onclick = () => { currentPage = p; renderTable(); };
+    btns.appendChild(b);
+  }
+}
+
+function fmtDate(d) {
+  return new Date(d + 'T00:00').toLocaleDateString('en-IN', { day:'2-digit', month:'short', year:'numeric' });
+}
+
+/* ─────────────────────────────────────
+   INVOICE → navigate to full page
+───────────────────────────────────── */
+function viewInvoice(id) {
+  const o = orders.find(x => x.id === id);
+  if (!o) return;
+  try {
+    sessionStorage.setItem('invoiceOrder', JSON.stringify(o));
+    window.location.href = 'invoice.html';
+  } catch(e) {
+    /* Fallback: URL params */
+    const p = new URLSearchParams({
+      id: o.id, course: o.course, category: o.category,
+      img: o.img, user: o.user, email: o.email,
+      duration: o.duration, date: o.date,
+      amount: o.amount, status: o.status,
+    });
+    window.location.href = 'invoice.html?' + p.toString();
+  }
+}
+
+/* ─────────────────────────────────────
+   FILTERS
+───────────────────────────────────── */
+function filterStatus(btn, status) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  activeStatus = status;
+  applySearch();
+}
+
+function applySearch() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  filtered = orders.filter(o =>
+    (activeStatus === 'all' || o.status === activeStatus) &&
+    (o.course.toLowerCase().includes(q) || o.user.toLowerCase().includes(q) || o.id.toLowerCase().includes(q))
+  );
+  currentPage = 1;
+  renderTable();
+}
+
+/* ─────────────────────────────────────
+   EDIT MODAL
+───────────────────────────────────── */
+function openEdit(id) {
+  const o = orders.find(x => x.id === id);
+  if (!o) return;
+  currentEditId = id;
+  document.getElementById('eOrderId').value   = o.id;
+  document.getElementById('eCourse').value    = o.course;
+  document.getElementById('eUser').value      = o.user;
+  document.getElementById('eEmail').value     = o.email;
+  document.getElementById('eDuration').value  = o.duration;
+  document.getElementById('eAmount').value    = o.amount;
+  document.getElementById('eStatus').value    = o.status;
+  openModal('editModal');
+}
+
+function saveEdit() {
+  const o = orders.find(x => x.id === currentEditId);
+  if (!o) return;
+  o.course   = document.getElementById('eCourse').value.trim()   || o.course;
+  o.user     = document.getElementById('eUser').value.trim()     || o.user;
+  o.email    = document.getElementById('eEmail').value.trim()    || o.email;
+  o.duration = document.getElementById('eDuration').value.trim() || o.duration;
+  o.amount   = document.getElementById('eAmount').value.trim()   || o.amount;
+  o.status   = document.getElementById('eStatus').value;
+  closeModal('editModal');
+  applySearch();
+  updateSummary();
+  showToast('Order updated!');
+}
+
+/* ─────────────────────────────────────
+   DELETE
+───────────────────────────────────── */
+function delOrder(id) {
+  if (!confirm('Delete this order?')) return;
+  orders = orders.filter(x => x.id !== id);
+  applySearch();
+  updateSummary();
+  showToast('Order deleted.');
+}
+
+/* ─────────────────────────────────────
+   MODAL HELPERS
+───────────────────────────────────── */
+function openModal(id)  { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+function closeOnBackdrop(e, id) { if (e.target.id === id) closeModal(id); }
+
+/* ─────────────────────────────────────
+   TOAST
+───────────────────────────────────── */
+function showToast(msg, isErr) {
+  document.getElementById('toastMsg').textContent = msg;
+  document.getElementById('toastIcon').className  = isErr ? 'fas fa-circle-exclamation' : 'fas fa-check-circle';
+  const t = document.getElementById('toast');
+  t.className = 'toast ' + (isErr ? 'error' : 'success');
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+/* ─────────────────────────────────────
+   MOBILE SIDEBAR
+───────────────────────────────────── */
+document.getElementById('mobileToggle').onclick = () => {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('mobileOverlay').classList.toggle('open');
+};
+document.getElementById('mobileOverlay').onclick = () => {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('mobileOverlay').classList.remove('open');
+};
+
+/* ─────────────────────────────────────
+   INIT
+───────────────────────────────────── */
+const savedImg = localStorage.getItem('adminImage');
+if (savedImg) {
+  document.getElementById('sidebarAvatar').src = savedImg;
+  document.getElementById('topbarAvatar').src  = savedImg;
+}
+try {
+  const p = JSON.parse(localStorage.getItem('adminProfile') || '{}');
+  if (p.name) document.getElementById('sidebarName').textContent = p.name;
+} catch (e) {}
+
+updateSummary();
+applySearch();
+</script>
+</body>
+</html>

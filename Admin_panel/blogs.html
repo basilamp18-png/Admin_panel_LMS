@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Rebatur LMS – Blogs</title>
+<link rel="stylesheet" href="assets/styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<button class="mobile-toggle" id="mobileToggle"><i class="fas fa-bars"></i></button>
+<div class="mobile-overlay" id="mobileOverlay"></div>
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-icon"><i class="fas fa-graduation-cap"></i></div>
+    <div>
+      <div class="brand-name">Rebature</div>
+      <div class="brand-tag">LMS PLATFORM</div>
+    </div>
+  </div>
+  <div class="nav-section-label">Main</div>
+  <a href="dashboard.html" class="nav-link"><i class="fas fa-house"></i><span>Dashboard</span></a>
+  <a href="students.html" class="nav-link"><i class="fas fa-users"></i><span>Students</span></a>
+  <div class="reports-wrapper">
+    <input type="checkbox" id="categoryToggle">
+    <label for="categoryToggle" class="nav-parent-label"><i class="fas fa-layer-group nav-icon"></i><span>Manage Category</span><i class="fas fa-chevron-down nav-arrow"></i></label>
+    <div class="nav-submenu">
+      <a href="category.html" class="nav-link nav-sub"><i class="fas fa-folder"></i><span>Category</span></a>
+      <a href="sub_category.html" class="nav-link nav-sub"><i class="fas fa-folder-open"></i><span>Sub Category</span></a>
+    </div>
+  </div>  
+  <a href="courses.html" class="nav-link"><i class="fas fa-book-open"></i><span>Courses</span></a>
+  
+  <div class="nav-section-label">Management</div>
+  <a href="instructor.html" class="nav-link"><i class="fas fa-user-tie"></i><span>Instructors</span></a>
+  <a href="books.html" class="nav-link"><i class="fas fa-book"></i><span>Books</span></a>
+  <a href="orders.html" class="nav-link"><i class="fas fa-cart-shopping"></i><span>Orders</span></a>
+  <a href="certificates.html" class="nav-link"><i class="fas fa-certificate"></i><span>Certificates</span></a>
+  <a href="review.html" class="nav-link"><i class="fas fa-star"></i><span>Review</span></a>
+
+  <div class="nav-section-label">Event</div>
+  <a href="webinars.html" class="nav-link"><i class="fas fa-video"></i><span>Webinars</span></a>
+  
+  <div class="nav-section-label">Analytics</div>
+  <div class="reports-wrapper">
+    <input type="checkbox" id="reportsToggle">
+    <label for="reportsToggle" class="nav-parent-label"><i class="fas fa-chart-bar nav-icon"></i><span>Reports</span><i class="fas fa-chevron-down nav-arrow"></i></label>
+    <div class="nav-submenu">
+      <a href="reportstudent.html" class="nav-link nav-sub"><i class="fas fa-user-graduate"></i><span>Student Report</span></a>
+      <a href="reportrevenue.html" class="nav-link nav-sub"><i class="fas fa-dollar-sign"></i><span>Revenue Report</span></a>
+      <a href="reportcourse.html" class="nav-link nav-sub"><i class="fas fa-book-open"></i><span>Course Report</span></a>
+      <a href="reportprogress.html" class="nav-link nav-sub"><i class="fas fa-chart-line"></i><span>Progress Report</span></a>
+      <a href="reportwebinar.html" class="nav-link nav-sub"><i class="fas fa-video"></i><span>Webinar Report</span></a>
+    </div>
+  </div>
+
+  <div class="nav-section-label">Settings</div>
+  <div class="reports-wrapper">
+    <input type="checkbox" id="appSettingsToggle">
+    <label for="appSettingsToggle" class="nav-parent-label">
+      <i class="fas fa-sliders-h nav-icon"></i>
+      <span>Application Settings</span><i class="fas fa-chevron-down nav-arrow"></i>
+    </label>
+    <div class="nav-submenu">
+      <a href="sitesettings.html" class="nav-link nav-sub"><i class="fas fa-globe"></i><span>Site Settings</span></a>
+      <a href="sliders.html" class="nav-link nav-sub"><i class="fas fa-images"></i><span>Sliders</span></a>
+      <a href="partners.html" class="nav-link nav-sub"><i class="fas fa-handshake"></i><span>Partners</span></a>
+      <a href="blogs.html" class="nav-link nav-sub active"><i class="fas fa-blog"></i><span>Blogs</span></a>
+      <a href="subscriber.html" class="nav-link nav-sub"><i class="fas fa-envelope-open-text"></i><span>Subscribers</span></a>
+    </div>
+  </div>
+  <a href="settings.html" class="nav-link"><i class="fas fa-gear"></i><span>Settings</span></a>
+  <a href="login.html" class="nav-link" onclick="logout()"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a>
+  <div class="sidebar-footer">
+    <div class="admin-card">
+      <a href="profile.html" style="text-decoration: none;">
+        <div class="admin-avatar">AD</div>
+      </a>
+      <div>
+        <div class="admin-name">Admin User</div>
+        <div class="admin-role">Super Administrator</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="topbar-left">
+      <h1>Blogs</h1>
+      <p>View all blogs details</p>
+    </div>
+    <div class="topbar-right">
+      <div class="search-bar">
+        <i class="fas fa-search"></i>
+        <input type="text" id="searchInput" placeholder="Search blogs…">
+      </div>
+      <button class="top-btn" title="Notifications">
+        <i class="fas fa-bell"></i><span class="notif-dot"></span>
+      </button>
+      <button class="top-btn" title="Messages"><i class="fas fa-envelope"></i></button>
+      <a href="profile.html" style="text-decoration: none;"><div class="user-avatar">AD</div></a>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+    <div class="page-header">
+      <div><h2>Blogs Listing</h2><p>Manage and view all LMS blogs</p></div>
+      <div class="header-actions">
+        <button class="btn-primary" onclick="openAddModal()">
+          <i class="fas fa-plus"></i> Add Blog
+        </button>
+      </div>
+    </div>
+
+    <!-- BLOGS TABLE -->
+    <div class="table-card">
+      <table class="book-table">
+        <thead>
+          <tr>
+            <th>Image</th>
+            <th>Title</th>
+            <th>Category</th>
+            <th>Description</th>
+            <th>Slug Tags</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="blogTable">
+
+          <!-- BLOG 1 -->
+          <tr data-blog='{"title":"Mastering React Hooks in 2024","category":"JavaScript","description":"Comprehensive guide to React hooks, useState, useEffect, custom hooks and best practices.","slug":"mastering-react-hooks-2024","tags":"react, hooks, javascript, frontend","image":"https://images.unsplash.com/photo-1547658719-da2b848c1f2b?w=300"}'>
+            <td>
+              <img src="https://images.unsplash.com/photo-1526379095098-d400fd0bf935?w=80&h=60&fit=crop" class="book-img" alt="Blog">
+            </td>
+            <td>
+              <div class="book-info">
+                <div>
+                  <div class="book-title">Mastering React Hooks in 2024</div>
+                </div>
+              </div>
+            </td>
+            <td><span class="status-pill status-active">IT</span></td>
+            <td class="book-desc">Comprehensive guide to React hooks...</td>
+            <td>react, hooks, javascript</td>
+            <td>
+              <div class="action-btns">
+                <button class="act-btn act-view" title="View"><i class="fas fa-eye"></i></button>
+                <button class="act-btn act-edit" title="Edit" onclick="openEditModal(this)"><i class="fas fa-pen"></i></button>
+                <button class="act-btn act-del" title="Delete"><i class="fas fa-trash"></i></button>
+              </div>
+            </td>
+          </tr>
+
+          <!-- BLOG 2 -->
+          <tr data-blog='{"title":"Python Django Full Course","category":"Python","description":"Build production-ready web applications with Django framework.",,"tags":"python, django, webdev, backend","image":"https://images.unsplash.com/photo-1526379095098-d400fd0bf935?w=300"}'>
+            <td>
+              <img src="https://images.unsplash.com/photo-1526379095098-d400fd0bf935?w=80&h=60&fit=crop" class="book-img" alt="Blog">
+            </td>
+            <td>
+              <div class="book-info">
+                <div>
+                  <div class="book-title">Orthology Course</div>
+                </div>
+              </div>
+            </td>
+            <td><span class="status-pill status-pending">Medical</span></td>
+            <td class="book-desc">Build production-ready web apps...</td>
+            <td>ortho cardiac</td>
+            <td>
+              <div class="action-btns">
+                <button class="act-btn act-view" title="View"><i class="fas fa-eye"></i></button>
+                <button class="act-btn act-edit" title="Edit" onclick="openEditModal(this)"><i class="fas fa-pen"></i></button>
+                <button class="act-btn act-del" title="Delete"><i class="fas fa-trash"></i></button>
+              </div>
+            </td>
+          </tr>
+
+          <!-- BLOG 3 -->
+          <tr data-blog='{"title":"UI/UX Design Trends 2024","category":"Design","description":"Latest UI/UX design trends, tools, and best practices for modern web design.","slug":"ui-ux-design-trends-2024","tags":"ui, ux, design, trends","image":"https://images.unsplash.com/photo-1559028005-7c9f4f92ee8b?w=300"}'>
+            <td>
+              <img src="https://images.unsplash.com/photo-1526379095098-d400fd0bf935?w=80&h=60&fit=crop" class="book-img" alt="Blog">
+            </td>
+            <td>
+              <div class="book-info">
+                <div>
+                  <div class="book-title">UI/UX Design Trends 2024</div>
+                </div>
+              </div>
+            </td>
+            <td><span class="status-pill status-active">IT</span></td>
+            <td class="book-desc">Latest UI/UX design trends...</td>
+            <td>ui, ux, design, trends</td>
+            <td>
+              <div class="action-btns">
+                <button class="act-btn act-view" title="View"><i class="fas fa-eye"></i></button>
+                <button class="act-btn act-edit" title="Edit" onclick="openEditModal(this)"><i class="fas fa-pen"></i></button>
+                <button class="act-btn act-del" title="Delete"><i class="fas fa-trash"></i></button>
+              </div>
+            </td>
+          </tr>
+
+        </tbody>
+      </table>
+      <div class="pagination">
+        <button class="page-btn active"></button>
+        <button class="page-btn"></button>
+        <button class="page-btn"></button>
+        <button class="page-btn"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW MODAL -->
+  <div class="modal-overlay" id="viewModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3><i class="fas fa-eye"></i> Blog Details</h3>
+        <button class="modal-close" id="closeViewModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="view-image">
+          <img id="viewBlogImage" src="" alt="Blog Image">
+        </div>
+        <div class="view-details">
+          <h4><i class="fas fa-tag"></i> Information</h4>
+          <p><strong>Title:</strong> <span id="viewTitle"></span></p>
+          <p><strong>Category:</strong> <span id="viewCategory"></span></p>
+          <p><strong>Slug:</strong> <span id="viewSlug"></span></p>
+          <p><strong>Tags:</strong> <span id="viewTags"></span></p>
+        </div>
+        <div class="view-details">
+          <h4><i class="fas fa-align-left"></i> Description</h4>
+          <p id="viewDescription"></p>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn-primary" id="closeViewFromFoot">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD/EDIT MODAL -->
+  <div class="modal-overlay" id="editModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modalTitle"><i class="fas fa-plus"></i> Add Blog</h3>
+        <button class="modal-close" id="closeEditModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="blogForm">
+          <input type="hidden" id="editIndex">
+          <div class="form-group">
+            <label>Title</label>
+            <input type="text" id="blogTitle" required>
+          </div>
+          <div class="form-group">
+            <label>Category</label>
+            <select id="blogCategory" required>
+              <option value="">Select Category</option>
+              <option value="JavaScript">JavaScript</option>
+              <option value="Python">Python</option>
+              <option value="Design">Design</option>
+              <option value="Web Development">Web Development</option>
+              <option value="Mobile App">Mobile App</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Description</label>
+            <textarea id="blogDescription" rows="4" required></textarea>
+          </div>
+          <div class="form-group">
+            <label>Slug</label>
+            <input type="text" id="blogSlug" required>
+          </div>
+          <div class="form-group">
+            <label>Tags</label>
+            <textarea id="blogTags" rows="3" placeholder="react, hooks, javascript"></textarea>
+          </div>
+          <div class="form-group">
+            <label>Image</label>
+            <input type="file" id="blogImage" accept="image/*" required>
+            <div class="image-preview" id="imagePreview"></div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-foot">
+        <button class="btn-ghost" id="cancelEdit">Cancel</button>
+        <button class="btn-primary" onclick="saveBlog()">Save Blog</button>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /.main -->
+
+<script>
+  // ── Modal helpers ──────────────────────────────────────
+  function openModal(id) {
+    document.getElementById(id).classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(id) {
+    document.getElementById(id).classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  // ── View modal ─────────────────────────────────────────
+  document.getElementById('closeViewModal').onclick = () => closeModal('viewModal');
+  document.getElementById('closeViewFromFoot').onclick = () => closeModal('viewModal');
+  document.getElementById('viewModal').onclick = (e) => {
+    if (e.target === this) closeModal('viewModal');
+  };
+
+  function openViewModal(row) {
+    const b = JSON.parse(row.dataset.blog);
+    document.getElementById('viewBlogImage').src = b.image;
+    document.getElementById('viewTitle').textContent = b.title;
+    document.getElementById('viewCategory').textContent = b.category;
+    document.getElementById('viewSlug').textContent = b.slug;
+    document.getElementById('viewTags').textContent = b.tags;
+    document.getElementById('viewDescription').textContent = b.description;
+    openModal('viewModal');
+  }
+
+  // ── Add/Edit Modal ─────────────────────────────────────
+  function openAddModal() {
+    document.getElementById('blogForm').reset();
+    document.getElementById('imagePreview').innerHTML = '';
+    document.getElementById('modalTitle').innerHTML = '<i class="fas fa-plus"></i> Add Blog';
+    document.getElementById('editIndex').value = '-1';
+    openModal('editModal');
+  }
+
+  function openEditModal(btn) {
+    const row = btn.closest('tr');
+    const blog = JSON.parse(row.dataset.blog);
+    const index = Array.from(row.parentNode.children).indexOf(row);
+    
+    document.getElementById('editIndex').value = index;
+    document.getElementById('blogTitle').value = blog.title;
+    document.getElementById('blogCategory').value = blog.category;
+    document.getElementById('blogDescription').value = blog.description;
+    document.getElementById('blogSlug').value = blog.slug;
+    document.getElementById('blogTags').value = blog.tags;
+    document.getElementById('imagePreview').innerHTML = 
+      `<img src="${blog.image}" class="preview-img">`;
+    
+    document.getElementById('modalTitle').innerHTML = '<i class="fas fa-pen"></i> Edit Blog';
+    openModal('editModal');
+  }
+
+  // ── Image preview ──────────────────────────────────────
+  document.getElementById('blogImage').onchange = (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        document.getElementById('imagePreview').innerHTML = 
+          `<img src="${e.target.result}" class="preview-img">`;
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  // ── Auto-generate slug from title ──────────────────────
+  document.getElementById('blogTitle').oninput = function() {
+    const title = this.value.toLowerCase();
+    const slug = title.replace(/[^a-z0-9\s-]/g, '').trim()
+                      .replace(/\s+/g, '-') 
+                      .replace(/-+/g, '-');
+    document.getElementById('blogSlug').value = slug;
+  };
+
+  // ── Save blog ──────────────────────────────────────────
+  function saveBlog() {
+    const index = document.getElementById('editIndex').value;
+    const title = document.getElementById('blogTitle').value;
+    const category = document.getElementById('blogCategory').value;
+    const description = document.getElementById('blogDescription').value;
+    const slug = document.getElementById('blogSlug').value;
+    const tags = document.getElementById('blogTags').value;
+    const file = document.getElementById('blogImage').files[0];
+    
+    if (!title || !category || !description || !slug || !file) {
+      return alert('All fields are required');
+    }
+
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const imageSrc = e.target.result;
+      const blogData = {title, category, description, slug, tags, image: imageSrc};
+      
+      if (index === '-1') {
+        // Add new
+        const newRow = createBlogRow(blogData);
+        document.getElementById('blogTable').insertAdjacentHTML('afterbegin', newRow);
+      } else {
+        // Edit existing
+        const row = document.querySelectorAll('#blogTable tr')[index];
+        row.dataset.blog = JSON.stringify(blogData);
+        updateBlogRow(row, blogData);
+      }
+      
+      closeModal('editModal');
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function createBlogRow(blog) {
+    return `
+      <tr data-blog='${JSON.stringify(blog).replace(/'/g, "\\'")}'>
+        <td><img src="${blog.image}" class="book-img" alt="Blog" style="width:80px;height:60px;object-fit:cover;"></td>
+        <td>
+          <div class="book-info">
+            <div>
+              <div class="book-title">${blog.title}</div>
+            </div>
+          </div>
+        </td>
+        <td><span class="status-pill status-${blog.category.toLowerCase()}">${blog.category}</span></td>
+        <td class="book-desc">${blog.description.substring(0, 50)}...</td>
+        <td>${blog.slug}</td>
+        <td>${blog.tags.split(',').slice(0,3).join(', ')}${blog.tags.split(',').length > 3 ? '...' : ''}</td>
+        <td>
+          <div class="action-btns">
+            <button class="act-btn act-view" title="View"><i class="fas fa-eye"></i></button>
+            <button class="act-btn act-edit" title="Edit" onclick="openEditModal(this)"><i class="fas fa-pen"></i></button>
+            <button class="act-btn act-del" title="Delete"><i class="fas fa-trash"></i></button>
+          </div>
+        </td>
+      </tr>`;
+  }
+
+  function updateBlogRow(row, blog) {
+    row.cells[0].querySelector('.book-img').src = blog.image;
+    row.cells[1].querySelector('.book-title').textContent = blog.title;
+    row.cells[2].querySelector('.status-pill').textContent = blog.category;
+    row.cells[2].querySelector('.status-pill').className = `status-pill status-${blog.category.toLowerCase()}`;
+    row.cells[3].querySelector('.book-desc').textContent = blog.description.substring(0, 50) + '...';
+    row.cells[4].textContent = blog.slug;
+    row.cells[5].textContent = blog.tags.split(',').slice(0,3).join(', ') + (blog.tags.split(',').length > 3 ? '...' : '');
+  }
+
+  // ── Event delegation ───────────────────────────────────
+  document.addEventListener('click', function(e) {
+    const delBtn = e.target.closest('.act-del');
+    if (delBtn) {
+      const row = delBtn.closest('tr');
+      if (confirm('Are you sure you want to delete this blog?')) {
+        row.style.transition = '0.3s';
+        row.style.opacity = '0';
+        setTimeout(() => row.remove(), 300);
+      }
+      return;
+    }
+
+    const viewBtn = e.target.closest('.act-view');
+    if (viewBtn) {
+      openViewModal(viewBtn.closest('tr'));
+      return;
+    }
+  });
+
+  // ── Search ─────────────────────────────────────────────
+  document.getElementById('searchInput').addEventListener('input', function() {
+    const term = this.value.toLowerCase();
+    document.querySelectorAll('#blogTable tr').forEach(row => {
+      row.style.display = row.textContent.toLowerCase().includes(term) ? '' : 'none';
+    });
+  });
+
+  // ── Modal close handlers ───────────────────────────────
+  document.getElementById('closeEditModal').onclick = () => closeModal('editModal');
+  document.getElementById('cancelEdit').onclick = () => closeModal('editModal');
+  document.getElementById('editModal').onclick = (e) => {
+    if (e.target === this) closeModal('editModal');
+  };
+
+  // ── Mobile & logout ────────────────────────────────────
+  document.getElementById('mobileToggle').onclick = () => {
+    document.getElementById('sidebar').classList.toggle('open');
+    document.getElementById('mobileOverlay').classList.toggle('open');
+  };
+  document.getElementById('mobileOverlay').onclick = () => {
+    document.getElementById('sidebar').classList.remove('open');
+    document.getElementById('mobileOverlay').classList.remove('open');
+  };
+
+  function logout() {
+    if (confirm('Are you sure you want to logout?')) window.location.href = 'login.html';
+  }
+</script>
+
+<style>
+
+</style>
+
+</body>
+</html>

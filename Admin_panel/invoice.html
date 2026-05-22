@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Invoice – Rebatur LMS</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #f0f4fc;
+  --sidebar-bg: #0f172a;
+  --sidebar-w: 250px;
+  --accent: #4f8ef7;
+  --accent2: #7c3aed;
+  --card-bg: #fff;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --radius: 14px;
+  --shadow: 0 4px 24px rgba(15,23,42,.08);
+}
+
+/* ─── LAYOUT ─── */
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  display: flex;
+  height: 100vh;
+  overflow: hidden; /* body never scrolls — sidebar stays fixed */
+}
+
+/* ── SIDEBAR ── */
+.sidebar {
+  width: var(--sidebar-w);
+  min-width: var(--sidebar-w);
+  background: var(--sidebar-bg);
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow-y: auto;
+  position: relative;
+  z-index: 100;
+  scrollbar-width: none;
+  flex-shrink: 0;
+}
+.sidebar::-webkit-scrollbar { display: none; }
+
+.sidebar-brand {
+  display: flex; align-items: center; gap: 12px;
+  padding: 22px 20px 18px;
+  border-bottom: 1px solid rgba(255,255,255,.06);
+  flex-shrink: 0;
+}
+.brand-icon {
+  width: 38px; height: 38px; border-radius: 10px;
+  background: linear-gradient(135deg, #4f8ef7, #7c3aed);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 17px; color: #fff; flex-shrink: 0;
+}
+.brand-name { font-family: 'Sora', sans-serif; font-size: 1.1rem; font-weight: 700; color: #fff; letter-spacing: -.3px; }
+.brand-tag  { font-size: .68rem; color: #94a3b8; letter-spacing: .5px; }
+
+.nav-section-label {
+  font-size: .65rem; font-weight: 600; letter-spacing: 1.2px;
+  color: #475569; padding: 18px 20px 6px; text-transform: uppercase;
+}
+.nav-link {
+  display: flex; align-items: center; gap: 12px;
+  padding: 11px 20px; margin: 2px 10px; border-radius: 9px;
+  color: #94a3b8; text-decoration: none;
+  font-size: .88rem; font-weight: 500; transition: .2s;
+}
+.nav-link i { width: 18px; text-align: center; font-size: .9rem; flex-shrink: 0; }
+.nav-link:hover { background: rgba(255,255,255,.06); color: #e2e8f0; }
+.nav-link.active {
+  background: linear-gradient(90deg, rgba(79,142,247,.18), rgba(79,142,247,.06));
+  color: #fff; border-left: 3px solid var(--accent);
+  margin-left: 10px; padding-left: 17px;
+}
+.reports-wrapper input[type="checkbox"] { display: none; }
+.nav-parent-label {
+  display: flex; align-items: center; gap: 12px;
+  padding: 11px 20px; margin: 2px 10px; border-radius: 9px;
+  color: #94a3b8; font-size: .88rem; font-weight: 500;
+  cursor: pointer; transition: .2s; user-select: none;
+}
+.nav-parent-label:hover { background: rgba(255,255,255,.06); color: #e2e8f0; }
+.nav-arrow { margin-left: auto; font-size: .65rem; transition: transform .3s ease; }
+.nav-submenu {
+  display: flex; flex-direction: column;
+  overflow: hidden; max-height: 0; transition: max-height .35s ease;
+}
+.reports-wrapper input[type="checkbox"]:checked ~ .nav-submenu { max-height: 500px; }
+.reports-wrapper input[type="checkbox"]:checked ~ .nav-parent-label .nav-arrow { transform: rotate(180deg); }
+.nav-sub { padding-left: 46px !important; font-size: .82rem !important; margin: 1px 10px !important; opacity: .8; }
+.nav-sub i { font-size: .78rem !important; }
+
+.sidebar-footer {
+  margin-top: auto; padding: 20px 24px;
+  border-top: 1px solid rgba(255,255,255,.06); flex-shrink: 0;
+}
+.admin-card { display: flex; align-items: center; gap: 12px; }
+.admin-avatar-img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 2px solid #4f46e5; flex-shrink: 0; }
+.admin-name { font-size: .82rem; font-weight: 600; color: #e2e8f0; }
+.admin-role { font-size: .72rem; color: #64748b; margin-top: 2px; }
+
+/* ── MAIN — THE SCROLL CONTAINER ── */
+.main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow-y: auto;   /* ← THIS is where page scroll happens */
+  overflow-x: hidden;
+}
+
+/* ── TOPBAR — sticks to top of .main ── */
+.topbar {
+  background: linear-gradient(135deg, #262d3a 0%, #1e3a6e 50%, #1e293b 100%);
+  border-bottom: 1px solid var(--border);
+  padding: 0 28px;
+  height: 64px;
+  display: flex; align-items: center; justify-content: space-between;
+  position: sticky; top: 0; z-index: 50;
+  flex-shrink: 0;
+}
+.topbar-left h1 { font-family: 'Sora', sans-serif; font-size: 1.15rem; font-weight: 700; color: rgb(235,229,252); letter-spacing: -.3px; }
+.topbar-left p  { font-size: .8rem; color: rgb(224,216,233); }
+.topbar-right   { display: flex; align-items: center; gap: 14px; }
+.top-btn {
+  width: 38px; height: 38px; border-radius: 9px;
+  border: 1px solid var(--border); background: #fff;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; color: var(--muted); transition: .2s; position: relative;
+}
+.top-btn:hover { background: var(--bg); color: var(--text); }
+.notif-dot { position: absolute; top: 7px; right: 7px; width: 7px; height: 7px; background: #ef4444; border-radius: 50%; border: 2px solid #fff; }
+.topbar-avatar-wrap { width: 40px; height: 40px; border-radius: 50%; overflow: hidden; border: 2px solid #4f46e5; flex-shrink: 0; }
+.topbar-avatar-img  { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* ── CONTENT — natural height, no overflow ── */
+.content {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  flex: 1;
+  /* NO overflow here — let .main handle scroll */
+}
+
+/* ── BACK + ACTIONS BAR ── */
+.inv-page-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 12px;
+}
+.back-link {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: #fff; border: 1px solid var(--border);
+  color: var(--text); text-decoration: none;
+  padding: 9px 16px; border-radius: 10px;
+  font-size: .85rem; font-weight: 600;
+  transition: .2s; font-family: 'DM Sans', sans-serif;
+}
+.back-link:hover { background: var(--bg); }
+
+.inv-page-actions { display: flex; gap: 9px; flex-wrap: wrap; }
+
+.btn-download {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: linear-gradient(135deg, #4f8ef7, #7c3aed);
+  color: #fff; border: none; padding: 10px 20px; border-radius: 10px;
+  font-family: 'DM Sans', sans-serif; font-size: .88rem; font-weight: 600;
+  cursor: pointer; box-shadow: 0 4px 14px rgba(79,142,247,.35); transition: .2s;
+}
+.btn-download:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(79,142,247,.45); }
+
+.btn-print {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: #fff; color: var(--muted);
+  border: 1px solid var(--border); padding: 10px 20px; border-radius: 10px;
+  font-family: 'DM Sans', sans-serif; font-size: .88rem; font-weight: 600;
+  cursor: pointer; transition: .2s;
+}
+.btn-print:hover { background: var(--bg); color: var(--text); }
+
+/* ── INVOICE CARD ── */
+.invoice-page-wrap {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  max-width: 860px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* ── INVOICE HEADER ── */
+.inv-header {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a6e 60%, #1e293b 100%);
+  padding: 32px 40px 26px;
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
+}
+.inv-brand { display: flex; align-items: center; gap: 13px; }
+.inv-brand-icon {
+  width: 48px; height: 48px; border-radius: 12px;
+  background: linear-gradient(135deg, #4f8ef7, #7c3aed);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem; color: #fff; flex-shrink: 0;
+}
+.inv-brand-name { font-family: 'Sora', sans-serif; font-size: 1.35rem; font-weight: 700; color: #fff; line-height: 1.2; }
+.inv-brand-tag  { font-size: .65rem; color: #94a3b8; letter-spacing: .12em; text-transform: uppercase; margin-top: 2px; }
+.inv-meta { text-align: right; }
+.inv-title { font-family: 'Sora', sans-serif; font-size: 1.8rem; font-weight: 700; color: #fff; letter-spacing: -.3px; margin-bottom: 8px; }
+.inv-no   { font-size: .8rem; color: #94a3b8; line-height: 1.8; }
+.inv-no span { color: #60a5fa; font-weight: 600; }
+
+/* ── STATUS BAND ── */
+.inv-status-band {
+  padding: 9px 40px;
+  display: flex; align-items: center; gap: 8px;
+  font-size: .78rem; font-weight: 700; letter-spacing: .04em;
+  border-bottom-width: 1px; border-bottom-style: solid;
+}
+.inv-status-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+
+/* status colours applied by JS */
+.status-completed { background: rgba(34,197,94,.11);  border-bottom-color: rgba(34,197,94,.3);  color: #16a34a; }
+.status-pending   { background: rgba(234,88,12,.10);  border-bottom-color: rgba(234,88,12,.3);  color: #ea580c; }
+.status-cancelled { background: rgba(239,68,68,.10);  border-bottom-color: rgba(239,68,68,.3);  color: #dc2626; }
+.status-completed .inv-status-dot { background: #16a34a; }
+.status-pending   .inv-status-dot { background: #ea580c; }
+.status-cancelled .inv-status-dot { background: #dc2626; }
+
+/* ── INVOICE BODY ── */
+.inv-body { padding: 32px 40px; }
+
+.inv-two-col {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-bottom: 28px;
+}
+.inv-section-title {
+  font-size: .68rem; font-weight: 700; color: var(--muted);
+  text-transform: uppercase; letter-spacing: .1em;
+  margin-bottom: 12px; display: flex; align-items: center; gap: 6px;
+}
+.inv-section-title i { color: var(--accent); }
+.inv-field       { margin-bottom: 8px; }
+.inv-field .lbl  { font-size: .7rem; color: var(--muted); font-weight: 600; margin-bottom: 2px; }
+.inv-field .val  { font-size: .9rem; font-weight: 600; color: var(--text); }
+.inv-divider     { height: 1px; background: var(--border); margin: 0 0 24px; }
+
+/* ── COURSE TABLE ── */
+.inv-table { width: 100%; border-collapse: collapse; margin-bottom: 24px; }
+.inv-table thead tr { background: #f8fafc; }
+.inv-table th {
+  font-size: .68rem; font-weight: 700; color: var(--muted);
+  text-transform: uppercase; letter-spacing: .07em;
+  padding: 11px 14px; text-align: left;
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+}
+.inv-table td { padding: 16px 14px; font-size: .86rem; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.inv-table tbody tr:last-child td { border-bottom: none; }
+.inv-table tbody tr:hover td { background: rgba(79,142,247,.03); }
+
+.inv-course-cell { display: flex; align-items: center; gap: 11px; }
+.inv-course-img  { width: 44px; height: 44px; border-radius: 9px; object-fit: cover; flex-shrink: 0; }
+.inv-course-name { font-weight: 700; font-size: .88rem; color: var(--text); }
+.inv-course-cat  { font-size: .72rem; color: var(--muted); margin-top: 2px; }
+
+/* ── TOTALS ── */
+.inv-totals-wrap { display: flex; justify-content: flex-end; margin-bottom: 24px; }
+.inv-totals-box  { width: 280px; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+.inv-totals-row  {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 16px; border-bottom: 1px solid var(--border); font-size: .84rem;
+}
+.inv-totals-row:last-child { border-bottom: none; }
+.inv-totals-row .lbl { color: var(--muted); font-weight: 500; }
+.inv-totals-row .val { font-weight: 600; color: var(--text); }
+.inv-totals-row.total-row { background: linear-gradient(135deg, rgba(79,142,247,.07), rgba(124,58,237,.05)); }
+.inv-totals-row.total-row .lbl { font-weight: 700; color: var(--text); font-size: .9rem; }
+.inv-totals-row.total-row .val { font-family: 'Sora', sans-serif; font-size: 1.2rem; font-weight: 700; color: #16a34a; }
+
+/* ── NOTE ── */
+.inv-note {
+  background: rgba(79,142,247,.05);
+  border: 1px solid rgba(79,142,247,.15);
+  border-radius: 10px; padding: 14px 18px;
+  font-size: .78rem; color: var(--muted); line-height: 1.75;
+}
+.inv-note strong { color: var(--text); }
+
+/* ── FOOTER ── */
+.inv-footer {
+  background: #f8fafc; border-top: 1px solid var(--border);
+  padding: 18px 40px;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 12px;
+}
+.inv-footer-brand { font-family: 'Sora', sans-serif; font-size: .82rem; font-weight: 700; color: var(--text); }
+.inv-footer-links { display: flex; gap: 16px; }
+.inv-footer-links a { font-size: .75rem; color: var(--muted); text-decoration: none; transition: color .2s; }
+.inv-footer-links a:hover { color: var(--accent); }
+.inv-footer-copy { font-size: .72rem; color: var(--muted); width: 100%; text-align: center; margin-top: 4px; }
+
+/* ── MOBILE TOGGLE ── */
+.mobile-toggle {
+  display: none; position: fixed; top: 14px; left: 14px; z-index: 200;
+  width: 38px; height: 38px; border-radius: 9px;
+  border: none; background: var(--sidebar-bg); color: #fff;
+  font-size: 1rem; cursor: pointer; align-items: center; justify-content: center;
+}
+.mobile-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 140; display: none; }
+.mobile-overlay.open { display: block; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  .sidebar { position: fixed; left: -260px; top: 0; bottom: 0; z-index: 150; transition: .3s; }
+  .sidebar.open { left: 0; box-shadow: 8px 0 30px rgba(0,0,0,.25); }
+  .mobile-toggle { display: flex; }
+  .topbar { padding: 0 16px 0 60px; }
+  .content { padding: 16px; }
+  .inv-header  { padding: 24px 22px 20px; flex-direction: column; gap: 16px; }
+  .inv-meta    { text-align: left; }
+  .inv-body    { padding: 24px 20px; }
+  .inv-two-col { grid-template-columns: 1fr; gap: 20px; }
+  .inv-status-band { padding: 9px 20px; }
+  .inv-footer  { padding: 16px 20px; }
+  .inv-totals-wrap { justify-content: stretch; }
+  .inv-totals-box  { width: 100%; }
+}
+
+/* ── PRINT ── */
+@media print {
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  body { display: block !important; overflow: visible !important; background: #fff !important; height: auto !important; }
+  .sidebar, .topbar, .inv-page-bar, .mobile-toggle, .mobile-overlay { display: none !important; }
+  .main    { display: block !important; overflow: visible !important; height: auto !important; }
+  .content { padding: 0 !important; }
+  .invoice-page-wrap {
+    box-shadow: none !important; border: none !important;
+    border-radius: 0 !important; max-width: 100% !important; margin: 0 !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+  .inv-two-col{
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: flex-start !important;
+    gap: 40px !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  .inv-two-col > div{
+    width: 48% !important;
+  }
+  .inv-body{
+    padding: 20px 28px !important;
+  }
+  .inv-header{
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: flex-start !important;
+    flex-direction: row !important;
+
+    padding: 22px 28px 18px !important;
+  }
+
+  .inv-footer{
+    padding: 12px 28px !important;
+  }
+
+  .inv-table td,
+  .inv-table th{
+    padding: 10px 12px !important;
+  }
+
+  .inv-note{
+    padding: 10px 14px !important;
+    font-size: .72rem !important;
+  }
+  .inv-brand{
+    width: 50% !important;
+  }
+
+  .inv-meta{
+    width: 50% !important;
+    text-align: right !important;
+
+    margin-left: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<button class="mobile-toggle" id="mobileToggle"><i class="fas fa-bars"></i></button>
+<div class="mobile-overlay" id="mobileOverlay"></div>
+
+<!-- ══════════════ SIDEBAR ══════════════ -->
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-icon"><i class="fas fa-graduation-cap"></i></div>
+    <div><div class="brand-name">Rebatur</div><div class="brand-tag">LMS PLATFORM</div></div>
+  </div>
+
+  <div class="nav-section-label">Main</div>
+  <a href="dashboard.html" class="nav-link"><i class="fas fa-house"></i><span>Dashboard</span></a>
+  <a href="students.html"  class="nav-link"><i class="fas fa-users"></i><span>Students</span></a>
+
+  <div class="reports-wrapper">
+    <input type="checkbox" id="categoryToggle">
+    <label for="categoryToggle" class="nav-parent-label">
+      <i class="fas fa-layer-group nav-icon"></i><span>Manage Category</span><i class="fas fa-chevron-down nav-arrow"></i>
+    </label>
+    <div class="nav-submenu">
+      <a href="category.html"     class="nav-link nav-sub"><i class="fas fa-folder"></i><span>Category</span></a>
+      <a href="sub_category.html" class="nav-link nav-sub"><i class="fas fa-folder-open"></i><span>Sub Category</span></a>
+    </div>
+  </div>
+
+  <a href="courses.html" class="nav-link"><i class="fas fa-book-open"></i><span>Courses</span></a>
+
+  <div class="nav-section-label">Management</div>
+  <a href="instructor.html"   class="nav-link"><i class="fas fa-user-tie"></i><span>Instructors</span></a>
+  <a href="books.html"        class="nav-link"><i class="fas fa-book"></i><span>Books</span></a>
+  <a href="orders.html"       class="nav-link active"><i class="fas fa-receipt"></i><span>Orders</span></a>
+  <a href="certificates.html" class="nav-link"><i class="fas fa-certificate"></i><span>Certificates</span></a>
+  <a href="review.html"       class="nav-link"><i class="fas fa-star"></i><span>Review</span></a>
+
+  <div class="nav-section-label">Event</div>
+  <a href="webinars.html" class="nav-link"><i class="fas fa-video"></i><span>Webinars</span></a>
+
+  <div class="nav-section-label">Analytics</div>
+  <div class="reports-wrapper">
+    <input type="checkbox" id="reportsToggle">
+    <label for="reportsToggle" class="nav-parent-label">
+      <i class="fas fa-chart-bar nav-icon"></i><span>Reports</span><i class="fas fa-chevron-down nav-arrow"></i>
+    </label>
+    <div class="nav-submenu">
+      <a href="reportstudent.html"  class="nav-link nav-sub"><i class="fas fa-user-graduate"></i><span>Student Report</span></a>
+      <a href="reportrevenue.html"  class="nav-link nav-sub"><i class="fas fa-dollar-sign"></i><span>Revenue Report</span></a>
+      <a href="reportcourse.html"   class="nav-link nav-sub"><i class="fas fa-book-open"></i><span>Course Report</span></a>
+      <a href="reportprogress.html" class="nav-link nav-sub"><i class="fas fa-chart-line"></i><span>Progress Report</span></a>
+      <a href="reportwebinar.html"  class="nav-link nav-sub"><i class="fas fa-video"></i><span>Webinar Report</span></a>
+    </div>
+  </div>
+
+  <div class="nav-section-label">Settings</div>
+  <div class="reports-wrapper">
+    <input type="checkbox" id="appSettingsToggle">
+    <label for="appSettingsToggle" class="nav-parent-label">
+      <i class="fas fa-sliders-h nav-icon"></i><span>Application Settings</span><i class="fas fa-chevron-down nav-arrow"></i>
+    </label>
+    <div class="nav-submenu">
+      <a href="sitesettings.html" class="nav-link nav-sub"><i class="fas fa-globe"></i><span>Site Settings</span></a>
+      <a href="sliders.html"      class="nav-link nav-sub"><i class="fas fa-images"></i><span>Sliders</span></a>
+      <a href="blogs.html"        class="nav-link nav-sub"><i class="fas fa-blog"></i><span>Blogs</span></a>
+      <a href="subscriber.html"   class="nav-link nav-sub"><i class="fas fa-envelope-open-text"></i><span>Subscribers</span></a>
+    </div>
+  </div>
+
+  <a href="settings.html" class="nav-link"><i class="fas fa-gear"></i><span>Settings</span></a>
+  <a href="login.html"    class="nav-link"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a>
+
+  <div class="sidebar-footer">
+    <div class="admin-card">
+      <img src="https://i.pravatar.cc/150?img=68" id="sidebarAvatar" class="admin-avatar-img" alt="Admin">
+      <div>
+        <div class="admin-name" id="sidebarName">Admin User</div>
+        <div class="admin-role">Super Administrator</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ MAIN ══════════════ -->
+<div class="main">
+
+  <!-- Topbar — sticky at top of scrollable .main -->
+  <div class="topbar">
+    <div class="topbar-left">
+      <h1>Invoice Detail</h1>
+      <p>Full invoice view &amp; print</p>
+    </div>
+    <div class="topbar-right">
+      <button class="top-btn"><i class="fas fa-bell"></i><span class="notif-dot"></span></button>
+      <button class="top-btn"><i class="fas fa-envelope"></i></button>
+      <div class="topbar-avatar-wrap">
+        <img src="https://i.pravatar.cc/150?img=68" id="topbarAvatar" class="topbar-avatar-img" alt="Admin">
+      </div>
+    </div>
+  </div>
+
+  <!-- Content -->
+  <div class="content">
+
+    <!-- Back + actions -->
+    <div class="inv-page-bar">
+      <a href="orders.html" class="back-link">
+        <i class="fas fa-arrow-left"></i> Back to Orders
+      </a>
+      <div class="inv-page-actions">
+        <button class="btn-print" onclick="window.print()">
+          <i class="fas fa-print"></i> Print
+        </button>
+        <button class="btn-download" onclick="downloadPDF()">
+          <i class="fas fa-download"></i> Download PDF
+        </button>
+      </div>
+    </div>
+
+    <!-- ══ INVOICE CARD ══ -->
+    <div class="invoice-page-wrap" id="invoiceWrap">
+
+      <!-- Header -->
+      <div class="inv-header">
+        <div class="inv-brand">
+          <div class="inv-brand-icon"><i class="fas fa-graduation-cap"></i></div>
+          <div>
+            <div class="inv-brand-name">Rebatur</div>
+            <div class="inv-brand-tag">LMS Platform</div>
+          </div>
+        </div>
+        <div class="inv-meta">
+          <div class="inv-title">INVOICE</div>
+          <div class="inv-no">Invoice No. &nbsp;<span id="iOrderId">—</span></div>
+          <div class="inv-no">Issue Date. &nbsp;<span id="iIssueDate">—</span></div>
+        </div>
+      </div>
+
+      <!-- Status band -->
+      <div class="inv-status-band" id="iStatusBand">
+        <div class="inv-status-dot"></div>
+        <span id="iStatusText">—</span>
+        <span style="margin-left:auto;font-size:.7rem;opacity:.7;">Payment Status</span>
+      </div>
+
+      <!-- Body -->
+      <div class="inv-body">
+
+        <!-- Billed To / Issued By -->
+        <div class="inv-two-col">
+          <div>
+            <div class="inv-section-title"><i class="fas fa-user"></i> Billed To</div>
+            <div class="inv-field"><div class="lbl">Student Name</div><div class="val" id="iUser">—</div></div>
+            <div class="inv-field"><div class="lbl">Email Address</div><div class="val" id="iEmail">—</div></div>
+          </div>
+          <div>
+            <div class="inv-section-title"><i class="fas fa-building"></i> Issued By</div>
+            <div class="inv-field"><div class="lbl">Platform</div><div class="val">Rebatur LMS</div></div>
+            <div class="inv-field"><div class="lbl">Website</div><div class="val">www.rebatur.com</div></div>
+            <div class="inv-field"><div class="lbl">Support Email</div><div class="val">support@rebatur.com</div></div>
+          </div>
+        </div>
+
+        <div class="inv-divider"></div>
+
+        <!-- Course table -->
+        <div class="inv-section-title" style="margin-bottom:14px;"><i class="fas fa-book-open"></i> Course Details</div>
+        <table class="inv-table">
+          <thead>
+            <tr>
+              <th>Course</th>
+              <th>Category</th>
+              <th>Duration</th>
+              <th>Purchase Date</th>
+              <th style="text-align:right;">Unit Price</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <div class="inv-course-cell">
+                  <img id="iCourseImg" src="" alt="" class="inv-course-img">
+                  <div>
+                    <div class="inv-course-name" id="iCourse">—</div>
+                    <div class="inv-course-cat"  id="iCat">—</div>
+                  </div>
+                </div>
+              </td>
+              <td id="iCatCell">—</td>
+              <td id="iDuration">—</td>
+              <td id="iDate">—</td>
+              <td style="text-align:right;font-weight:700;color:#16a34a;" id="iAmount">—</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- Totals -->
+        <div class="inv-totals-wrap">
+          <div class="inv-totals-box">
+            <div class="inv-totals-row">
+              <span class="lbl">Subtotal</span>
+              <span class="val" id="iSubtotal">—</span>
+            </div>
+            <div class="inv-totals-row">
+              <span class="lbl">Tax (0%)</span>
+              <span class="val">₹0</span>
+            </div>
+            <div class="inv-totals-row">
+              <span class="lbl">Discount</span>
+              <span class="val">₹0</span>
+            </div>
+            <div class="inv-totals-row total-row">
+              <span class="lbl">Total Paid</span>
+              <span class="val" id="iTotalAmt">—</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Note -->
+        <div class="inv-note">
+          <strong><i class="fas fa-circle-info" style="color:var(--accent);margin-right:5px;"></i>Note:</strong>
+          This is a computer-generated invoice and does not require a physical signature.
+          For any queries or disputes, please contact <strong>support@rebatur.com</strong> within 30 days of the purchase date.
+        </div>
+
+      </div><!-- /.inv-body -->
+
+      <!-- Footer -->
+      <div class="inv-footer">
+        <div class="inv-footer-brand">
+          <i class="fas fa-graduation-cap" style="color:var(--accent);margin-right:6px;"></i>Rebatur LMS
+        </div>
+        <div class="inv-footer-links">
+          <a href="#">www.rebatur.com</a>
+          <a href="#">support@rebatur.com</a>
+          <a href="#">Privacy Policy</a>
+        </div>
+        <div class="inv-footer-copy">© 2025 Rebatur Technologies Pvt. Ltd. · All rights reserved.</div>
+      </div>
+
+    </div><!-- /.invoice-page-wrap -->
+
+  </div><!-- /.content -->
+</div><!-- /.main -->
+
+<script>
+/* ── Helpers ── */
+function fmtDate(d) {
+  return new Date(d + 'T00:00').toLocaleDateString('en-IN', { day:'2-digit', month:'short', year:'numeric' });
+}
+
+/* ── Populate all invoice fields ── */
+function populateInvoice(o) {
+  document.getElementById('iOrderId').textContent   = o.id;
+  document.getElementById('iIssueDate').textContent = fmtDate(new Date().toISOString().split('T')[0]);
+  document.getElementById('iUser').textContent      = o.user;
+  document.getElementById('iEmail').textContent     = o.email;
+  document.getElementById('iCourseImg').src         = o.img;
+  document.getElementById('iCourse').textContent    = o.course;
+  document.getElementById('iCat').textContent       = o.category;
+  document.getElementById('iCatCell').textContent   = o.category;
+  document.getElementById('iDuration').textContent  = o.duration;
+  document.getElementById('iDate').textContent      = fmtDate(o.date);
+  document.getElementById('iAmount').textContent    = o.amount;
+  document.getElementById('iSubtotal').textContent  = o.amount;
+  document.getElementById('iTotalAmt').textContent  = o.amount;
+
+  /* Status band */
+  const band = document.getElementById('iStatusBand');
+  document.getElementById('iStatusText').textContent = o.status;
+  const cls = { Completed:'status-completed', Pending:'status-pending', Cancelled:'status-cancelled' };
+  band.classList.add(cls[o.status] || 'status-completed');
+
+  document.title = `Invoice ${o.id} – Rebatur LMS`;
+}
+
+/* ── Download PDF: uses browser print-to-PDF with a clean filename ── */
+function downloadPDF() {
+  const origTitle = document.title;
+  const id = document.getElementById('iOrderId').textContent || 'invoice';
+  document.title = `Invoice-${id}-Rebatur`;
+  window.print();
+  setTimeout(() => { document.title = origTitle; }, 2000);
+}
+
+/* ── Data loading: sessionStorage → URL params → demo ── */
+(function init() {
+  let order = null;
+
+  /* 1. sessionStorage (written by orders.html) */
+  try {
+    const raw = sessionStorage.getItem('invoiceOrder');
+    if (raw) { order = JSON.parse(raw); sessionStorage.removeItem('invoiceOrder'); }
+  } catch(e) {}
+
+  /* 2. URL params fallback */
+  if (!order) {
+    const p = new URLSearchParams(location.search);
+    if (p.get('id')) {
+      order = {
+        id:       p.get('id'),
+        course:   p.get('course')   || 'React Mastery',
+        category: p.get('category') || 'Web Dev',
+        img:      p.get('img')      || 'https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=400&q=80',
+        user:     p.get('user')     || 'Arjun Nair',
+        email:    p.get('email')    || 'arjun@gmail.com',
+        duration: p.get('duration') || '8 wks',
+        date:     p.get('date')     || '2025-03-05',
+        amount:   p.get('amount')   || '₹1,299',
+        status:   p.get('status')   || 'Completed',
+      };
+    }
+  }
+
+  /* 3. Demo fallback */
+  if (!order) {
+    order = {
+      id:'ORD-1001', course:'React Mastery', category:'Web Dev',
+      img:'https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=400&q=80',
+      user:'Arjun Nair', email:'arjun@gmail.com',
+      duration:'8 wks', date:'2025-03-05', amount:'₹1,299', status:'Completed',
+    };
+  }
+
+  populateInvoice(order);
+})();
+
+/* ── Sidebar avatar ── */
+try {
+  const img = localStorage.getItem('adminImage');
+  if (img) {
+    document.getElementById('sidebarAvatar').src = img;
+    document.getElementById('topbarAvatar').src  = img;
+  }
+  const p = JSON.parse(localStorage.getItem('adminProfile') || '{}');
+  if (p.name) document.getElementById('sidebarName').textContent = p.name;
+} catch(e) {}
+
+/* ── Mobile sidebar ── */
+document.getElementById('mobileToggle').onclick = () => {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('mobileOverlay').classList.toggle('open');
+};
+document.getElementById('mobileOverlay').onclick = () => {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('mobileOverlay').classList.remove('open');
+};
+</script>
+</body>
+</html>

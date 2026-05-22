@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Rebatur LMS – Student Reports</title>
+
+<link rel="stylesheet" href="assets/styles.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<button class="mobile-toggle" id="mobileToggle"><i class="fas fa-bars"></i></button>
+<div class="mobile-overlay" id="mobileOverlay"></div>
+
+<!-- SIDEBAR (EXACT SAME) -->
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-icon"><i class="fas fa-graduation-cap"></i></div>
+    <div>
+      <div class="brand-name">Rebatur</div>
+      <div class="brand-tag">LMS PLATFORM</div>
+    </div>
+  </div>
+
+  <div class="nav-section-label">Main</div>
+  <a href="dashboard.html" class="nav-link "><i class="fas fa-house"></i><span>Dashboard</span></a>
+  <a href="students.html" class="nav-link "><i class="fas fa-users"></i><span>Students</span></a>
+  <div class="reports-wrapper">
+    <input type="checkbox" id="categoryToggle">
+    <label for="categoryToggle" class="nav-parent-label"><i class="fas fa-layer-group nav-icon"></i><span>Manage Category</span><i class="fas fa-chevron-down nav-arrow"></i></label>
+    <div class="nav-submenu">
+      <a href="category.html" class="nav-link nav-sub"><i class="fas fa-folder"></i><span>Category</span></a>
+      <a href="sub_category.html" class="nav-link nav-sub"><i class="fas fa-folder-open"></i><span>Sub Category</span></a></div>
+  </div>  
+  <a href="courses.html" class="nav-link"><i class="fas fa-book-open"></i><span>Courses</span></a>
+  <div class="nav-section-label">Management</div>
+  <a href="instructor.html" class="nav-link"><i class="fas fa-user-tie"></i><span>Instructors</span></a>
+  <a href="books.html" class="nav-link"><i class="fas fa-book"></i><span>Books</span></a>
+  <a href="orders.html" class="nav-link"><i class="fas fa-cart-shopping"></i><span>Orders</span></a>
+  <a href="certificates.html" class="nav-link"><i class="fas fa-certificate"></i><span>Certificates</span></a>
+  <a href="review.html" class="nav-link"><i class="fas fa-star"></i><span>Review</span></a>
+  <div class="nav-section-label">Event</div>
+  <a href="webinars.html" class="nav-link"><i class="fas fa-video"></i><span>Webinars</span></a>
+  <div class="nav-section-label">Analytics</div>
+  <div class="reports-wrapper"><input type="checkbox" id="reportsToggle">
+  <label for="reportsToggle" class="nav-parent-label"><i class="fas fa-chart-bar nav-icon"></i><span>Reports</span><i class="fas fa-chevron-down nav-arrow"></i></label>
+  <div class="nav-submenu">
+    <a href="reportstudent.html" class="nav-link nav-sub"><i class="fas fa-user-graduate"></i><span>Student Report</span></a>
+    <a href="reportrevenue.html" class="nav-link nav-sub active"><i class="fas fa-dollar-sign"></i><span>Revenue Report</span></a>
+    <a href="reportcourse.html" class="nav-link nav-sub"><i class="fas fa-book-open"></i><span>Course Report</span></a>
+    <a href="reportprogress.html" class="nav-link nav-sub"><i class="fas fa-chart-line"></i><span>Progress Report</span></a>
+    <a href="reportwebinar.html" class="nav-link nav-sub"><i class="fas fa-video"></i><span>Webinar Report</span></a>
+  </div>
+  </div>
+  <div class="nav-section-label">Settings</div>
+<div class="reports-wrapper"><input type="checkbox" id="appSettingsToggle">
+  <label for="appSettingsToggle" class="nav-parent-label">
+    <i class="fas fa-sliders-h nav-icon"></i>
+    <span>Application Settings</span><i class="fas fa-chevron-down nav-arrow"></i></label>
+  <div class="nav-submenu">
+    <a href="sitesettings.html" class="nav-link nav-sub"><i class="fas fa-globe"></i><span>Site Settings</span></a>
+    <a href="sliders.html" class="nav-link nav-sub"><i class="fas fa-images"></i><span>Sliders</span></a>
+    <a href="blogs.html" class="nav-link nav-sub"><i class="fas fa-blog"></i><span>Blogs</span></a>
+    <a href="subscriber.html" class="nav-link nav-sub"><i class="fas fa-envelope-open-text"></i><span>Subscribers</span></a>
+  </div>
+</div>
+  <a href="settings.html" class="nav-link"><i class="fas fa-gear"></i><span>Settings</span></a>
+  <a href="login.html" class="nav-link" onclick="logout()"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a>
+
+  <div class="sidebar-footer">
+    <div class="admin-card">
+      <div class="admin-avatar">AD</div>
+      <div>
+        <div class="admin-name">Admin User</div>
+        <div class="admin-role">Super Administrator</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- TOPBAR (EXACT SAME) -->
+  <div class="topbar">
+    <div class="topbar-left">
+      <h1>Student Reports</h1>
+      <p>Detailed student activity & performance</p>
+    </div>
+
+    <div class="topbar-right">
+      <div class="search-bar">
+        <i class="fas fa-search"></i>
+        <input type="text" id="searchInput" placeholder="Search students…">
+      </div>
+      <button class="top-btn" title="Notifications">
+        <i class="fas fa-bell"></i><span class="notif-dot"></span>
+      </button>
+      <button class="top-btn" title="Messages"><i class="fas fa-envelope"></i></button>
+      <div class="user-avatar">AD</div>
+    </div>
+  </div>
+
+<div class="content">
+
+  <div class="page-header">
+
+   <div>
+    <h2>Revenue Reports</h2>
+    <p>Track LMS income, payments and transactions</p>
+   </div>
+
+   <div class="filter-row">
+
+    <input type="date" class="date-input" id="startDate">
+<input type="date" class="date-input" id="endDate">
+
+    <!-- COURSE -->
+    <select class="date-input">
+      <option>All Courses</option>
+      <option>Web Development</option>
+      <option>Data Science</option>
+      <option>Digital Marketing</option>
+      <option>UI/UX Design</option>
+    </select>
+
+    <!-- PAYMENT METHOD -->
+    <select class="date-input">
+      <option>All Payments</option>
+      <option>UPI</option>
+      <option>Credit Card</option>
+      <option>Debit Card</option>
+      <option>PayPal</option>
+      <option>Bank Transfer</option>
+    </select>
+
+    <!-- STATUS -->
+    <select class="date-input">
+      <option>All Status</option>
+      <option>Paid</option>
+      <option>Pending</option>
+      <option>Refunded</option>
+    </select>
+
+    <!-- FILTER BUTTON -->
+    <button class="btn-primary filter-btn">
+      <i class="fas fa-filter"></i> Filter
+    </button>
+
+    <!-- EXPORT -->
+    <button class="btn-primary">
+      <i class="fas fa-download"></i> Export
+    </button>
+
+   </div>
+
+   </div>
+
+   <div class="report-table-wrap">
+
+   <table class="report-table">
+
+    <thead>
+      <tr>
+        <th>Transaction ID</th>
+        <th>Student</th>
+        <th>Course</th>
+        <th>Payment</th>
+        <th>Amount</th>
+        <th>Status</th>
+        <th>Date</th>
+      </tr>
+    </thead>
+
+    <tbody id="reportList">
+
+      <!-- ROW -->
+      <tr>
+
+        <td>#TXN1001</td>
+
+        <td>
+          <div class="table-student">
+
+            <div class="stu-avatar" style="background:#3b82f6">
+              JD
+            </div>
+
+            <div>
+              <div class="stu-name">John Doe</div>
+              <div class="table-email">john@example.com</div>
+            </div>
+
+          </div>
+        </td>
+
+        <td>
+          <span class="course-badge">
+            Web Development
+          </span>
+        </td>
+
+        <td>UPI</td>
+
+        <td class="amount-text">$120</td>
+
+        <td>
+          <span class="status-badge completed">
+            Paid
+          </span>
+        </td>
+
+        <td>15 Jan 2024</td>
+
+
+
+      </tr>
+
+      <!-- ROW -->
+      <tr>
+
+        <td>#TXN1002</td>
+
+        <td>
+          <div class="table-student">
+
+            <div class="stu-avatar" style="background:#10b981">
+              SM
+            </div>
+
+            <div>
+              <div class="stu-name">Sarah Mitchell</div>
+              <div class="table-email">sarah@example.com</div>
+            </div>
+
+          </div>
+        </td>
+
+        <td>
+          <span class="course-badge">
+            Data Science
+          </span>
+        </td>
+
+        <td>Credit Card</td>
+
+        <td class="amount-text">$220</td>
+
+        <td>
+          <span class="status-badge pending">
+            Pending
+          </span>
+        </td>
+
+        <td>20 Jan 2024</td>
+
+  
+
+      </tr>
+
+      <!-- ROW -->
+      <tr>
+
+        <td>#TXN1003</td>
+
+        <td>
+          <div class="table-student">
+
+            <div class="stu-avatar" style="background:#f59e0b">
+              MK
+            </div>
+
+            <div>
+              <div class="stu-name">Mike Khan</div>
+              <div class="table-email">mike@example.com</div>
+            </div>
+
+          </div>
+        </td>
+
+        <td>
+          <span class="course-badge">
+            Digital Marketing
+          </span>
+        </td>
+
+        <td>PayPal</td>
+
+        <td class="amount-text">$90</td>
+
+        <td>
+          <span class="status-badge refunded">
+            Refunded
+          </span>
+        </td>
+
+        <td>18 Jan 2024</td>
+
+        
+
+      </tr>
+
+    </tbody>
+
+  </table>
+<div class="pagination" id="pagination"></div>
+
+</div>
+
+<style>
+
+
+
+</style>
+<!-- MINIMAL JS (Date Filter + Search) -->
+<script>
+function filterReports() {
+  const startDate = document.getElementById('startDate').value;
+  const endDate = document.getElementById('endDate').value;
+  const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+
+  const rows = document.querySelectorAll('#reportList tr');
+
+  let visibleCount = 0;
+
+  rows.forEach(row => {
+
+    const studentName = row.querySelector('.stu-name')?.textContent.toLowerCase() || '';
+    const dateText = row.children[6]?.textContent || '';
+
+    const rowDate = new Date(dateText);
+    const start = startDate ? new Date(startDate) : null;
+    const end = endDate ? new Date(endDate) : null;
+
+    const inDateRange =
+      (!start || rowDate >= start) &&
+      (!end || rowDate <= end);
+
+    const matchesSearch = !searchTerm || studentName.includes(searchTerm);
+
+    if (inDateRange && matchesSearch) {
+      row.style.display = '';
+      visibleCount++;
+    } else {
+      row.style.display = 'none';
+    }
+  });
+
+  console.log("Visible rows:", visibleCount);
+}
+</script>
+<script src="script.js"></script>
+
+</body>
+<style>
+      
+</style>
+</html>

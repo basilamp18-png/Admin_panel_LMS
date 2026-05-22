@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Security Settings - Rebatur LMS</title>
+
+<link rel="stylesheet" href="assets/styles.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+</style>
+</head>
+
+<body>
+
+<button class="mobile-toggle" id="mobileToggle">
+  <i class="fas fa-bars"></i>
+</button>
+
+<div class="mobile-overlay" id="mobileOverlay"></div>
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-icon"><i class="fas fa-graduation-cap"></i></div>
+    <div>
+      <div class="brand-name">Rebatur</div>
+      <div class="brand-tag">LMS PLATFORM</div>
+    </div>
+  </div>
+  <div class="nav-section-label">Main</div>
+  <a href="dashboard.html" class="nav-link "><i class="fas fa-house"></i><span>Dashboard</span></a>
+  <a href="students.html" class="nav-link "><i class="fas fa-users"></i><span>Students</span></a>
+  <div class="reports-wrapper">
+    <input type="checkbox" id="categoryToggle">
+    <label for="categoryToggle" class="nav-parent-label"><i class="fas fa-layer-group nav-icon"></i><span>Manage Category</span><i class="fas fa-chevron-down nav-arrow"></i></label>
+    <div class="nav-submenu">
+      <a href="category.html" class="nav-link nav-sub"><i class="fas fa-folder"></i><span>Category</span></a>
+      <a href="sub_category.html" class="nav-link nav-sub"><i class="fas fa-folder-open"></i><span>Sub Category</span></a></div>
+  </div>  
+  <a href="courses.html" class="nav-link"><i class="fas fa-book-open"></i><span>Courses</span></a>
+  <div class="nav-section-label">Management</div>
+  <a href="instructor.html" class="nav-link"><i class="fas fa-user-tie"></i><span>Instructors</span></a>
+  <a href="books.html" class="nav-link"><i class="fas fa-book"></i><span>Books</span></a>
+  <a href="orders.html" class="nav-link"><i class="fas fa-cart-shopping"></i><span>Orders</span></a>
+  <a href="certificates.html" class="nav-link"><i class="fas fa-certificate"></i><span>Certificates</span></a>
+  <a href="review.html" class="nav-link"><i class="fas fa-star"></i><span>Review</span></a>
+  <div class="nav-section-label">Event</div>
+  <a href="webinars.html" class="nav-link"><i class="fas fa-cart-shopping"></i><span>Webinars</span></a>
+  <div class="nav-section-label">Analytics</div>
+  <div class="reports-wrapper"><input type="checkbox" id="reportsToggle">
+  <label for="reportsToggle" class="nav-parent-label"><i class="fas fa-chart-bar nav-icon"></i><span>Reports</span><i class="fas fa-chevron-down nav-arrow"></i></label>
+  <div class="nav-submenu">
+    <a href="reportstudent.html" class="nav-link nav-sub"><i class="fas fa-user-graduate"></i><span>Student Report</span></a>
+    <a href="reportrevenue.html" class="nav-link nav-sub"><i class="fas fa-dollar-sign"></i><span>Revenue Report</span></a>
+    <a href="reportcourse.html" class="nav-link nav-sub"><i class="fas fa-book-open"></i><span>Course Report</span></a>
+    <a href="reportprogress.html" class="nav-link nav-sub"><i class="fas fa-chart-line"></i><span>Progress Report</span></a>
+    <a href="reportwebinar.html" class="nav-link nav-sub"><i class="fas fa-video"></i><span>Webinar Report</span></a>
+  </div>
+  </div>
+  <div class="nav-section-label">Settings</div>
+<div class="reports-wrapper"><input type="checkbox" id="appSettingsToggle">
+  <label for="appSettingsToggle" class="nav-parent-label">
+    <i class="fas fa-sliders-h nav-icon"></i>
+    <span>Application Settings</span><i class="fas fa-chevron-down nav-arrow"></i></label>
+  <div class="nav-submenu">
+    <a href="sitesettings.html" class="nav-link nav-sub"><i class="fas fa-globe"></i><span>Site Settings</span></a>
+    <a href="sliders.html" class="nav-link nav-sub"><i class="fas fa-images"></i><span>Sliders</span></a>
+    <a href="partners.html" class="nav-link nav-sub"><i class="fas fa-user"></i><span>Partners</span></a>
+    <a href="blogs.html" class="nav-link nav-sub"><i class="fas fa-blog"></i><span>Blogs</span></a>
+    <a href="subscriber.html" class="nav-link nav-sub"><i class="fas fa-envelope-open-text"></i><span>Subscribers</span></a>
+  </div>
+</div>
+  <a href="settings.html" class="nav-link active"><i class="fas fa-gear"></i><span>Settings</span></a>
+  <a href="login.html" class="nav-link" onclick="logout()"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a>
+  <div class="sidebar-footer">
+    <div class="admin-card">
+      <a href="profile.html" style="text-decoration: none;">
+      <div class="admin-avatar">AD</div></a>
+      <div>
+        <div class="admin-name">Admin User</div>
+        <div class="admin-role">Super Administrator</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- CONTENT -->
+<div class="content">
+
+  <!-- BACK BUTTON -->
+  <a href="settings.html" class="back-btn">
+    <i class="fas fa-arrow-left"></i>
+    Back
+  </a>
+
+  <!-- SETTINGS CARD -->
+  <div class="settings-card">
+
+    <div class="page-header" style="margin-bottom:28px;">
+      <div>
+        <h2>Security Settings</h2>
+        <p>Manage account protection and security preferences</p>
+      </div>
+    </div>
+
+    <!-- SECURITY OPTIONS -->
+    <div class="security-list">
+
+      <!-- 2FA -->
+      <div class="security-item">
+
+        <div class="security-left">
+
+          <div class="security-icon">
+            <i class="fas fa-shield-halved"></i>
+          </div>
+
+          <div class="security-content">
+            <h4>Two-Factor Authentication</h4>
+            <p>Add an extra layer of security to your account login.</p>
+          </div>
+
+        </div>
+
+        <label class="switch">
+          <input type="checkbox" checked>
+          <span class="slider"></span>
+        </label>
+
+      </div>
+
+      <!-- LOGIN ALERT -->
+      <div class="security-item">
+
+        <div class="security-left">
+
+          <div class="security-icon">
+            <i class="fas fa-bell"></i>
+          </div>
+
+          <div class="security-content">
+            <h4>Login Alerts</h4>
+            <p>Receive alerts when your account is accessed.</p>
+          </div>
+
+        </div>
+
+        <label class="switch">
+          <input type="checkbox" checked>
+          <span class="slider"></span>
+        </label>
+
+      </div>
+
+      <!-- DEVICE TRACKING -->
+      <div class="security-item">
+
+        <div class="security-left">
+
+          <div class="security-icon">
+            <i class="fas fa-laptop"></i>
+          </div>
+
+          <div class="security-content">
+            <h4>Trusted Devices</h4>
+            <p>Allow login only from trusted devices.</p>
+          </div>
+
+        </div>
+
+        <label class="switch">
+          <input type="checkbox">
+          <span class="slider"></span>
+        </label>
+
+      </div>
+
+      <!-- PASSWORD EXPIRY -->
+      <div class="security-item">
+
+        <div class="security-left">
+
+          <div class="security-icon">
+            <i class="fas fa-key"></i>
+          </div>
+
+          <div class="security-content">
+            <h4>Password Expiry Reminder</h4>
+            <p>Get reminders to update your password regularly.</p>
+          </div>
+
+        </div>
+
+        <label class="switch">
+          <input type="checkbox" checked>
+          <span class="slider"></span>
+        </label>
+
+      </div>
+
+    </div>
+
+    <!-- ACTIVE SESSIONS -->
+    <div class="session-box">
+
+      <div class="session-title">
+        Active Sessions
+      </div>
+
+      <div class="session-item">
+
+        <div class="session-info">
+
+          <div class="session-device">
+            <i class="fas fa-desktop"></i>
+          </div>
+
+          <div class="session-details">
+            <h5>Windows PC</h5>
+            <p>Chrome • Calicut, India • Active now</p>
+          </div>
+
+        </div>
+
+        <button class="btn-logout">
+          Logout
+        </button>
+
+      </div>
+
+      <div class="session-item">
+
+        <div class="session-info">
+
+          <div class="session-device">
+            <i class="fas fa-mobile-screen"></i>
+          </div>
+
+          <div class="session-details">
+            <h5>iPhone 15</h5>
+            <p>Safari • Kerala, India • 2 hours ago</p>
+          </div>
+
+        </div>
+
+        <button class="btn-logout">
+          Logout
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- BUTTONS -->
+    <div class="form-actions">
+
+      <button type="button"
+        class="btn-cancel"
+        onclick="window.location.href='settings.html'">
+        Cancel
+      </button>
+
+      <button type="submit" class="btn-save">
+        Save Changes
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+document.getElementById('mobileToggle').onclick = () => {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('mobileOverlay').classList.toggle('open');
+};
+
+document.getElementById('mobileOverlay').onclick = () => {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('mobileOverlay').classList.remove('open');
+};
+
+</script>
+
+</body>
+</html>

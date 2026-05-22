@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Rebatur LMS – Certificates</title>
+<link rel="stylesheet" href="assets/styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+</style>
+</head>
+<body>
+
+<button class="mobile-toggle" id="mobileToggle"><i class="fas fa-bars"></i></button>
+<div class="mobile-overlay" id="mobileOverlay"></div>
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-icon"><i class="fas fa-graduation-cap"></i></div>
+    <div><div class="brand-name">Rebatur</div><div class="brand-tag">LMS PLATFORM</div></div>
+  </div>
+  <div class="nav-section-label">Main</div>
+  <a href="dashboard.html" class="nav-link"><i class="fas fa-house"></i><span>Dashboard</span></a>
+  <a href="students.html" class="nav-link"><i class="fas fa-users"></i><span>Students</span></a>
+  <div class="reports-wrapper">
+    <input type="checkbox" id="categoryToggle">
+    <label for="categoryToggle" class="nav-parent-label"><i class="fas fa-layer-group nav-icon"></i><span>Manage Category</span><i class="fas fa-chevron-down nav-arrow"></i></label>
+    <div class="nav-submenu">
+      <a href="category.html" class="nav-link nav-sub"><i class="fas fa-folder"></i><span>Category</span></a>
+      <a href="sub_category.html" class="nav-link nav-sub"><i class="fas fa-folder-open"></i><span>Sub Category</span></a>
+    </div>
+  </div>
+  <a href="courses.html" class="nav-link"><i class="fas fa-book-open"></i><span>Courses</span></a>
+  <div class="nav-section-label">Management</div>
+  <a href="instructor.html" class="nav-link"><i class="fas fa-user-tie"></i><span>Instructors</span></a>
+  <a href="books.html" class="nav-link"><i class="fas fa-book"></i><span>Books</span></a>
+  <a href="orders.html" class="nav-link"><i class="fas fa-cart-shopping"></i><span>Orders</span></a>
+  <a href="certificates.html" class="nav-link active"><i class="fas fa-certificate"></i><span>Certificates</span></a>
+  <a href="review.html" class="nav-link"><i class="fas fa-star"></i><span>Review</span></a>
+  <div class="nav-section-label">Event</div>
+  <a href="webinars.html" class="nav-link"><i class="fas fa-video"></i><span>Webinars</span></a>
+  <div class="nav-section-label">Analytics</div>
+  <div class="reports-wrapper">
+    <input type="checkbox" id="reportsToggle">
+    <label for="reportsToggle" class="nav-parent-label"><i class="fas fa-chart-bar nav-icon"></i><span>Reports</span><i class="fas fa-chevron-down nav-arrow"></i></label>
+    <div class="nav-submenu">
+      <a href="reportstudent.html" class="nav-link nav-sub"><i class="fas fa-user-graduate"></i><span>Student Report</span></a>
+      <a href="reportrevenue.html" class="nav-link nav-sub"><i class="fas fa-dollar-sign"></i><span>Revenue Report</span></a>
+      <a href="reportcourse.html" class="nav-link nav-sub"><i class="fas fa-book-open"></i><span>Course Report</span></a>
+      <a href="reportprogress.html" class="nav-link nav-sub"><i class="fas fa-chart-line"></i><span>Progress Report</span></a>
+      <a href="reportwebinar.html" class="nav-link nav-sub"><i class="fas fa-video"></i><span>Webinar Report</span></a>
+    </div>
+  </div>
+  <div class="nav-section-label">Settings</div>
+  <div class="reports-wrapper">
+    <input type="checkbox" id="appSettingsToggle">
+    <label for="appSettingsToggle" class="nav-parent-label"><i class="fas fa-sliders-h nav-icon"></i><span>Application Settings</span><i class="fas fa-chevron-down nav-arrow"></i></label>
+    <div class="nav-submenu">
+      <a href="sitesettings.html" class="nav-link nav-sub"><i class="fas fa-globe"></i><span>Site Settings</span></a>
+      <a href="sliders.html" class="nav-link nav-sub"><i class="fas fa-images"></i><span>Sliders</span></a>
+      <a href="blogs.html" class="nav-link nav-sub"><i class="fas fa-blog"></i><span>Blogs</span></a>
+      <a href="subscriber.html" class="nav-link nav-sub"><i class="fas fa-envelope-open-text"></i><span>Subscribers</span></a>
+    </div>
+  </div>
+  <a href="settings.html" class="nav-link"><i class="fas fa-gear"></i><span>Settings</span></a>
+  <a href="login.html" class="nav-link" onclick="logout()"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a>
+  <div class="sidebar-footer">
+    <div class="admin-card">
+      <a href="profile.html" style="text-decoration:none;"><div class="admin-avatar">AD</div></a>
+      <div><div class="admin-name">Admin User</div><div class="admin-role">Super Administrator</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="topbar">
+    <div class="topbar-left">
+      <h1 id="pageTitle">Certificates</h1>
+      <p id="pageSubtitle">Manage student completion certificates</p>
+    </div>
+    <div class="topbar-right">
+      <div class="search-bar">
+        <i class="fas fa-search"></i>
+        <input type="text" id="searchInput" placeholder="Search certificates…">
+      </div>
+      <button class="top-btn" title="Notifications"><i class="fas fa-bell"></i><span class="notif-dot"></span></button>
+      <a href="messages.html" class="top-btn" title="Messages" style="display:flex;align-items:center;justify-content:center;text-decoration:none;"><i class="fas fa-envelope"></i></a>
+      <div class="profile-dropdown-wrap">
+        <div class="user-avatar" onclick="toggleDropdown()" style="cursor:pointer;">AD</div>
+        <div class="profile-dropdown" id="profileDropdown">
+          <div class="pd-header">
+            <div class="pd-avatar">AD</div>
+            <div><div class="pd-name">Admin User</div><div class="pd-role">Super Administrator</div></div>
+          </div>
+          <a href="profile.html" class="pd-item"><i class="fas fa-user"></i> My Profile</a>
+          <a href="changepassword.html" class="pd-item"><i class="fas fa-lock"></i> Change Password</a>
+          <div class="pd-sep"></div>
+          <a href="login.html" class="pd-item danger" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- ===== SCREEN 1: LIST ===== -->
+    <div class="page-screen active" id="screenList">
+      <div class="page-header">
+        <div><h2>Certificate Management</h2><p>Issued course completion certificates</p></div>
+        <button class="btn-primary" onclick="showScreen('screenIssue','Issue Certificate','Fill in details to issue a new certificate')">
+          <i class="fas fa-plus"></i> Issue Certificate
+        </button>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-icon" style="background:#eff6ff;color:#3b82f6"><i class="fas fa-certificate"></i></div>
+          <div><div class="stat-val" id="statTotal">5</div><div class="stat-label">Total Certificates</div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:#f0fdf4;color:#16a34a"><i class="fas fa-check"></i></div>
+          <div><div class="stat-val" id="statIssued">4</div><div class="stat-label">Issued</div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:#fefce8;color:#ca8a04"><i class="fas fa-clock"></i></div>
+          <div><div class="stat-val" id="statPending">1</div><div class="stat-label">Pending</div></div>
+        </div>
+      </div>
+
+      <ul class="student-list-ul" id="certList">
+        <li data-cert='{"name":"Arjun Sharma","cert":"React Developer Certificate","course":"React Course","status":"Issued","year":"2024","id":"CERT-2024-001"}'>
+          <div class="student-cell">
+            <div class="stu-avatar" style="background:#3b82f6">AR</div>
+            <div><div class="stu-name">Arjun Sharma</div><div class="stu-email">React Developer Certificate</div></div>
+          </div>
+          <div class="course-info">React Course</div>
+          <span class="status-pill status-active">Issued</span>
+          <div class="join-date">2024</div>
+          <div class="action-btns">
+            <button class="act-btn act-view" title="View" onclick="viewCert(this)"><i class="fas fa-eye"></i></button>
+            <button class="act-btn act-edit" title="Edit" onclick="editCert(this)"><i class="fas fa-pen"></i></button>
+            <button class="act-btn" style="background:#eff6ff;color:#3b82f6" title="Download" onclick="quickDownload(this)"><i class="fas fa-download"></i></button>
+          </div>
+        </li>
+        <li data-cert='{"name":"Priya Nair","cert":"Data Science Certificate","course":"Python DS","status":"Issued","year":"2024","id":"CERT-2024-002"}'>
+          <div class="student-cell">
+            <div class="stu-avatar" style="background:#7c3aed">PN</div>
+            <div><div class="stu-name">Priya Nair</div><div class="stu-email">Data Science Certificate</div></div>
+          </div>
+          <div class="course-info">Python DS</div>
+          <span class="status-pill status-active">Issued</span>
+          <div class="join-date">2024</div>
+          <div class="action-btns">
+            <button class="act-btn act-view" title="View" onclick="viewCert(this)"><i class="fas fa-eye"></i></button>
+            <button class="act-btn act-edit" title="Edit" onclick="editCert(this)"><i class="fas fa-pen"></i></button>
+            <button class="act-btn" style="background:#eff6ff;color:#3b82f6" title="Download" onclick="quickDownload(this)"><i class="fas fa-download"></i></button>
+          </div>
+        </li>
+        <li data-cert='{"name":"Rohan Verma","cert":"Laravel Certificate","course":"Laravel","status":"Pending","year":"Processing","id":"CERT-2024-003"}'>
+          <div class="student-cell">
+            <div class="stu-avatar" style="background:#f59e0b">RV</div>
+            <div><div class="stu-name">Rohan Verma</div><div class="stu-email">Laravel Certificate</div></div>
+          </div>
+          <div class="course-info">Laravel</div>
+          <span class="status-pill status-pending">Pending</span>
+          <div class="join-date">Processing</div>
+          <div class="action-btns">
+            <button class="act-btn act-view" title="View" onclick="viewCert(this)"><i class="fas fa-eye"></i></button>
+            <button class="act-btn act-edit" title="Edit" onclick="editCert(this)"><i class="fas fa-pen"></i></button>
+          </div>
+        </li>
+        <li data-cert='{"name":"Sneha Pillai","cert":"UI/UX Design Certificate","course":"UI/UX Bootcamp","status":"Issued","year":"2024","id":"CERT-2024-004"}'>
+          <div class="student-cell">
+            <div class="stu-avatar" style="background:#dc2626">SP</div>
+            <div><div class="stu-name">Sneha Pillai</div><div class="stu-email">UI/UX Design Certificate</div></div>
+          </div>
+          <div class="course-info">UI/UX Bootcamp</div>
+          <span class="status-pill status-active">Issued</span>
+          <div class="join-date">2024</div>
+          <div class="action-btns">
+            <button class="act-btn act-view" title="View" onclick="viewCert(this)"><i class="fas fa-eye"></i></button>
+            <button class="act-btn act-edit" title="Edit" onclick="editCert(this)"><i class="fas fa-pen"></i></button>
+            <button class="act-btn" style="background:#eff6ff;color:#3b82f6" title="Download" onclick="quickDownload(this)"><i class="fas fa-download"></i></button>
+          </div>
+        </li>
+        <li data-cert='{"name":"Aditya Reddy","cert":"AWS Cloud Practitioner Certificate","course":"AWS Cloud","status":"Issued","year":"2024","id":"CERT-2024-005"}'>
+          <div class="student-cell">
+            <div class="stu-avatar" style="background:#ec4899">AR</div>
+            <div><div class="stu-name">Aditya Reddy</div><div class="stu-email">AWS Cloud Practitioner Certificate</div></div>
+          </div>
+          <div class="course-info">AWS Cloud</div>
+          <span class="status-pill status-active">Issued</span>
+          <div class="join-date">2024</div>
+          <div class="action-btns">
+            <button class="act-btn act-view" title="View" onclick="viewCert(this)"><i class="fas fa-eye"></i></button>
+            <button class="act-btn act-edit" title="Edit" onclick="editCert(this)"><i class="fas fa-pen"></i></button>
+            <button class="act-btn" style="background:#eff6ff;color:#3b82f6" title="Download" onclick="quickDownload(this)"><i class="fas fa-download"></i></button>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- ===== SCREEN 2: ISSUE ===== -->
+    <div class="page-screen" id="screenIssue">
+      <a href="#" class="back-btn" onclick="backToList();return false;"><i class="fas fa-arrow-left"></i> Back</a>
+      <div class="form-card">
+        <div class="page-header" style="margin-bottom:28px;">
+          <div><h2>Issue Certificate</h2><p>Fill in the details to issue a new certificate</p></div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Student Name</label>
+            <input type="text" id="iName" class="form-control" placeholder="Enter full name">
+          </div>
+          <div class="form-group">
+            <label>Course</label>
+            <select id="iCourse" class="form-control">
+              <option value="">-- Select Course --</option>
+              <option>React Course</option>
+              <option>Python DS</option>
+              <option>Laravel</option>
+              <option>UI/UX Design</option>
+              <option>Flutter Development</option>
+              <option>AWS Cloud Practitioner</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Certificate Title</label>
+            <input type="text" id="iCert" class="form-control" placeholder="e.g. React Developer Certificate">
+          </div>
+          <div class="form-group">
+            <label>Year</label>
+            <input type="text" id="iYear" class="form-control" placeholder="2024">
+          </div>
+          <div class="form-group">
+            <label>Status</label>
+            <select id="iStatus" class="form-control">
+              <option>Issued</option>
+              <option>Pending</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn-cancel" onclick="backToList()">Cancel</button>
+          <button type="button" class="btn-save" onclick="issueCertificate()"><i class="fas fa-certificate"></i> Issue Certificate</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== SCREEN 3: EDIT ===== -->
+    <div class="page-screen" id="screenEdit">
+      <a href="#" class="back-btn" onclick="backToList();return false;"><i class="fas fa-arrow-left"></i> Back</a>
+      <div class="form-card">
+        <div class="page-header" style="margin-bottom:28px;">
+          <div>
+            <h2>Edit Certificate</h2>
+            <p>Update the certificate details below</p>
+          </div>
+          <!-- cert ID badge -->
+          <div style="background:#f3f4f6;border-radius:10px;padding:8px 16px;font-size:12px;font-weight:600;color:#6b7280;">
+            <i class="fas fa-hashtag" style="margin-right:5px;color:#4f46e5"></i>
+            <span id="eCertIdBadge">CERT-2024-000</span>
+          </div>
+        </div>
+
+        <!-- hidden: stores reference to the li being edited -->
+        <input type="hidden" id="eTargetIndex">
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Student Name</label>
+            <input type="text" id="eName" class="form-control" placeholder="Enter full name">
+          </div>
+          <div class="form-group">
+            <label>Course</label>
+            <select id="eCourse" class="form-control">
+              <option value="">-- Select Course --</option>
+              <option>React Course</option>
+              <option>Python DS</option>
+              <option>Laravel</option>
+              <option>UI/UX Design</option>
+              <option>Flutter Development</option>
+              <option>AWS Cloud Practitioner</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Certificate Title</label>
+            <input type="text" id="eCert" class="form-control" placeholder="e.g. React Developer Certificate">
+          </div>
+          <div class="form-group">
+            <label>Year</label>
+            <input type="text" id="eYear" class="form-control" placeholder="2024">
+          </div>
+          <div class="form-group">
+            <label>Status</label>
+            <select id="eStatus" class="form-control">
+              <option>Issued</option>
+              <option>Pending</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn-cancel" onclick="backToList()">Cancel</button>
+          <button type="button" class="btn-save" onclick="saveEdit()"><i class="fas fa-check"></i> Save Changes</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== SCREEN 4: VIEW ===== -->
+    <div class="page-screen" id="screenView">
+      <a href="#" class="back-btn" onclick="backToList();return false;"><i class="fas fa-arrow-left"></i> Back to Certificates</a>
+
+      <div class="cert-actions-bar">
+        <button class="btn-dl btn-dl-png" onclick="downloadCert('png')"><i class="fas fa-image"></i> Download PNG</button>
+        <button class="btn-dl btn-dl-jpg" onclick="downloadCert('jpeg')"><i class="fas fa-file-image"></i> Download JPG</button>
+      </div>
+
+      <!-- CERTIFICATE CARD -->
+      <div id="certPreview">
+        <div class="cert-bg"></div>
+        <div class="cert-watermark">
+          <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="100" cy="100" r="90" stroke="white" stroke-width="3"/>
+            <circle cx="100" cy="100" r="76" stroke="white" stroke-width="1.5"/>
+            <polygon points="100,20 116,70 168,70 126,100 142,152 100,122 58,152 74,100 32,70 84,70" stroke="white" stroke-width="2" fill="none"/>
+            <circle cx="100" cy="100" r="20" stroke="white" stroke-width="2"/>
+          </svg>
+        </div>
+        <!-- corners -->
+        <div class="cert-corner tl"><svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 4 L4 40 Q4 4 40 4 Z" stroke="#c9a84c" stroke-width="1.5" fill="rgba(201,168,76,0.08)"/><path d="M4 4 L4 70" stroke="#c9a84c" stroke-width="1.5"/><path d="M4 4 L70 4" stroke="#c9a84c" stroke-width="1.5"/><circle cx="4" cy="4" r="5" fill="#c9a84c"/><circle cx="4" cy="4" r="2.5" fill="#f0d080"/><path d="M14 4 Q14 14 4 14" stroke="#c9a84c" stroke-width="1"/><path d="M24 4 Q24 24 4 24" stroke="rgba(201,168,76,0.5)" stroke-width="0.8"/><circle cx="4" cy="40" r="2.5" fill="rgba(201,168,76,0.5)"/><circle cx="40" cy="4" r="2.5" fill="rgba(201,168,76,0.5)"/></svg></div>
+        <div class="cert-corner tr"><svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 4 L4 40 Q4 4 40 4 Z" stroke="#c9a84c" stroke-width="1.5" fill="rgba(201,168,76,0.08)"/><path d="M4 4 L4 70" stroke="#c9a84c" stroke-width="1.5"/><path d="M4 4 L70 4" stroke="#c9a84c" stroke-width="1.5"/><circle cx="4" cy="4" r="5" fill="#c9a84c"/><circle cx="4" cy="4" r="2.5" fill="#f0d080"/><path d="M14 4 Q14 14 4 14" stroke="#c9a84c" stroke-width="1"/><path d="M24 4 Q24 24 4 24" stroke="rgba(201,168,76,0.5)" stroke-width="0.8"/><circle cx="4" cy="40" r="2.5" fill="rgba(201,168,76,0.5)"/><circle cx="40" cy="4" r="2.5" fill="rgba(201,168,76,0.5)"/></svg></div>
+        <div class="cert-corner bl"><svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 4 L4 40 Q4 4 40 4 Z" stroke="#c9a84c" stroke-width="1.5" fill="rgba(201,168,76,0.08)"/><path d="M4 4 L4 70" stroke="#c9a84c" stroke-width="1.5"/><path d="M4 4 L70 4" stroke="#c9a84c" stroke-width="1.5"/><circle cx="4" cy="4" r="5" fill="#c9a84c"/><circle cx="4" cy="4" r="2.5" fill="#f0d080"/><path d="M14 4 Q14 14 4 14" stroke="#c9a84c" stroke-width="1"/><path d="M24 4 Q24 24 4 24" stroke="rgba(201,168,76,0.5)" stroke-width="0.8"/><circle cx="4" cy="40" r="2.5" fill="rgba(201,168,76,0.5)"/><circle cx="40" cy="4" r="2.5" fill="rgba(201,168,76,0.5)"/></svg></div>
+        <div class="cert-corner br"><svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 4 L4 40 Q4 4 40 4 Z" stroke="#c9a84c" stroke-width="1.5" fill="rgba(201,168,76,0.08)"/><path d="M4 4 L4 70" stroke="#c9a84c" stroke-width="1.5"/><path d="M4 4 L70 4" stroke="#c9a84c" stroke-width="1.5"/><circle cx="4" cy="4" r="5" fill="#c9a84c"/><circle cx="4" cy="4" r="2.5" fill="#f0d080"/><path d="M14 4 Q14 14 4 14" stroke="#c9a84c" stroke-width="1"/><path d="M24 4 Q24 24 4 24" stroke="rgba(201,168,76,0.5)" stroke-width="0.8"/><circle cx="4" cy="40" r="2.5" fill="rgba(201,168,76,0.5)"/><circle cx="40" cy="4" r="2.5" fill="rgba(201,168,76,0.5)"/></svg></div>
+
+        <div class="cert-ribbon"><div class="cert-ribbon-text">✦ &nbsp; Certificate of Completion &nbsp; ✦</div></div>
+        <div class="cert-divider"></div>
+        <div class="cert-body">
+          <div class="cert-label" style="margin-top:6px;">This is to proudly certify that</div>
+          <div class="cert-name" id="vName">Student Name</div>
+          <div class="cert-divider" style="margin:8px 100px;"></div>
+          <div class="cert-label" style="margin-top:10px;">has successfully completed the course</div>
+          <div class="cert-title" id="vCertTitle">Certificate Title</div>
+          <div class="cert-course" id="vCourse">Course Name</div>
+          <div style="margin-top:10px;">
+            <span style="font-size:12px;color:rgba(255,255,255,.45);letter-spacing:1px;">Issued: </span>
+            <span id="vYear" style="font-size:12px;color:#c9a84c;font-weight:600;letter-spacing:1px;"></span>
+          </div>
+        </div>
+        <div class="cert-divider"></div>
+        <div class="cert-footer">
+          <div class="cert-sig">
+            <div class="cert-sig-line"></div>
+            <div class="cert-sig-name">Dr. Rajesh Kumar</div>
+            <div class="cert-sig-role">Course Instructor</div>
+          </div>
+          <div class="cert-seal">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="sg" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#f0d080"/>
+                  <stop offset="60%" stop-color="#c9a84c"/>
+                  <stop offset="100%" stop-color="#a07830"/>
+                </radialGradient>
+              </defs>
+              <polygon points="50,5 61,35 93,35 68,54 78,85 50,67 22,85 32,54 7,35 39,35" fill="url(#sg)" opacity="0.9"/>
+              <circle cx="50" cy="50" r="20" fill="none" stroke="#fff" stroke-width="1.5" opacity="0.6"/>
+              <text x="50" y="46" text-anchor="middle" font-size="7" fill="#fff" font-weight="700" font-family="Sora,sans-serif" opacity="0.9">REBATUR</text>
+              <text x="50" y="56" text-anchor="middle" font-size="5.5" fill="#fff" font-family="Sora,sans-serif" opacity="0.7">VERIFIED</text>
+            </svg>
+          </div>
+          <div class="cert-sig">
+            <div class="cert-sig-line"></div>
+            <div class="cert-sig-name">Admin Director</div>
+            <div class="cert-sig-role">Rebatur LMS Platform</div>
+          </div>
+        </div>
+        <div class="cert-id-badge" id="vCertId">CERT-2024-001</div>
+      </div>
+
+      <!-- DETAIL BOXES -->
+      <div class="cert-detail-grid">
+        <div class="cert-detail-box"><label><i class="fas fa-user" style="margin-right:5px;color:#4f46e5"></i>Student Name</label><span id="vNameD">—</span></div>
+        <div class="cert-detail-box"><label><i class="fas fa-book-open" style="margin-right:5px;color:#7c3aed"></i>Course</label><span id="vCourseD">—</span></div>
+        <div class="cert-detail-box"><label><i class="fas fa-certificate" style="margin-right:5px;color:#f59e0b"></i>Certificate</label><span id="vCertD">—</span></div>
+        <div class="cert-detail-box"><label><i class="fas fa-calendar" style="margin-right:5px;color:#16a34a"></i>Year</label><span id="vYearD">—</span></div>
+        <div class="cert-detail-box"><label><i class="fas fa-circle-check" style="margin-right:5px;color:#06b6d4"></i>Status</label><span id="vStatusD">—</span></div>
+        <div class="cert-detail-box"><label><i class="fas fa-hashtag" style="margin-right:5px;color:#ec4899"></i>Certificate ID</label><span id="vIdD">—</span></div>
+      </div>
+
+      <div class="cert-actions-bar">
+        <button class="btn-dl btn-dl-png" onclick="downloadCert('png')"><i class="fas fa-image"></i> Download PNG</button>
+        <button class="btn-dl btn-dl-jpg" onclick="downloadCert('jpeg')"><i class="fas fa-file-image"></i> Download JPG</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script>
+/* SIDEBAR */
+document.getElementById('mobileToggle').onclick = () => {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('mobileOverlay').classList.toggle('open');
+};
+document.getElementById('mobileOverlay').onclick = () => {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('mobileOverlay').classList.remove('open');
+};
+
+/* DROPDOWN */
+function toggleDropdown() {
+  document.getElementById('profileDropdown').classList.toggle('open');
+}
+document.addEventListener('click', function(e) {
+  const wrap = document.querySelector('.profile-dropdown-wrap');
+  if (wrap && !wrap.contains(e.target)) document.getElementById('profileDropdown').classList.remove('open');
+});
+
+/* SCREENS */
+function showScreen(id, title, subtitle) {
+  document.querySelectorAll('.page-screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.getElementById('pageTitle').textContent    = title;
+  document.getElementById('pageSubtitle').textContent = subtitle;
+  document.getElementById('profileDropdown').classList.remove('open');
+  window.scrollTo(0, 0);
+}
+function backToList() {
+  showScreen('screenList', 'Certificates', 'Manage student completion certificates');
+  updateStats();
+}
+
+/* SEARCH */
+document.getElementById('searchInput').addEventListener('input', function() {
+  const q = this.value.toLowerCase();
+  document.querySelectorAll('#certList li').forEach(li => {
+    li.style.display = li.innerText.toLowerCase().includes(q) ? 'flex' : 'none';
+  });
+});
+
+/* STATS */
+function updateStats() {
+  const items = document.querySelectorAll('#certList li');
+  let issued = 0, pending = 0;
+  items.forEach(li => {
+    const c = JSON.parse(li.dataset.cert);
+    if (c.status === 'Issued') issued++;
+    else pending++;
+  });
+  document.getElementById('statTotal').textContent  = items.length;
+  document.getElementById('statIssued').textContent = issued;
+  document.getElementById('statPending').textContent = pending;
+}
+
+/* VIEW */
+function viewCert(btn) {
+  const c = JSON.parse(btn.closest('li').dataset.cert);
+  document.getElementById('vName').textContent      = c.name;
+  document.getElementById('vCertTitle').textContent = c.cert;
+  document.getElementById('vCourse').textContent    = c.course;
+  document.getElementById('vYear').textContent      = c.year;
+  document.getElementById('vCertId').textContent    = c.id || 'CERT-2024-XXX';
+  document.getElementById('vNameD').textContent     = c.name;
+  document.getElementById('vCourseD').textContent   = c.course;
+  document.getElementById('vCertD').textContent     = c.cert;
+  document.getElementById('vYearD').textContent     = c.year;
+  document.getElementById('vStatusD').textContent   = c.status;
+  document.getElementById('vIdD').textContent       = c.id || 'CERT-2024-XXX';
+  showScreen('screenView', 'View Certificate', c.name + ' — ' + c.cert);
+}
+
+/* EDIT — open edit screen pre-filled */
+function editCert(btn) {
+  const li = btn.closest('li');
+  const c  = JSON.parse(li.dataset.cert);
+
+  /* store reference index so we can update the right li on save */
+  const allLi = Array.from(document.querySelectorAll('#certList li'));
+  document.getElementById('eTargetIndex').value = allLi.indexOf(li);
+
+  document.getElementById('eName').value        = c.name;
+  document.getElementById('eCert').value        = c.cert;
+  document.getElementById('eYear').value        = c.year;
+  document.getElementById('eStatus').value      = c.status;
+  document.getElementById('eCertIdBadge').textContent = c.id || 'CERT-2024-XXX';
+
+  /* set course select */
+  const sel = document.getElementById('eCourse');
+  let matched = false;
+  for (let opt of sel.options) {
+    if (opt.value === c.course) { opt.selected = true; matched = true; break; }
+  }
+  if (!matched) sel.selectedIndex = 0;
+
+  showScreen('screenEdit', 'Edit Certificate', 'Update details for ' + c.name);
+}
+
+/* SAVE EDIT — write back to the list row */
+function saveEdit() {
+  const name   = document.getElementById('eName').value.trim();
+  const course = document.getElementById('eCourse').value;
+  const cert   = document.getElementById('eCert').value.trim();
+  const year   = document.getElementById('eYear').value.trim();
+  const status = document.getElementById('eStatus').value;
+
+  if (!name || !course || !cert) {
+    alert('Please fill in Student Name, Course and Certificate Title.');
+    return;
+  }
+
+  const idx  = parseInt(document.getElementById('eTargetIndex').value, 10);
+  const li   = document.querySelectorAll('#certList li')[idx];
+  const prev = JSON.parse(li.dataset.cert);
+
+  /* update data */
+  const updated = { ...prev, name, course, cert, year, status };
+  li.dataset.cert = JSON.stringify(updated);
+
+  /* update visible text */
+  li.querySelector('.stu-name').textContent  = name;
+  li.querySelector('.stu-email').textContent = cert;
+  li.querySelector('.course-info').textContent = course;
+  li.querySelector('.join-date').textContent = year;
+
+  /* update status pill */
+  const pill = li.querySelector('.status-pill');
+  pill.textContent = status;
+  pill.className   = 'status-pill ' + (status === 'Issued' ? 'status-active' : 'status-pending');
+
+  /* show/hide download button */
+  const actionBtns = li.querySelector('.action-btns');
+  let dlBtn = actionBtns.querySelector('.dl-btn');
+  if (status === 'Issued') {
+    if (!dlBtn) {
+      dlBtn = document.createElement('button');
+      dlBtn.className = 'act-btn dl-btn';
+      dlBtn.style.cssText = 'background:#eff6ff;color:#3b82f6';
+      dlBtn.title = 'Download';
+      dlBtn.innerHTML = '<i class="fas fa-download"></i>';
+      dlBtn.onclick = function() { quickDownload(this); };
+      actionBtns.appendChild(dlBtn);
+    }
+  } else {
+    if (dlBtn) dlBtn.remove();
+  }
+
+  toast('✓ Certificate updated successfully!', '#16a34a');
+  backToList();
+}
+
+/* QUICK DOWNLOAD from list */
+function quickDownload(btn) {
+  viewCert(btn);
+  setTimeout(() => downloadCert('png'), 600);
+}
+
+/* DOWNLOAD via html2canvas */
+function downloadCert(format) {
+  toast('⏳ Preparing certificate…', '#4f46e5');
+  const el   = document.getElementById('certPreview');
+  const name = document.getElementById('vName').textContent.replace(/\s+/g, '_');
+  html2canvas(el, { scale: 2, useCORS: true, backgroundColor: null, logging: false })
+    .then(canvas => {
+      const mime = format === 'png' ? 'image/png' : 'image/jpeg';
+      const ext  = format === 'png' ? 'png' : 'jpg';
+      const link = document.createElement('a');
+      link.download = `Certificate_${name}.${ext}`;
+      link.href = canvas.toDataURL(mime, 0.95);
+      link.click();
+      toast('✓ Certificate downloaded!', '#16a34a');
+    })
+    .catch(() => toast('Download failed. Try again.', '#ef4444'));
+}
+
+/* ISSUE NEW */
+function issueCertificate() {
+  const name   = document.getElementById('iName').value.trim();
+  const course = document.getElementById('iCourse').value;
+  const cert   = document.getElementById('iCert').value.trim();
+  const year   = document.getElementById('iYear').value.trim() || new Date().getFullYear();
+  const status = document.getElementById('iStatus').value;
+
+  if (!name || !course || !cert) { alert('Please fill in Student Name, Course and Certificate Title.'); return; }
+
+  const ini  = name.split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2);
+  const cols = ['#3b82f6','#7c3aed','#f59e0b','#10b981','#ef4444','#ec4899'];
+  const col  = cols[Math.floor(Math.random() * cols.length)];
+  const pill = status === 'Issued' ? 'status-active' : 'status-pending';
+  const id   = 'CERT-' + year + '-' + String(Math.floor(Math.random() * 900) + 100);
+
+  const li = document.createElement('li');
+  li.dataset.cert = JSON.stringify({ name, cert, course, status, year: String(year), id });
+
+  const dlBtn = status === 'Issued'
+    ? `<button class="act-btn dl-btn" style="background:#eff6ff;color:#3b82f6" title="Download" onclick="quickDownload(this)"><i class="fas fa-download"></i></button>`
+    : '';
+
+  li.innerHTML = `
+    <div class="student-cell">
+      <div class="stu-avatar" style="background:${col}">${ini}</div>
+      <div><div class="stu-name">${name}</div><div class="stu-email">${cert}</div></div>
+    </div>
+    <div class="course-info">${course}</div>
+    <span class="status-pill ${pill}">${status}</span>
+    <div class="join-date">${year}</div>
+    <div class="action-btns">
+      <button class="act-btn act-view" title="View" onclick="viewCert(this)"><i class="fas fa-eye"></i></button>
+      <button class="act-btn act-edit" title="Edit" onclick="editCert(this)"><i class="fas fa-pen"></i></button>
+      ${dlBtn}
+    </div>`;
+
+  document.getElementById('certList').appendChild(li);
+  ['iName','iCert','iYear'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('iCourse').value = '';
+  document.getElementById('iStatus').value = 'Issued';
+  toast('✓ Certificate issued successfully!', '#16a34a');
+  backToList();
+}
+
+/* TOAST */
+function toast(msg, color) {
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.style.background = color || '#111827';
+  t.textContent = msg;
+  document.getElementById('toastWrap').appendChild(t);
+  setTimeout(() => t.remove(), 3000);
+}
+
+function logout() {
+  if (confirm('Are you sure you want to logout?')) window.location.href = 'login.html';
+}
+</script>
+</body>
+</html>
